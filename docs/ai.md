@@ -8,7 +8,7 @@ The computer steers, jumps and uses Special through the same four actions as a h
 | Normal | Each fighter has a tuned skill level. It accounts for the age of its last observation when aiming a stomp and looks for a follow-up against a stunned or frozen rival. |
 | Hard | The same decisions run with faster reactions, shorter gaps between decisions and smaller aiming errors. |
 
-Specials affect the approach. Nori plants a hat where a rival is closing in or about to land. Gonta can use Quake Pound from across the floor. Sumi can mark a point in the air and return for another approach. A Normal or Hard Emperor checks whether an opponent is in the path of his diagonal shot.
+Specials affect the approach. Nori plants a hat where a rival is closing in or about to land. Gonta can use Quake Pound from across the floor. Sumi can mark a point in the air and return for another approach. A Normal or Hard Emperor checks whether an opponent is in the path of his diagonal shot. Granny rolls yarn toward distant rivals on the ground or on their way down.
 
 ## Story difficulty
 
@@ -16,6 +16,6 @@ The chosen difficulty applies throughout a story. On Normal and Hard, a chapter�
 
 ## Reading the simulations
 
-The default balance run uses seed `20261115`, 100 fights per matchup and alternating sides. For a change to a regular fighter’s stats, compare the regular-roster table, which excludes the Emperor. For bot behavior, read the table for each fighter against the other nine. It includes the playable Emperor. A separate series measures Kenji against the story boss with his special rules.
+The default balance run uses seed `20261115`, 100 fights per matchup and alternating sides. For a change to a regular fighter’s stats, compare the regular-roster table, which excludes the Emperor. For bot behavior, read the table for each fighter against the other ten. It includes the playable Emperor. A separate series measures Kenji against the story boss with his special rules.
 
 Scores count a draw as half a win. A simulated fight that reaches its time limit compares health percentages and can record a draw. A tied timer in a player match starts sudden death. See the [balance targets and seed override](../AGENTS.md#testing), [bot decisions](../js/ai.js) and [simulation](../tests/sim.js).

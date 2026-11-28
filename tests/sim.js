@@ -75,7 +75,7 @@
   }
 
   print('\n== Roster balance at NORMAL vs NORMAL (row fighter win rate) ==');
-  const regular = ids.filter((id) => !HF.FIGHTER[id].locked);
+  const regular = ids.filter((id) => id !== 'emperor');
   const regularRows = {};
   for (const id of regular) regularRows[id] = { w: 0, g: 0 };
   const rows = {};
@@ -115,7 +115,7 @@
     }
     for (const id of ids) scores[id][level + '/' + opponent] = points[id] / ((ids.length - 1) * N);
   }
-  print('\n== Each fighter vs the other nine (draws count half) ==');
+  print('\n== Each fighter vs the other ' + (ids.length - 1) + ' (draws count half) ==');
   print('fighter  Normal/baseline  Normal/Normal  Hard/Normal  Hard/Hard');
   for (const id of ids) {
     const score = scores[id];

@@ -32,9 +32,9 @@ var Image = function () {};
     check(scene.stage.def.id === (chapter.stage || HF.FIGHTER[chapter.opp].stage), 'Wrong chapter arena');
     check(scene.stage.setting === chapter.setting, 'Wrong chapter scenery');
   }
-  function clear(id) {
+  function clear(id, expectedUnlock = null) {
     const route = HF.STORIES[id];
-    const firstArt = !HF.unlocks.artwork[id], firstEmperor = !HF.unlocks.emperor;
+    const firstArt = !HF.unlocks.artwork[id];
     begin(id);
     route.chapters.forEach((c, index) => {
       const card = game.scene;
@@ -65,26 +65,52 @@ var Image = function () {};
     check(art.epilogue === (!firstArt && route.repeatEpilogue || route.epilogue), 'Wrong ending: ' + id);
     check(HF.store.get('unlocks').artwork[id] && HF.store.get('unlocks').emperor, 'Rewards must persist');
     art.onDone();
-    check(game.scene instanceof HF.CreditsScene && game.scene.unlocked === firstEmperor, 'Wrong unlock announcement');
+    check(game.scene instanceof HF.CreditsScene && game.scene.unlocked === expectedUnlock, 'Wrong unlock announcement: ' + id);
     const gallery = new HF.GalleryScene(id);
     check(gallery.isOpen(HF.FIGHTER[id]), 'Gallery did not unlock');
     gallery.pick(id);
     check(game.scene.epilogue === route.epilogue, 'Missing Gallery epilogue');
   }
 
-  const starters = HF.FIGHTERS.filter(f => f.id !== 'emperor');
+  function grannyAvailable(open) {
+    const granny = HF.FIGHTER.granny;
+    check(new HF.StoryScene().isOpen(granny) === open, 'Granny story availability');
+    for (const mode of ['cpu', '2p']) {
+      const select = new HF.SelectScene({ mode });
+      const index = select.roster.indexOf(granny);
+      check(select.available(index) === open, 'Granny versus availability: ' + mode);
+      select.cur[0] = index;
+      select.pick(0);
+      check(select.picked[0] === (open ? 'granny' : null), 'Granny versus selection: ' + mode);
+    }
+  }
+  const starters = HF.FIGHTERS.filter(f => !f.locked);
   starters.forEach((fighter, index) => {
     HF.unlocks = { emperor: false, artwork: {} };
     HF.setLanguage(index % 2 ? 'en' : 'ru');
     HF.settings.rounds = [1, 3, 5][index % 3];
-    clear(fighter.id);
+    clear(fighter.id, 'emperor');
+    grannyAvailable(false);
   });
   // Pre-Gallery saves have already opened Emperor but have no completed hero artwork.
   HF.unlocks = { emperor: true, artwork: {} };
   HF.settings.rounds = 3;
   clear('kenji');
   clear('kenji');
-  clear('emperor');
+  starters.slice(1).forEach(f => clear(f.id));
+  grannyAvailable(false);
+  clear('emperor', 'granny');
+  HF.unlocks = HF.store.get('unlocks');
+  grannyAvailable(true);
+  check(!new HF.GalleryScene().isOpen(HF.FIGHTER.granny), 'Granny must earn her own illustration');
+  clear('granny');
+  clear('granny');
+  // A returning player can finish Emperor early and collect any starter as their tenth ending.
+  delete HF.unlocks.artwork.nori;
+  HF.unlocks.artwork.unrelated = true;
+  grannyAvailable(false);
+  clear('nori', 'granny');
+  grannyAvailable(true);
   HF.setLanguage('ru');
   for (const [rounds, expected] of [[1, 'ОДИН'], [3, 'ДО 2 ПОБЕД'], [5, 'ДО 3 ПОБЕД']]) {
     HF.settings.rounds = rounds;
@@ -107,5 +133,5 @@ var Image = function () {};
     menu('GIVE UP');
     check(game.scene instanceof HF.TitleScene, 'Giving up must return to the title');
   }
-  print('Story OK: ten routes, nine first clears, returning saves, chapter stages, rounds, retries and Gallery epilogues');
+  print('Story OK: eleven routes, both fighter unlocks, returning saves, chapter stages, rounds, retries and Gallery epilogues');
 })();

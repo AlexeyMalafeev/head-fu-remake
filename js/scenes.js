@@ -93,13 +93,12 @@
   const SELECT_OPTIONS_Y = 365;
   const DIFFICULTY_Y = 390;
 
-  function cardPos(k, n) {
-    // The last fighter is the boss. Give the boss and Random their own row.
-    const regular = n - 2;
+  function cardPos(k, n, regular) {
+    // The unlockable fighters and Random share the bottom row.
     const extra = k >= regular;
     const row = extra ? Math.ceil(regular / COLS) : Math.floor(k / COLS);
     const col = extra ? k - regular : k % COLS;
-    const count = extra ? 2 : Math.min(COLS, regular - row * COLS);
+    const count = extra ? n - regular : Math.min(COLS, regular - row * COLS);
     const step = extra ? 88 : 78;
     return { row, x: W / 2 + (col - (count - 1) / 2) * step, y: 108 + row * 65 + (extra ? 10 : 0) };
   }
@@ -111,7 +110,8 @@
       this.t = 0;
       this.roster = HF.FIGHTERS;
       this.n = this.roster.length + 1; // last card is RANDOM
-      this.cards = Array.from({ length: this.n }, (_, k) => cardPos(k, this.n));
+      const starters = this.roster.filter(f => !f.locked).length;
+      this.cards = Array.from({ length: this.n }, (_, k) => cardPos(k, this.n, starters));
       this.cur = o.keep ? o.keep.cur.slice() : [0, 1];
       this.picked = [null, null];
       this.phase = 'pick';
@@ -712,7 +712,7 @@
         const x = 60 + col * 300, y = crowded ? 395 + row * 31 : 404 + row * 40;
         HF.drawHead(ctx, f.id, { x, y, r: crowded ? 12 : 15, facing: 1, expr: 'happy', t: this.t + i });
         U.text(ctx, HF.t(f.name).split(' ')[0] + ': ' + HF.t(f.abilityName), x + 24, y - 6, { maxWidth: 256, size: 15, display: false, weight: 700, align: 'left', lw: 4, color: f.color });
-        const short = { airjump: 'jump again in the air', dash: 'untouchable side dash', pound: 'ground pound + shockwave', glide: 'hold to hover', frost: 'freezing snowflake', spring: 'hold & release: mega jump', hat: 'plant a hat that stuns on landing', recall: 'tap to mark, tap again to return', chime: 'tap in midair, then touch a wall', royal: 'straight / diagonal fireball' }[f.ability];
+        const short = { airjump: 'jump again in the air', dash: 'untouchable side dash', pound: 'ground pound + shockwave', glide: 'hold to hover', frost: 'freezing snowflake', spring: 'hold & release: mega jump', hat: 'plant a hat that stuns on landing', recall: 'tap to mark, tap again to return', chime: 'tap in midair, then touch a wall', royal: 'straight / diagonal fireball', yarn: 'roll yarn that rebounds once' }[f.ability];
         U.text(ctx, short, x + 24, y + 11, { maxWidth: 256, size: 13, display: false, weight: 600, align: 'left', lw: 3 });
       });
       U.text(ctx, HF.Input.touch.enabled ? 'tap anywhere to go back' : 'press any key to go back', W / 2, 524, { size: 15, display: false, color: '#cfc6ea', lw: 4 });

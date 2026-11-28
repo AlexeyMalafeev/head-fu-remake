@@ -121,7 +121,13 @@
         life: 1.8,
         t: 0,
       };
-      if (trajectory === 'down') {
+      if (type === 'yarn') {
+        p.r = 16;
+        p.y = HF.GROUND - p.r;
+        p.vx = dir * 520;
+        p.life = 4;
+        p.bounced = false;
+      } else if (trajectory === 'down') {
         p.vx = dir * 304;
         p.vy = 304;
       } else if (trajectory === 'arc') {
@@ -140,6 +146,18 @@
         p.vy += p.g * dt;
         p.x += p.vx * dt;
         p.y += p.vy * dt;
+        if (p.type === 'yarn') {
+          const wall = p.vx < 0 ? HF.ARENA_L + p.r : HF.ARENA_R - p.r;
+          if ((p.x - wall) * p.vx >= 0) {
+            if (p.bounced) {
+              p.dead = true;
+              continue;
+            }
+            p.x = wall;
+            p.vx = -p.vx;
+            p.bounced = true;
+          }
+        }
         if (p.y + p.r > HF.GROUND) {
           p.dead = true;
           this.emit('projGone', { x: p.x, y: HF.GROUND - 6, kind: p.type });
@@ -152,7 +170,12 @@
         const tgt = this.other(p.owner);
         if (!tgt.ko && Math.hypot(tgt.x - p.x, tgt.y - p.y) < tgt.r + p.r) {
           p.dead = true;
-          if (p.type === 'frost') {
+          if (p.type === 'yarn') {
+            const dir = U.sign(p.vx);
+            if (tgt.hit(5, { hurt: 0.3, kx: dir * 190, ky: -300, dir }, this)) {
+              this.emit('trip', { f: tgt, x: tgt.x, y: tgt.y });
+            }
+          } else if (p.type === 'frost') {
             if (tgt.hit(3, { hurt: 0, freeze: 1.1, invuln: 0.4, dir: U.sign(p.vx) }, this)) this.emit('freeze', { f: tgt, x: tgt.x, y: tgt.y });
             else this.emit('projGone', { x: p.x, y: p.y, kind: p.type });
           } else {

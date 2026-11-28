@@ -4,7 +4,7 @@ All music, percussion, menu sounds, dialogue blips and combat effects are synthe
 
 ## Soundtrack
 
-Ten arenas have ten distinct looping themes. The remaining five tracks accompany the title, fighter selection, story scenes, victory and defeat. Credits reuse the title theme. Victory and defeat play once. The [arena guide](arenas.md) lists each battle theme by name.
+Eleven arenas have eleven distinct looping themes. The remaining five tracks accompany the title, fighter selection, story scenes, victory and defeat. Credits reuse the title theme. Victory and defeat play once. The [arena guide](arenas.md) lists each battle theme by name.
 
 Each song in `js/music.js` sets a tempo, an order of named parts and one or more channels. A bar contains 16 sixteenth-note steps. In a melodic channel, `C5` plays a note, `-` holds the previous note and `.` rests. `C5:4` lasts four steps. `C4/E4/G4` cycles through a chord’s pitches. Drum channels use one character per step, such as `k` for kick, `s` for snare and `h` for hi-hat.
 

@@ -18,6 +18,7 @@
     sumi:    { normal: 0.6127, hard: 0.6495 },
     poko:    { normal: 0.613, hard: 0.655 },
     emperor: { normal: 0.671, hard: 0.706 },
+    granny:  { normal: 0.64, hard: 0.68 },
   };
   HF.botSkill = (id, difficulty) => difficulty === 'easy' ? baseline : profiles[id][difficulty];
 
@@ -333,6 +334,12 @@
       if (!U.chance(p.special)) return false;
       const level = Math.abs(o.y - me.y);
       switch (me.ability) {
+        case 'yarn':
+          if (me.cool <= 0 && !o.invuln && (o.onGround || o.vy > 0) && adx > me.r + o.r) {
+            this.tapSpecial();
+            return true;
+          }
+          break;
         case 'frost':
           if (me.cool <= 0 && !o.helpless && !o.invuln && level < 60 && adx > 110 && adx < 650) {
             this.tapSpecial();

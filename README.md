@@ -51,10 +51,10 @@ In Story Mode and VS CPU, you can use either player's keys. Press Esc or P to pa
 
 ## Modes
 
-- **Story Mode.** Choose one of the nine starting fighters, then Easy, Normal or Hard. Finish any story on any difficulty to unlock Emperor Megadome as the tenth fighter in Story and both versus modes.
+- **Story Mode.** Choose one of the nine starting fighters, then Easy, Normal or Hard. Finish any story on any difficulty to unlock Emperor Megadome in Story and both versus modes. Complete all ten routes, including the Emperor’s, to unlock Granny in those same modes. Previously collected endings count.
 - **Gallery.** Completing a fighter’s story reveals their ending illustration and epilogue before the credits. Open Gallery from the title screen to revisit them. Your collection stays in the browser or app where you earned it. Complete the Emperor’s own story to collect his illustration.
 - **VS CPU.** Pick your fighter and opponent, choose Easy, Normal or Hard, then pick an arena. On Normal and Hard, each fighter anticipates your movement when lining up a stomp. Hard opponents react faster and aim more accurately.
-- **VS Player 2.** Share a keyboard or touchscreen, or connect two gamepads. In both versus modes, the nine starting fighters fill a 3 × 3 grid with the Emperor and Random below. Choose any of the ten arenas or select Random. Each arena has its own battle theme.
+- **VS Player 2.** Share a keyboard or touchscreen, or connect two gamepads. In both versus modes, the nine starting fighters fill a 3 × 3 grid with the Emperor, Granny and Random below. Choose any of the eleven arenas or select Random. Each arena has its own battle theme.
 - **How to Play.** See the fight rules, controls and special moves for your unlocked fighters.
 - **Options.** Adjust music and sound effects separately, toggle fullscreen, or change the match rules. Round times are 30, 45, 60, 90 or 99 seconds. Choose a single round, best of three (two wins), or best of five (three wins). The default is best of three with 60-second rounds.
 
@@ -76,6 +76,7 @@ Each stage card shows the fight number and the total, including the finale. Duri
 | Sumi and the Empty Wall | 4 | Find a way to paint movement on the gallery wall overlooking the bridge. |
 | Poko’s Silent Watch | 4 | Guide carts through the fog when the drivers can’t tell the bell from its echo. |
 | Megadome’s Day Off | 4 | Slip out of the palace for a quiet cup of tea. |
+| Granny and the Blanket Bout | 4 | Gather the pieces of the old dojo blanket and challenge Kenji for the right to decide its fate. |
 
 Story fights use your round and timer settings, with one exception. Kenji faces the Emperor in a single 99-second round. Wait for his helmet spikes to retract before stomping. At half health he enters rage and starts mixing arcing fireballs into his ground shots. See [story routes and Gallery rewards](docs/stories.md) for the opponents in each fight.
 
@@ -93,5 +94,6 @@ Story fights use your round and timer settings, with one exception. Kenji faces 
 | Sumi | Portrait Hall | Small and fragile, with precise air control | **Ink Recall.** Tap Special to mark your position on the ground or in the air. Tap again within two seconds to return. A rival covering the mark blocks the return. |
 | Poko | Palace Belfry | Sturdy, with a low jump and heavy stomps | **Wall Chime.** Tap Special in midair, then touch either wall to bounce up and back into the arena. Works once before landing and has a short cooldown. |
 | Emperor Megadome | Throne Room | Biggest head, unlockable | **Royal Rage.** Shoot a fireball straight ahead on the ground or diagonally down in the air. |
+| Granny | Granny’s Workroom | Nimble, unlockable | **Loose End.** Tap Special on the ground to roll a ball of yarn. It trips a rival for 5 damage and can catch them on the way back from a wall. |
 
 For exact stats, damage and move timings, see the [fighter reference](docs/fighters.md) and [combat rules](docs/combat.md). Release history is in the [changelog](CHANGELOG.md). Build and test instructions are in the [contributor guide](AGENTS.md).

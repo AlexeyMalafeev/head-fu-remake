@@ -352,12 +352,14 @@
     }
     finish() {
       const newArtwork = !HF.unlocks.artwork[this.id];
-      const newEmperor = !HF.unlocks.emperor;
+      const hadGranny = HF.fighterUnlocked(HF.FIGHTER.granny);
+      let unlocked = HF.unlocks.emperor ? null : 'emperor';
       HF.unlocks.artwork[this.id] = true;
       HF.unlocks.emperor = true;
+      if (!hadGranny && HF.fighterUnlocked(HF.FIGHTER.granny)) unlocked = 'granny';
       HF.saveUnlocks();
       HF.Game.go(new ArtworkScene(this.id, 'View credits',
-        () => HF.Game.go(new CreditsScene(this.route, newEmperor)), newArtwork,
+        () => HF.Game.go(new CreditsScene(this.route, unlocked)), newArtwork,
         newArtwork ? this.route.epilogue : (this.route.repeatEpilogue || this.route.epilogue)));
     }
     lost() {
@@ -371,9 +373,13 @@
   class FighterGrid {
     constructor(id) {
       this.t = 0;
-      this.cards = HF.FIGHTERS.map((f, i) => ({
-        f, x: 72 + (i % 5) * 166, y: 124 + Math.floor(i / 5) * 148, w: 152, h: 134,
-      }));
+      this.cols = Math.ceil(HF.FIGHTERS.length / 2);
+      this.cards = HF.FIGHTERS.map((f, i) => {
+        const row = Math.floor(i / this.cols);
+        const count = Math.min(this.cols, HF.FIGHTERS.length - row * this.cols);
+        const x = W / 2 + (i % this.cols - (count - 1) / 2) * 150 - 70;
+        return { f, x, y: 124 + row * 148, w: 140, h: 134 };
+      });
       this.selected = Math.max(0, this.cards.findIndex(({ f }) => f.id === id));
     }
     enter() {
@@ -388,7 +394,9 @@
         HF.Game.go(new HF.TitleScene());
         return;
       }
-      const step = inp.up || inp.down ? 5 : inp.left ? -1 : inp.right ? 1 : 0;
+      let step = inp.left ? -1 : inp.right ? 1 : 0;
+      if (inp.up || inp.down) step = this.selected < this.cols
+        ? Math.min(this.cols, this.cards.length - 1 - this.selected) : -this.cols;
       const pointed = m.moved || m.clicked ? this.cards.findIndex((card) => HF.UI.inRect(m, card)) : -1;
       const next = pointed >= 0 ? pointed : (this.selected + step + this.cards.length) % this.cards.length;
       if (next !== this.selected) HF.Audio.play('move');
@@ -432,6 +440,7 @@
       const f = this.cards[this.selected].f;
       const route = HF.STORIES[f.id];
       const hint = this.isOpen(f) ? HF.t('{title} · {n} fights', { title: HF.t(route.title), n: route.chapters.length })
+        : f.id === 'granny' ? 'Finish all ten other stories, including the Emperor’s, to unlock Granny.'
         : 'Finish any story to unlock the Emperor.';
       U.text(ctx, hint, W / 2, 441, { size: 21, display: false });
     }
@@ -814,7 +823,7 @@
     ['Gonta  -  The Mountain', 22],
     ['Poko  -  The Bell Ringer', 22],
     ['Emperor Megadome  -  The Biggest Head', 22],
-    ['and Granny as herself', 22],
+    ['Granny  -  The Royal Knitter', 22],
     ['', 30],
     ['BASED ON', 30, '#7bdff2'],
     ['a lost Flash classic,', 22],
@@ -825,13 +834,13 @@
     ['', 40],
     ['THANK YOU FOR PLAYING!', 40, '#ffe14d'],
   ];
-  const CREDIT_HEADS = [...HF.FIGHTERS.map((f) => f.id), 'granny'];
+  const CREDIT_HEADS = HF.FIGHTERS.map((f) => f.id);
 
   class CreditsScene {
-    constructor(route, newEmperor) {
+    constructor(route, unlocked) {
       this.emperorHat = route === KENJI ? 'beanie' : null;
       this.t = 0;
-      this.unlocked = newEmperor;
+      this.unlocked = unlocked;
       this.scroll = 0;
       this.doneT = 0;
       this.fx = new HF.FX();
@@ -880,9 +889,10 @@
         HF.UI.panel(ctx, -300, -150, 600, 300, { fill: 'rgba(40,20,70,0.95)' });
         if (this.unlocked) {
           U.text(ctx, 'NEW FIGHTER UNLOCKED!', 0, -110, { size: 36, color: '#ffe14d' });
-          HF.drawHead(ctx, 'emperor', { x: 0, y: -10, r: 64, facing: 1, expr: 'sparkle', t: this.t, hat: this.emperorHat });
-          U.text(ctx, 'EMPEROR MEGADOME', 0, 90, { size: 30, color: '#c9a7ff' });
-          U.text(ctx, 'Play as Emperor Megadome in Story and Versus.', 0, 122, { maxWidth: 550, size: 17, display: false, weight: 700, lw: 4 });
+          HF.drawHead(ctx, this.unlocked, { x: 0, y: -10, r: 64, facing: 1, expr: 'sparkle', t: this.t, hat: this.unlocked === 'emperor' ? this.emperorHat : null });
+          U.text(ctx, HF.FIGHTER[this.unlocked].name, 0, 90, { size: 30, color: '#c9a7ff' });
+          const hint = this.unlocked === 'granny' ? 'Play as Granny in Story and Versus.' : 'Play as Emperor Megadome in Story and Versus.';
+          U.text(ctx, hint, 0, 122, { maxWidth: 550, size: 17, display: false, weight: 700, lw: 4 });
         } else {
           U.text(ctx, 'THE END', 0, 0, { size: 60, color: '#ffe14d' });
         }

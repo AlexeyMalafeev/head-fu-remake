@@ -157,6 +157,21 @@
       abilityDesc: 'Spit a fireball straight ahead on the ground or diagonally down in the air.',
       quotes: ['BOW BEFORE THE DOME.', 'My head is big. My win is bigger.', 'Kneel! ...Oh right, no knees.'],
     },
+    {
+      id: 'granny',
+      name: 'GRANNY',
+      title: 'The Royal Knitter',
+      color: '#c77dff',
+      voice: 1.1,
+      stage: 'workroom',
+      locked: true,
+      stats: { hp: 122, speed: 320, jump: 940, gravity: 1, radius: 43, power: 13, air: 0.95, bounce: 650, mass: 0.9 },
+      rating: { power: 3, speed: 3, jump: 3, health: 3 },
+      ability: 'yarn',
+      abilityName: 'Loose End',
+      abilityDesc: 'On the ground, roll a ball of yarn. It can trip your rival on the way out or after one bounce off the wall.',
+      quotes: ['I could do that with my glasses off.', 'Hold still. Your hat’s crooked.', 'Best two out of three, dear?'],
+    },
   ];
 
   HF.FIGHTER = {};
@@ -164,9 +179,11 @@
 
   // Characters who only appear in story scenes.
   HF.EXTRAS = {
-    granny: { id: 'granny', name: 'GRANNY', color: '#c77dff', voice: 1.1 },
     narrator: { id: 'narrator', name: '', color: '#ffffff', voice: 0.9 },
   };
 
-  HF.fighterUnlocked = (f) => !f.locked || HF.unlocks[f.id];
+  // Ending illustrations already record route clears, including those earned on older saves.
+  HF.fighterUnlocked = (f) => f.id === 'granny'
+    ? HF.FIGHTERS.every(other => other.id === 'granny' || HF.unlocks.artwork[other.id])
+    : !f.locked || HF.unlocks[f.id];
 })();

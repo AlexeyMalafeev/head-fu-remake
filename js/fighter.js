@@ -5,7 +5,7 @@
   const U = HF.U;
   const NONE = { left: false, right: false, jump: false, special: false };
 
-  const COOLDOWN = { dash: 1.0, pound: 1.8, frost: 2.0, hat: 4.2, recall: 2.8, chime: 1.4, royal: 2.2 };
+  const COOLDOWN = { dash: 1.0, pound: 1.8, frost: 2.0, hat: 4.2, recall: 2.8, chime: 1.4, royal: 2.2, yarn: 3.2 };
   const INK_WINDOW = 2;
   const POUND_SPEED = 1650;
   const DASH_SPEED = 820;
@@ -283,6 +283,12 @@
           }
           break;
         }
+        case 'yarn':
+          if (act && sp && onG && b.active && this.cool <= 0) {
+            this.cool = COOLDOWN.yarn;
+            b.spawnProj(this, 'yarn');
+          }
+          break;
         case 'frost':
           if (act && sp && this.cool <= 0) {
             this.cool = COOLDOWN.frost;

@@ -21,7 +21,7 @@ The browser or Android app keeps saves locally. Reopen the game in the same brow
 |---|---|
 | `headfu.settings` | Music, sound effects, language, round time and match length. |
 | `headfu.difficulty` | Last selected `easy`, `normal` or `hard` difficulty, shared by Story Mode and VS CPU. |
-| `headfu.unlocks` | `emperor` records whether the fighter is playable. `artwork` records completed stories by fighter ID. |
+| `headfu.unlocks` | `emperor` records whether the fighter is playable. `artwork` records completed stories by fighter ID and opens Granny when it contains all ten other endings. |
 
 Story chapters and match scores last for the current run. Finish the ending dialogue to save that fighter’s illustration before the credits. The saved flag opens artwork bundled with the game. An older save that already has the Emperor gains an empty artwork collection until the player finishes stories. If storage is blocked, settings and rewards can still change during the session, but those changes can be lost on reload.
 

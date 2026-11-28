@@ -9,9 +9,9 @@ For a first match, start with the [download links and quick controls](../README.
 | [Modes and screens](modes.md) | How to start a story or versus match, read the fight screen, restart and rematch |
 | [Controls](controls.md) | Keyboard, gamepad and touch bindings in fights, menus and two-player selection |
 | [Combat](combat.md) | Jump height, stomps, clashes, damage, round wins and sudden death |
-| [Fighters](fighters.md) | Stats for all ten fighters, how to use each special and when it becomes available again |
+| [Fighters](fighters.md) | Stats for all eleven fighters, how to use each special and when it becomes available again |
 | [Computer opponents](ai.md) | Difficulty levels, how bots aim and how to interpret their balance results |
-| [Stories and Gallery](stories.md) | All ten routes, opponent order, retries, endings and unlock conditions |
+| [Stories and Gallery](stories.md) | All eleven routes, opponent order, retries, endings and unlock conditions |
 | [Arenas](arenas.md) | Each fighter’s home stage, its music and how scenery changes during stories |
 | [Settings and saves](settings.md) | Available options, defaults and which progress survives the end of a session |
 

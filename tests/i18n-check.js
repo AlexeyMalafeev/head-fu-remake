@@ -16,6 +16,7 @@
     for (const c of route.chapters) scripts.push({ lines: c.pre }, { lines: c.post });
   }
   source.push('Choose a fighter and play their story.', 'In this valley, everyone is just a head. A bout of Head-Fu settles most arguments.', 'Play as Emperor Megadome in Story and Versus.', 'GAME CAST', 'FINAL STAGE {n} / {total}', 'TAP TO ADVANCE');
+  source.push('Finish all ten other stories, including the Emperor’s, to unlock Granny.', 'Play as Granny in Story and Versus.', 'Granny  -  The Royal Knitter', 'roll yarn that rebounds once', 'WHOOPS!');
   for (const script of scripts) {
     for (const line of script.lines) {
       source.push(line.text);

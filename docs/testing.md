@@ -10,7 +10,7 @@ Run `./tests/run-tests.sh` from the repository root on macOS. The runner uses th
 | Input | Exercise keys, pointer presses, cancellation, simultaneous touches, both players’ button groups, pause and audio unlock. [Input check](../tests/input-check.js) |
 | Translation | Look up fighter, stage and story text, then check the language setting, message templates, wrapping and dialogue reveal. [Translation check](../tests/i18n-check.js) |
 | Story and Gallery | Follow real scene transitions and supply round results. Check chapter stages, retries, round targets, first and repeat endings, and returning saves. [Story check](../tests/story-check.js) |
-| Special moves | Check both sides of the arena and the timing of [Pop-Up Hat](../tests/hat-check.js), [Ink Recall](../tests/ink-check.js), [Wall Chime](../tests/chime-check.js), [Quake Pound](../tests/quake-check.js) and [Royal Rage](../tests/royal-check.js). |
+| Special moves | Check both sides of the arena and the timing of [Pop-Up Hat](../tests/hat-check.js), [Ink Recall](../tests/ink-check.js), [Wall Chime](../tests/chime-check.js), [Quake Pound](../tests/quake-check.js), [Royal Rage](../tests/royal-check.js) and [Loose End](../tests/yarn-check.js). |
 | Balance | Simulate computer fights with a repeatable seed. Compare difficulty tiers, regular fighters and Kenji’s final boss. Positions must remain finite and above the floor. [Simulation](../tests/sim.js) · [Reading the results](ai.md#reading-the-simulations) |
 | Release metadata | Check the game version and codename against the latest released changelog heading, the version against Android, and the reference sequence of seeded random values. [Engineering check](../tests/engineering-check.js) |
 

@@ -22,8 +22,8 @@ reference for each game system.
 - `HF.store` in `js/util.js` saves preferences in `headfu.settings` and the
   last difficulty chosen in Story Mode or VS CPU in `headfu.difficulty`.
   In `headfu.unlocks`, `emperor` opens the fighter and `artwork` records
-  each completed fighter by ID. Older saves can have the Emperor unlocked
-  and an empty Gallery. The preview keeps these values in `localStorage`
+  each completed fighter by ID. Granny opens when all ten other IDs have
+  endings. Older saves can have the Emperor unlocked and an empty Gallery. The preview keeps these values in `localStorage`
   between sessions. Restore the original values after testing.
 
 ## Testing
@@ -54,11 +54,13 @@ after every change to game code:
    jumps or landings on the impact frame for either player side.
 9. **Royal Rage** (`tests/royal-check.js`) checks straight ground fireballs,
    arcing rage shots and diagonal airborne hits from either side.
+   **Loose End** (`tests/yarn-check.js`) checks grounded rolls, wall rebounds,
+   dodges, damage, cooldown and round resets for Granny on either side.
 10. **Simulations** (`tests/sim.js`) report the difficulty ladder, regular roster
     balance and story boss results. They also score each Normal and Hard bot
-    against the other nine fighters at its own tier and one tier below.
+    against the other ten fighters at its own tier and one tier below.
     The simulations throw on a NaN position or a head below the floor.
-11. **Story flow** (`tests/story-check.js`) follows all ten routes through their
+11. **Story flow** (`tests/story-check.js`) follows all eleven routes through their
     chapter cards, dialogue, round results, ending screens, Gallery and credits.
     It supplies win, loss and draw results to the match scene to check round
     counts, retries, fresh and returning saves, and Russian win targets.
@@ -69,7 +71,7 @@ so changing one fighter does not change the samples for unrelated fights.
 The default is seed `20261115`, with 100 fights per matchup and alternating
 sides. Compare the regular-roster table (boss excluded) when balancing the
 regular fighters’ stats. For bot rules, use the table scoring each fighter
-against the other nine, including playable Emperor. Easy preserves the
+against the other ten, including playable Emperor. Easy preserves the
 former Normal rules. Each Normal bot should score at least 60% against
 Easy, and each Hard bot 65–75% against Normal. Aim for 45–55% within each
 tier, with Emperor allowed a 5–10 percentage point advantage over even.
@@ -157,11 +159,11 @@ js/util.js        HF namespace, constants, math and drawing helpers, HF.store, s
 js/i18n.js        Russian translation catalog, language selection and message formatting
 js/input.js       keyboard, gamepad, pointer and multi-touch controls
 js/audio.js       Web Audio synth voices and all sound effects
-js/music.js       the soundtrack (15 tracks in a text notation) and its sequencer
+js/music.js       the soundtrack (16 tracks in a text notation) and its sequencer
 js/fighters.js    roster: stats, abilities, quotes
 js/faces.js       head drawing for every character, facial expressions
 js/fx.js          particles, comic hit words, screen shake
-js/stages.js      ten arena backgrounds, ambient particles and story-specific scenery
+js/stages.js      eleven arena backgrounds, ambient particles and story-specific scenery
 js/fighter.js     one fighter's physics, abilities and mood
 js/battle.js      a fight's simulation: collisions, stomps, clashes, projectiles
 js/ai.js          computer opponent (reaction delay and skill by difficulty)
@@ -169,7 +171,7 @@ js/ui.js          menus, panels, logo
 js/match.js       fight scene: rounds, timer, HUD, effects, pause
 js/scenes.js      title, fighter select, results, options, how-to-play
 js/story.js       Kenji and Gonta scripts, story flow, cutscenes, Gallery and credits
-js/story-routes.js  scripts for the other eight fighters, added to HF.STORIES
+js/story-routes.js  scripts for the other nine fighters, added to HF.STORIES
 js/main.js        Android startup screen, canvas scaling, main loop, scene transitions
 assets/           Android opening artwork and ending illustrations with Gallery thumbnails
 android/          native Android WebView app and Gradle build

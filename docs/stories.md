@@ -18,6 +18,7 @@ Each row lists the opponents in play order, including the finale.
 | Sumi and the Empty Wall | 4 | Momo, Kenji, Poko, Sensei Fuzz |
 | Poko’s Silent Watch | 4 | Bao, Sumi, Yuki, Gonta |
 | Megadome’s Day Off | 4 | Gonta, Nori, Momo, Bao |
+| Granny and the Blanket Bout | 4 | Nori, Sensei Fuzz, Yuki, Kenji (in Granny’s Workroom) |
 
 The intro leads into a stage card, a conversation and a fight. A card marked **Final Stage** still counts toward the total shown. Win the match to see the next scene. After a loss, **Retry** restarts that chapter’s fight at round one with the same opponent and difficulty. The prompt waits for a choice. **Give Up** ends the run. Starting Story Mode again begins a new run.
 
@@ -27,8 +28,8 @@ The showdown in the Throne Room is a single round with a 99-second time limit. M
 
 ## Collecting the endings
 
-After the ending dialogue, the game saves the fighter’s illustration and shows it with the epilogue. Continue to the credits. The first story completion also unlocks the Emperor, and the credits announce the new fighter. To fill his Gallery slot, finish **Megadome’s Day Off**.
+After the ending dialogue, the game saves the fighter’s illustration and shows it with the epilogue. Continue to the credits. The first story completion also unlocks the Emperor, and the credits announce the new fighter. To fill his Gallery slot, finish **Megadome’s Day Off**. Collect his ending and the nine starting fighters’ endings in any order to unlock Granny. A save with those ten endings already has her. Her own story earns the eleventh illustration.
 
 Open **Gallery** on the title screen to see which illustrations you have collected. Choose an unlocked thumbnail to see the full image and its original epilogue. Kenji gets a different caption when you finish his story again. His Gallery entry keeps the first-clear caption. Returning players who unlocked the Emperor before the Gallery was introduced keep him and can earn each illustration by completing its story.
 
-Kenji and Gonta’s scripts and the shared story screens are in [story.js](../js/story.js). The other eight routes are in [story-routes.js](../js/story-routes.js). The [story flow check](../tests/story-check.js) follows all ten routes through their rewards.
+Kenji and Gonta’s scripts and the shared story screens are in [story.js](../js/story.js). The other nine routes are in [story-routes.js](../js/story-routes.js). The [story flow check](../tests/story-check.js) follows all eleven routes through their rewards.

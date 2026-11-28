@@ -280,7 +280,7 @@
       for (const p of this.battle.proj) {
         if (Math.random() < 0.5) {
           if (p.type === 'frost') this.fx.add({ kind: 'spark', x: p.x, y: p.y, vx: -p.vx * 0.1 + U.rand(-30, 30), vy: U.rand(-30, 30), r: 2, life: 0.3, color: '#e8fbff', drag: 2 });
-          else this.fx.embers(p.x, p.y, 1);
+          else if (p.type === 'fire') this.fx.embers(p.x, p.y, 1);
         }
       }
     }
@@ -350,7 +350,12 @@
             A.play('hit');
             break;
           case 'shoot':
-            A.play(e.kind === 'frost' ? 'frost' : 'fireball');
+            A.play({ frost: 'frost', yarn: 'bump', fire: 'fireball' }[e.kind]);
+            break;
+          case 'trip':
+            fx.word(e.x, e.y - 70, 'WHOOPS!', { color: '#ffaac4', size: 26 });
+            fx.puff(e.x, HF.GROUND - 12, 7, '#f4a6be', 0.8);
+            A.play('hit');
             break;
           case 'freeze':
             fx.shards(e.x, e.y, 10);
@@ -628,7 +633,31 @@
     drawProj(ctx, p) {
       ctx.save();
       ctx.translate(p.x, p.y);
-      if (p.type === 'frost') {
+      if (p.type === 'yarn') {
+        const r = p.r, back = -Math.sign(p.vx);
+        ctx.strokeStyle = '#ffadc5';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(0, r - 2);
+        ctx.bezierCurveTo(back * 28, r - 10, back * 29, r + 2, back * 42, r - 2);
+        ctx.stroke();
+        ctx.rotate(p.x / r);
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, TAU);
+        ctx.fillStyle = '#c64471';
+        ctx.fill();
+        ctx.strokeStyle = HF.OUTLINE;
+        ctx.stroke();
+        ctx.clip();
+        ctx.strokeStyle = '#ffaac4';
+        ctx.lineWidth = 2;
+        for (let x = -r; x <= r; x += 6) {
+          ctx.beginPath();
+          ctx.moveTo(x - 8, -r);
+          ctx.quadraticCurveTo(x + 12, -2, x, r);
+          ctx.stroke();
+        }
+      } else if (p.type === 'frost') {
         ctx.rotate(p.t * 8);
         ctx.fillStyle = 'rgba(190,240,255,0.45)';
         ctx.beginPath();

@@ -641,4 +641,78 @@
       ],
     },
   };
+
+  HF.STORIES.granny = {
+    title: 'Granny and the Blanket Bout',
+    retry: 'I’ve come back from worse tangles.',
+    epilogue: 'Kenji kept the crooked stitch.',
+    intro: {
+      bg: 'workroom', left: 'granny', right: 'kenji',
+      lines: [
+        { who: 'kenji', face: 'worried', text: 'Gran? I washed the dojo blanket. The blue corner went one way and the pink corner went the other.' },
+        { who: 'granny', face: 'think', text: 'Oh, that seam. I sewed it the night before my first Blanket Bout. My teeth were chattering. See how the stitches wobble?' },
+        { who: 'kenji', face: 'shock', text: 'YOU fought for the winter trophy? I thought you just made it!' },
+        { who: 'granny', face: 'smug', text: 'Won it, too. Fetch the old blue square. I’ll round up the other corners. We’ve got time for a rematch before it snows.' },
+      ],
+    },
+    chapters: [
+      {
+        opp: 'nori', rank: 0,
+        pre: [
+          { who: 'nori', face: 'proud', text: 'This pink square landed on my hat rack. Excellent drape. I’ve already had two offers.' },
+          { who: 'granny', face: 'focus', text: 'Feel those four little knots? Your mum tied one for every time she put me on the floor.' },
+          { who: 'nori', face: 'smug', text: 'Mum never told me that. What do you say I try for five?' },
+          { who: 'granny', face: 'wink', text: 'Mind the wool, dear. It comes back off the wall.' },
+        ],
+        post: [
+          { who: 'nori', face: 'stun', text: 'But I jumped over the yarn! What caught me from behind?' },
+          { who: 'granny', face: 'happy', text: 'Same ball on the way back, dear. Now, which way did the green square go?' },
+          { who: 'nori', face: 'think', text: 'Last I saw, it was stuck to a very dignified eyebrow.' },
+        ],
+      },
+      {
+        opp: 'sensei', rank: 1.5,
+        pre: [
+          { who: 'sensei', face: 'proud', text: 'I caught your corner. I believe I also hold the valley record for keeping it in the air.' },
+          { who: 'granny', face: 'wink', text: 'Still showing off for me, Fuzz? First one to touch the floor puts the kettle on.' },
+          { who: 'sensei', face: 'blush', text: 'In that case I’m rather hoping to lose.' },
+        ],
+        post: [
+          { who: 'sensei', face: 'happy', text: 'Jasmine, then. And look up the pass. Something blue is flapping on Yuki’s course.' },
+        ],
+      },
+      {
+        opp: 'yuki', rank: 3,
+        pre: [
+          { who: 'yuki', face: 'focus', text: 'Kenji left the blue square here to dry. I put it at the end of the beginners’ run. They like landing on it.' },
+          { who: 'granny', face: 'think', text: 'I used to land on that bit. It used to be twice as thick, too.' },
+          { who: 'yuki', face: 'smug', text: 'Come show the class how a champion lands. I’ll give you a good hard bout first.' },
+        ],
+        post: [
+          { who: 'granny', face: 'stun', text: 'Flat on her face, apparently. Hear that? The little ones stopped being afraid to fall.' },
+          { who: 'yuki', face: 'happy', text: 'They want another go. When you’ve mended it, could they use the whole blanket?' },
+        ],
+      },
+      {
+        opp: 'kenji', rank: 4, stage: 'workroom',
+        pre: [
+          { who: 'kenji', face: 'happy', text: 'Got the blue square home! I left a space in the trophy case for the whole thing.' },
+          { who: 'granny', face: 'focus', text: 'I’d rather it had another winter of dents in it. Blanket Bout rules. Winner chooses where it goes.' },
+          { who: 'kenji', face: 'smug', text: 'You know I’ve been practising that second jump?' },
+          { who: 'granny', face: 'proud', text: 'Who do you think taught you the first one?' },
+        ],
+        post: [],
+      },
+    ],
+    ending: {
+      bg: 'workroom', left: 'granny', right: 'kenji',
+      lines: [
+        { who: 'narrator', text: 'Granny joined the old squares with a red seam. Kenji shut the empty trophy case and tucked the last loop through with his teeth.' },
+        { who: 'kenji', face: 'worried', text: 'Mine’s crooked. Shall I pull it out?' },
+        { who: 'granny', face: 'happy', text: 'Leave it. In forty winters you can point to it and say you fought me.' },
+        { who: 'narrator', bg: 'snow', right: 'yuki', text: 'By morning the blanket lay below the beginners’ jump. The first little head landed on the blue corner. The second missed the blanket and bounced off Granny.' },
+        { who: 'granny', face: 'wink', text: 'Good landing, love. The blanket’s softer. Try that next.' },
+      ],
+    },
+  };
 })();

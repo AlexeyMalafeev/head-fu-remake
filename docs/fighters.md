@@ -1,6 +1,6 @@
 # Fighters and special moves
 
-Nine fighters are available on a fresh save. Finish any fighter’s story on any difficulty to unlock Emperor Megadome for Story and both versus modes.
+Nine fighters are available on a fresh save. Finish any fighter’s story on any difficulty to unlock Emperor Megadome for Story and both versus modes. Complete the nine starting routes and the Emperor’s route on any difficulty to unlock Granny.
 
 ## Base stats
 
@@ -18,6 +18,7 @@ Speed and jump launch are measured in logical pixels per second. Stomp power is 
 | Sumi | 94 | 340 | 945 | 12 |
 | Poko | 142 | 322 | 910 | 15 |
 | Emperor Megadome | 190 | 270 | 1000 | 15 |
+| Granny | 122 | 320 | 940 | 13 |
 
 Bao takes 80% of ordinary stomp damage and the playable Emperor takes 70%, before rounding. The Emperor in Kenji’s final battle has 130 health, takes full stomp damage and has special helmet and rage phases. [Boss fight](stories.md#kenjis-final-battle)
 
@@ -35,5 +36,6 @@ Bao takes 80% of ordinary stomp damage and the playable Emperor takes 70%, befor
 | Sumi · Ink Recall | Tap Special to mark your spot, then tap again within two seconds. You return to that spot with your movement stopped. An occupied destination consumes the mark. Two Sumis trying to return to overlapping marks block each other. | 2.8 seconds after using or losing the mark. |
 | Poko · Wall Chime | Tap Special in midair and steer into either wall for an upward rebound. Landing or taking a hit cancels a primed chime. | After a rebound, land and let the 1.4-second cooldown finish. |
 | Emperor Megadome · Royal Rage | Fire straight ahead on the ground or diagonally downward in midair. A fireball deals 7 damage. | The playable Emperor can fire every 2.2 seconds. |
+| Granny · Loose End | Press Special on the ground. Yarn rolls along the floor, rebounds off the first wall and unravels at the second. A hit trips the opponent for 5 damage. Jump over the yarn to avoid it in either direction. | 3.2 seconds after rolling. |
 
 The [roster](../js/fighters.js) defines stats and move names. The [fighter](../js/fighter.js) handles activation, timers and movement. The [battle](../js/battle.js) resolves hits and interactions between both fighters.

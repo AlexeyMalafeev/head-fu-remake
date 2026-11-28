@@ -755,6 +755,104 @@
         floorPlanks(ctx, '#8a605f', '#513649', '#704553');
       },
     },
+    {
+      id: 'workroom',
+      name: 'Granny’s Workroom',
+      music: 'workroom',
+      ambient: 'glow',
+      draw(ctx) {
+        sky(ctx, ['#593e4c', '#a97567', '#c58c68']);
+        // A frosty window above the long mending bench.
+        ctx.fillStyle = '#54383d';
+        ctx.fillRect(274, 72, 412, 244);
+        ctx.fillStyle = grad(ctx, 80, 306, ['#7b9fb8', '#f5d5b5']);
+        ctx.fillRect(284, 82, 392, 224);
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(284, 82, 392, 224);
+        ctx.clip();
+        mountains(ctx, 312, [[255, 258], [363, 143], [442, 222], [538, 135], [710, 263]], '#9496a8', '#f8eee0');
+        for (const x of [310, 372, 608, 653]) pine(ctx, x, 310, 98 + x % 48, '#536d73', '#d4e1de');
+        ctx.restore();
+        ctx.fillStyle = '#78544c';
+        ctx.fillRect(476, 82, 8, 224);
+        ctx.fillRect(284, 180, 392, 7);
+        ctx.fillRect(264, 306, 432, 12);
+
+        const wool = ['#bd6677', '#849c81', '#d5a354', '#827dab', '#7da5ac'];
+        for (const x of [42, 730]) {
+          for (const y of [168, 245]) {
+            ctx.fillStyle = '#69454a';
+            ctx.fillRect(x, y, 188, 10);
+            for (let i = 0; i < 5; i++) {
+              const cx = x + 9 + i * 35, h = 35 + (i * 7 + y) % 19;
+              const color = wool[(i + y + x) % wool.length];
+              if (y === 245) {
+                ctx.save();
+                ctx.translate(cx + 14, y - 14);
+                ctx.rotate((i % 3 - 1) * 0.2);
+                ctx.fillStyle = color;
+                ctx.beginPath();
+                ctx.ellipse(0, 0, 18, 14, 0, 0, TAU);
+                ctx.fill();
+                ctx.clip();
+                ctx.strokeStyle = 'rgba(255,237,211,0.4)';
+                for (let sx = -16; sx <= 16; sx += 5) {
+                  ctx.beginPath();
+                  ctx.moveTo(sx - 6, -14);
+                  ctx.quadraticCurveTo(sx + 13, 0, sx, 14);
+                  ctx.stroke();
+                }
+                ctx.restore();
+                continue;
+              }
+              ctx.fillStyle = '#553e44';
+              ctx.fillRect(cx, y - h, 28, h);
+              ctx.fillStyle = color;
+              ctx.fillRect(cx + 2, y - h + 4, 24, h - 8);
+              ctx.fillStyle = 'rgba(255,237,211,0.28)';
+              for (let dy = 9; dy < h - 6; dy += 5) ctx.fillRect(cx + 3, y - h + dy, 22, 1);
+            }
+          }
+        }
+        ctx.fillStyle = '#6a4340';
+        ctx.fillRect(144, 348, 672, 19);
+        for (const x of [162, 772]) ctx.fillRect(x, 367, 21, G - 367);
+        // Cast-iron kettle and two teacups at the end of the bench.
+        ctx.strokeStyle = '#49383b';
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.arc(714, 321, 17, Math.PI, TAU);
+        ctx.stroke();
+        ctx.fillStyle = '#49383b';
+        ctx.beginPath();
+        ctx.ellipse(714, 334, 22, 15, 0, 0, TAU);
+        ctx.moveTo(698, 338);
+        ctx.lineTo(684, 316);
+        ctx.lineTo(704, 328);
+        ctx.fill();
+        ctx.fillStyle = '#bd986f';
+        ctx.fillRect(703, 320, 22, 3);
+        for (const x of [660, 748]) {
+          ctx.fillStyle = '#c3cfc3';
+          U.roundRect(ctx, x, 335, 16, 13, 4);
+          ctx.fill();
+          ctx.fillStyle = '#8e6651';
+          ctx.fillRect(x + 2, 336, 12, 3);
+        }
+        // The old patchwork blanket hangs over the edge of the bench.
+        for (let col = 0; col < 8; col++) {
+          for (let row = 0; row < 3; row++) {
+            const x = 324 + col * 39, y = 344 + row * 27;
+            ctx.fillStyle = wool[(col * 2 + row * 3) % wool.length];
+            ctx.fillRect(x, y, 39, 27);
+            ctx.fillStyle = '#e1baa0';
+            for (let sx = 2; sx < 39; sx += 8) ctx.fillRect(x + sx, y + 2, 4, 1);
+          }
+        }
+        floorPlanks(ctx, '#b37e61', '#80544c', '#98664f');
+      },
+    },
   ];
 
   HF.STAGES = STAGES;

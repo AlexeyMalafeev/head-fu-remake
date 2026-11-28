@@ -17,4 +17,4 @@ The game draws on a 960 × 540 logical canvas. The browser scales it to fit the 
 | Unlocked Gallery tile | `assets/endings/<fighter-id>-thumb.webp` |
 | Android launcher | Native drawable resources for Kenji stomping Momo, including a monochrome variant for themed launchers. [Adaptive icon](../android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml) |
 
-Each of the ten fighters has both ending image sizes. The Gallery loads thumbnails for unlocked tiles and loads the full illustration when one is opened. When replacing an ending illustration, update the matching thumbnail too. Both files go into the Android build through the same asset sync. [Ending images](../assets/endings/) · [Artwork loading](../js/story.js) · [Android packaging](android.md)
+Each of the eleven fighters has both ending image sizes. The Gallery loads thumbnails for unlocked tiles and loads the full illustration when one is opened. When replacing an ending illustration, update the matching thumbnail too. Both files go into the Android build through the same asset sync. [Ending images](../assets/endings/) · [Artwork loading](../js/story.js) · [Android packaging](android.md)

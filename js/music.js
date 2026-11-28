@@ -560,6 +560,29 @@
       ],
     },
 
+    // "Knit One, Skip One" — a skipping plucked tune over the click of needles.
+    workroom: {
+      bpm: 128,
+      order: ['A'],
+      ch: [
+        { wave: 'pulse25', vol: 0.12, env: 'pluck', parts: {
+          A: `D5:3 F#5 A5:4 .:2 F#5:2 E5:4 | B4:3 D5 F#5:4 A5:2 F#5:2 D5:4 |
+              G4:3 B4 D5:4 E5:2 G5:2 B5:4 | A5:6 G5:2 E5:4 C#5:4 |
+              D5:3 F#5 A5:4 B5:2 A5:2 F#5:4 | G5:3 B5 A5:4 G5:2 F#5:2 E5:4 |
+              F#5:4 D5:4 E5:3 F#5 A5:4 | G5:2 E5:2 C#5:4 D5:6 .:2`,
+        } },
+        { wave: 'triangle', vol: 0.28, env: 'pluck', parts: {
+          A: `D3:4 A3:4 F#3:4 A3:4 | B2:4 F#3:4 D3:4 F#3:4 |
+              G2:4 D3:4 B2:4 D3:4 | A2:4 E3:4 C#3:4 E3:4 |
+              D3:4 A3:4 F#3:4 A3:4 | G2:4 D3:4 B2:4 D3:4 |
+              D3:4 A3:4 A2:4 E3:4 | A2:4 E3:4 D3:8`,
+        } },
+        { drums: true, vol: 0.5, parts: {
+          A: 'k..h ..h. t..h ..h. | k..h ..h. t.h. ..h. | k..h ..h. t..h ..h. | k..h ..h. t.h. t.h. | k..h ..h. t..h ..h. | k..h ..h. t.h. ..h. | k..h ..h. t..h ..h. | k..h t.h. k... ..hh',
+        } },
+      ],
+    },
+
     victory: {
       bpm: 150,
       loop: false,

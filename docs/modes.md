@@ -7,11 +7,11 @@ On the title screen, two computer fighters play a demonstration match in the bac
 | Story Mode | Choose an unlocked fighter from the two rows of portraits, then a difficulty. Each fighter follows a fixed sequence of opponents. |
 | VS CPU | Choose your fighter, the computer’s fighter, a difficulty and an arena, in that order. |
 | VS Player 2 | Two people on the same device choose a fighter each, then an arena. Both players can choose the same fighter. |
-| Gallery | Select a completed fighter to open their ending illustration and epilogue. The counter shows how many of the ten illustrations you have collected. |
+| Gallery | Select a completed fighter to open their ending illustration and epilogue. The counter shows how many of the eleven illustrations you have collected. |
 | How to Play | See the stomp and clash rules, the controls for the current input layout and a list of your unlocked fighters’ specials. |
 | Options | Change language, music and sound levels, round time, match length or fullscreen. |
 
-In both versus modes, the nine starting fighters fill a 3 × 3 grid. The Emperor and Random occupy the row below. Random picks from the fighters you have unlocked. Arena selection starts on Random and also lets you choose any of the ten arenas.
+In both versus modes, the nine starting fighters fill a 3 × 3 grid. The Emperor, Granny and Random occupy the row below. Random picks from the fighters you have unlocked. Arena selection starts on Random and also lets you choose any of the eleven arenas.
 
 ## Reading the fight screen
 

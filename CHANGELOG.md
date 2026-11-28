@@ -7,9 +7,13 @@ codename shared by all of its releases.
 
 ## [Unreleased]
 
+### Added
+
+- **Granny joins the roster.** Finish all ten other stories, including the Emperor’s, to play as the Royal Knitter in Story and Versus. Past endings count. Roll her yarn off a wall to trip a rival for 5 damage, visit her workroom and play four bouts to mend the dojo blanket and earn her Gallery illustration.
+
 ### Changed
 
-- **Game guides.** The README now covers all ten stories and both players’ controls. The [documentation index](docs/README.md) links to fighter stats and move timings, story opponents, Gallery unlocks, arena themes and the game’s other systems.
+- **Game guides.** The README now covers all eleven stories and both players’ controls. The [documentation index](docs/README.md) links to fighter stats and move timings, story opponents, Gallery unlocks, arena themes and the game’s other systems.
 
 ## [v1.7.0 "Head Start"] — 2026-11-28
 

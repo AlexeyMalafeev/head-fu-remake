@@ -1,6 +1,6 @@
 # Arenas
 
-Each of the ten fighters has a home arena with a distinct looping battle theme. Both versus modes let you pick any arena, including the Throne Room while the Emperor is still locked. Select **Random** to let the game choose.
+Each of the eleven fighters has a home arena with a distinct looping battle theme. Both versus modes let you pick any arena, including the Throne Room while the Emperor is still locked. Select **Random** to let the game choose.
 
 | Arena | Home fighter | Battle theme | Ambient effect |
 |---|---|---|---|
@@ -14,6 +14,7 @@ Each of the ten fighters has a home arena with a distinct looping battle theme. 
 | Portrait Hall | Sumi | Wet Ink | Floating lights |
 | Palace Belfry | Poko | Dawn Chimes | Embers |
 | Throne Room | Emperor Megadome | Megadome’s March | Embers |
+| Granny’s Workroom | Granny | Knit One, Skip One | Floating lights |
 
 ## Story settings
 
