@@ -7,11 +7,17 @@ codename shared by all of its releases.
 
 ## [Unreleased]
 
+## [v1.7.0 "Head Start"] — 2026-11-28
+
+### Added
+
+- **Story scenes now show the valley changing around the fighters.** Follow Nori’s numbered hats downriver, watch Sumi’s swallows fill the gallery wall, and see a cart turn at Poko’s lantern signal.
+
 ### Changed
 
-- **All ten stories have revised English and Russian dialogue.** Follow the postmarks on Momo’s letter, hear Bao’s cue at the circus, and watch a driver answer Poko’s lantern. The river race, swallow mural and mountain rescue now take place where the story puts them.
+- **All ten stories have revised English and Russian dialogue.** Trace the postmarks on Momo’s letter, hear the bell Bao rehearsed for his circus act, and follow two sets of pawprints through Yuki’s mountain pass.
 - **Story progress is easier to follow.** Stage totals include the finale, multi-round finales show the round number, and Retry waits for your choice after a loss. Difficulty selection shows your fighter before the first opponent is revealed.
-- **Every ending illustration now includes the fighter’s epilogue.** Momo shares the letter with Sensei under the cherry tree, and Yuki’s illustration shows the fox family reunited. Both pictures and their thumbnails appear in the Gallery.
+- **Every ending illustration now includes the fighter’s epilogue, even on your first clear.** Revisit it in the Gallery, where Momo and Yuki have new illustrations and thumbnails.
 
 ## [v1.6.0 "Head Start"] — 2026-11-27
 
