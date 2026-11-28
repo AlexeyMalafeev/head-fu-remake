@@ -7,13 +7,17 @@ codename shared by all of its releases.
 
 ## [Unreleased]
 
+## [v1.8.0 "Head Start"] — 2026-11-28
+
 ### Added
 
-- **Granny joins the roster.** Finish all ten other stories, including the Emperor’s, to play as the Royal Knitter in Story and Versus. Past endings count. Roll her yarn off a wall to trip a rival for 5 damage, visit her workroom and play four bouts to mend the dojo blanket and earn her Gallery illustration.
+- **Granny joins the roster.** Finish all ten other stories, including the Emperor’s, to play as the Royal Knitter in Story and Versus. Past endings count. Her Loose End special rolls along the floor, rebounds off one wall and trips a rival for 5 damage.
+- **Granny and the Blanket Bout.** Track down the pieces of the dojo blanket, flirt over tea with Sensei Fuzz and face Kenji in Granny’s Workroom. Finishing her four-fight story earns her Gallery illustration.
+- **Granny fights on even terms with the starting roster.** With 132 health, she won 49.5% of her Easy bot fights, 52.1% on Normal and 53.4% on Hard across 4,500 bouts per difficulty against the nine starting fighters.
 
 ### Changed
 
-- **Game guides.** The README now covers all eleven stories and both players’ controls. The [documentation index](docs/README.md) links to fighter stats and move timings, story opponents, Gallery unlocks, arena themes and the game’s other systems.
+- **Game guides.** The README now covers all eleven stories and both players’ controls. The guides cover fighter stats, move timings, story opponents, Gallery unlocks and arena themes. [Game guides for v1.8.0](https://github.com/AlexeyMalafeev/head-fu-remake/blob/v1.8.0/docs/README.md)
 
 ## [v1.7.0 "Head Start"] — 2026-11-28
 

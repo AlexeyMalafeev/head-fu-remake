@@ -94,6 +94,6 @@ Story fights use your round and timer settings, with one exception. Kenji faces 
 | Sumi | Portrait Hall | Small and fragile, with precise air control | **Ink Recall.** Tap Special to mark your position on the ground or in the air. Tap again within two seconds to return. A rival covering the mark blocks the return. |
 | Poko | Palace Belfry | Sturdy, with a low jump and heavy stomps | **Wall Chime.** Tap Special in midair, then touch either wall to bounce up and back into the arena. Works once before landing and has a short cooldown. |
 | Emperor Megadome | Throne Room | Biggest head, unlockable | **Royal Rage.** Shoot a fireball straight ahead on the ground or diagonally down in the air. |
-| Granny | Granny’s Workroom | Nimble, unlockable | **Loose End.** Tap Special on the ground to roll a ball of yarn. It trips a rival for 5 damage and can catch them on the way back from a wall. |
+| Granny | Granny’s Workroom | Nimble, with 132 health, unlockable | **Loose End.** Tap Special on the ground to roll a ball of yarn. It trips a rival for 5 damage and can catch them on the way back from a wall. |
 
 For exact stats, damage and move timings, see the [fighter reference](docs/fighters.md) and [combat rules](docs/combat.md). Release history is in the [changelog](CHANGELOG.md). Build and test instructions are in the [contributor guide](AGENTS.md).

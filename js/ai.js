@@ -18,7 +18,7 @@
     sumi:    { normal: 0.6127, hard: 0.6495 },
     poko:    { normal: 0.613, hard: 0.655 },
     emperor: { normal: 0.671, hard: 0.706 },
-    granny:  { normal: 0.64, hard: 0.68 },
+    granny:  { normal: 0.631, hard: 0.667 },
   };
   HF.botSkill = (id, difficulty) => difficulty === 'easy' ? baseline : profiles[id][difficulty];
 

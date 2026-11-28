@@ -3,7 +3,7 @@
   'use strict';
   const HF = (window.HF = window.HF || {});
 
-  HF.VERSION = '1.7.0';
+  HF.VERSION = '1.8.0';
   HF.CODENAME = 'Head Start';
 
   // Logical resolution. The canvas is scaled to fit the window.

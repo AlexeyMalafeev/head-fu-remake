@@ -18,7 +18,7 @@ Speed and jump launch are measured in logical pixels per second. Stomp power is 
 | Sumi | 94 | 340 | 945 | 12 |
 | Poko | 142 | 322 | 910 | 15 |
 | Emperor Megadome | 190 | 270 | 1000 | 15 |
-| Granny | 122 | 320 | 940 | 13 |
+| Granny | 132 | 320 | 940 | 13 |
 
 Bao takes 80% of ordinary stomp damage and the playable Emperor takes 70%, before rounding. The Emperor in Kenji’s final battle has 130 health, takes full stomp damage and has special helmet and rage phases. [Boss fight](stories.md#kenjis-final-battle)
 

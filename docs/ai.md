@@ -19,3 +19,5 @@ The chosen difficulty applies throughout a story. On Normal and Hard, a chapter�
 The default balance run uses seed `20261115`, 100 fights per matchup and alternating sides. For a change to a regular fighter’s stats, compare the regular-roster table, which excludes the Emperor. For bot behavior, read the table for each fighter against the other ten. It includes the playable Emperor. A separate series measures Kenji against the story boss with his special rules.
 
 Scores count a draw as half a win. A simulated fight that reaches its time limit compares health percentages and can record a draw. A tied timer in a player match starts sudden death. See the [balance targets and seed override](../AGENTS.md#testing), [bot decisions](../js/ai.js) and [simulation](../tests/sim.js).
+
+For v1.8.0, Granny fought each of the nine starting fighters 500 times on each difficulty, using the same seed and alternating sides. Both bots used the same difficulty. With 132 health, Granny won 49.5% on Easy, 52.1% on Normal and 53.4% on Hard. All three scores fall within the 45–55% target.
