@@ -232,13 +232,15 @@ Semantic versioning, `vMAJOR.MINOR.PATCH`:
 - **Minor**: new content or features (fighters, stages, modes, moves,
   controls) that keep saved settings and unlocks working.
 - **Major**: a milestone that reshapes the game, or anything that breaks
-  saved data. Every major version has a **codename** shared by all its
-  releases. The user picks each codename; suggest a few, never choose one.
+  saved data.
+
+A release keeps the previous **codename** until the user chooses a new one.
+When a new codename is needed, suggest a few for the user to choose from.
 
 The version must agree in the changelog heading, the git tag and
 `versionName` in `android/app/build.gradle`, and `HF.VERSION` in
 `js/util.js` (bump `versionCode` by one with every release). `HF.CODENAME`
-in `js/util.js` holds the user-chosen major-version codename. Both appear
+in `js/util.js` holds the user-chosen release codename. Both appear
 on the title screen; the engineering check prevents release metadata drift.
 
 Every version bump must include a published GitHub Release with the matching

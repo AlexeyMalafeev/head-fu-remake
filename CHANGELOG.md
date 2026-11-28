@@ -2,12 +2,12 @@
 
 All notable changes to Head-Fu Rebound are documented here. Format loosely follows
 [Keep a Changelog](https://keepachangelog.com/); versions follow
-[semantic versioning](https://semver.org/), and every major version has a
-codename shared by all of its releases.
+[semantic versioning](https://semver.org/). Each release keeps the previous
+codename until a new one is chosen.
 
 ## [Unreleased]
 
-## [v1.8.0 "Head Start"] — 2026-11-28
+## [v1.8.0 "Knitting with no hands"] — 2026-11-28
 
 ### Added
 
@@ -19,7 +19,7 @@ codename shared by all of its releases.
 
 - **Game guides.** The README now covers all eleven stories and both players’ controls. The guides cover fighter stats, move timings, story opponents, Gallery unlocks and arena themes. [Game guides for v1.8.0](https://github.com/AlexeyMalafeev/head-fu-remake/blob/v1.8.0/docs/README.md)
 
-## [v1.7.0 "Head Start"] — 2026-11-28
+## [v1.7.0 "Story Heading"] — 2026-11-28
 
 ### Added
 
@@ -31,7 +31,7 @@ codename shared by all of its releases.
 - **Story progress is easier to follow.** Stage totals include the finale, multi-round finales show the round number, and Retry waits for your choice after a loss. Difficulty selection shows your fighter before the first opponent is revealed.
 - **Every ending illustration now includes the fighter’s epilogue, even on your first clear.** Revisit it in the Gallery, where Momo and Yuki have new illustrations and thumbnails.
 
-## [v1.6.0 "Head Start"] — 2026-11-27
+## [v1.6.0 "Story Heading"] — 2026-11-27
 
 ### Added
 

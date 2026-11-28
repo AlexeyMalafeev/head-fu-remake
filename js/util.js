@@ -4,7 +4,7 @@
   const HF = (window.HF = window.HF || {});
 
   HF.VERSION = '1.8.0';
-  HF.CODENAME = 'Head Start';
+  HF.CODENAME = 'Knitting with no hands';
 
   // Logical resolution. The canvas is scaled to fit the window.
   HF.W = 960;

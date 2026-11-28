@@ -18,4 +18,4 @@ For visible or interactive changes, also check the affected screen in a browser,
 
 ## Releases
 
-The title screen displays the game version and the codename shared by that major release. The JavaScript version, Android version name, changelog heading and Git tag agree. Each release increments Android’s version code and publishes the matching APK on GitHub. Use the [release procedure](../AGENTS.md#versioning-and-releases) for the exact build, tag and publication steps. Players can find release notes in the [changelog](../CHANGELOG.md).
+The title screen displays the game version and its release codename. The JavaScript version, Android version name, changelog heading and Git tag agree. Each release increments Android’s version code and publishes the matching APK on GitHub. Use the [release procedure](../AGENTS.md#versioning-and-releases) for the exact build, tag and publication steps. Players can find release notes in the [changelog](../CHANGELOG.md).
