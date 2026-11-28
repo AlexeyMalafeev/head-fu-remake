@@ -1,0 +1,21 @@
+# Testing and releases
+
+Run `./tests/run-tests.sh` from the repository root on macOS. The runner uses the system JavaScriptCore shell. GitHub Actions runs the same suite on pushes and pull requests. The tests use stand-ins for browser input and storage, so a run can unlock the Emperor and collect endings without touching a player’s save.
+
+## What the checks exercise
+
+| Area | Checks |
+|---|---|
+| Music and arenas | Compile each song, check bar and channel lengths, and confirm each fighter has a unique home arena and theme. [Music check](../tests/music-check.js) |
+| Input | Exercise keys, pointer presses, cancellation, simultaneous touches, both players’ button groups, pause and audio unlock. [Input check](../tests/input-check.js) |
+| Translation | Look up fighter, stage and story text, then check the language setting, message templates, wrapping and dialogue reveal. [Translation check](../tests/i18n-check.js) |
+| Story and Gallery | Follow real scene transitions and supply round results. Check chapter stages, retries, round targets, first and repeat endings, and returning saves. [Story check](../tests/story-check.js) |
+| Special moves | Check both sides of the arena and the timing of [Pop-Up Hat](../tests/hat-check.js), [Ink Recall](../tests/ink-check.js), [Wall Chime](../tests/chime-check.js), [Quake Pound](../tests/quake-check.js) and [Royal Rage](../tests/royal-check.js). |
+| Balance | Simulate computer fights with a repeatable seed. Compare difficulty tiers, regular fighters and Kenji’s final boss. Positions must remain finite and above the floor. [Simulation](../tests/sim.js) · [Reading the results](ai.md#reading-the-simulations) |
+| Release metadata | Check the game version and codename against the latest released changelog heading, the version against Android, and the reference sequence of seeded random values. [Engineering check](../tests/engineering-check.js) |
+
+For visible or interactive changes, also check the affected screen in a browser, including a phone-sized landscape viewport for touch. A story test can establish that the correct Gallery entry opens. Viewing the image in the running game checks that it loads and the epilogue fits. For Android touch, pause or volume changes, use a device or emulator. [Contributor testing instructions](../AGENTS.md#testing)
+
+## Releases
+
+The title screen displays the game version and the codename shared by that major release. The JavaScript version, Android version name, changelog heading and Git tag agree. Each release increments Android’s version code and publishes the matching APK on GitHub. Use the [release procedure](../AGENTS.md#versioning-and-releases) for the exact build, tag and publication steps. Players can find release notes in the [changelog](../CHANGELOG.md).

@@ -2,11 +2,14 @@
 
 A remake of *Head-Fu*, the user's own lost Flash game from the early 2000s: two
 comic anime heads with no bodies fight by jumping on each other's heads. Plain
-HTML5 canvas and JavaScript, no build step, no dependencies; graphics are
-drawn in code and all music and sound is synthesised live with the Web Audio
-API. It runs from `file://`, any static server, and as a native Android app
-that wraps the same files in a `WebView`. `README.md` covers controls, modes
-and the roster.
+HTML5 canvas and JavaScript run directly in the browser without a build step
+or dependencies. The game draws fighters and arenas in code and loads WebP
+images for the Android opening screen and story endings. The Web Audio API
+synthesises all music and sound effects live. The game runs from `file://`
+or any static server. The native Android app wraps the same files in a
+`WebView`. The [player README](README.md) covers controls, modes and the
+roster. The [documentation index](docs/README.md) links the detailed
+reference for each game system.
 
 ## Running the game
 
@@ -16,10 +19,12 @@ and the roster.
   `head-fu` on 8731.
 - The English and Russian fonts come from Google Fonts; offline the game falls back
   to system fonts, so a layout that looks right offline may not online.
-- Saved data lives in `localStorage` under `headfu.*` (`settings`,
-  `unlocks`, `difficulty`), through `HF.store` in `js/util.js`. The preview
-  browser keeps it between sessions; reset anything you changed for a test
-  (for example the Emperor unlock) so the user starts clean.
+- `HF.store` in `js/util.js` saves preferences in `headfu.settings` and the
+  last difficulty chosen in Story Mode or VS CPU in `headfu.difficulty`.
+  In `headfu.unlocks`, `emperor` opens the fighter and `artwork` records
+  each completed fighter by ID. Older saves can have the Emperor unlocked
+  and an empty Gallery. The preview keeps these values in `localStorage`
+  between sessions. Restore the original values after testing.
 
 ## Testing
 
@@ -35,8 +40,10 @@ after every change to game code:
 3. **Translations**: Russian roster, stages and story coverage, saved language,
    message templates, Cyrillic fonts, wrapping and dialogue animation
    (`tests/i18n-check.js`).
-4. **Engineering**: game version and codename match the latest released
-   changelog entry and Android version; seeded random values repeat.
+4. **Engineering** (`tests/engineering-check.js`) checks the game version
+   against the Android version name and the latest released changelog heading.
+   It also checks the codename against that heading and verifies that seeded
+   random values repeat.
 5. **Pop-Up Hat** (`tests/hat-check.js`): wind-up, contact, landing stun,
    follow-up stomp and round reset for both player sides.
 6. **Ink Recall** (`tests/ink-check.js`): ground and air returns, occupied
@@ -52,8 +59,9 @@ after every change to game code:
     against the other nine fighters at its own tier and one tier below.
     The simulations throw on a NaN position or a head below the floor.
 11. **Story flow** (`tests/story-check.js`) follows all ten routes through their
-    chapter cards, dialogues, actual round results, ending illustrations and
-    credits. It covers fresh and returning saves, retries and Russian win targets.
+    chapter cards, dialogue, round results, ending screens, Gallery and credits.
+    It supplies win, loss and draw results to the match scene to check round
+    counts, retries, fresh and returning saves, and Russian win targets.
 
 The simulation replaces `Math.random` with a test-only seeded generator;
 normal gameplay keeps its usual randomness. Each matchup has its own stream,
@@ -84,8 +92,16 @@ When adding a script file, add it to `index.html` in load order, and to
 play. Keep SDK setup, shell commands, project layout and testing details in
 this file rather than adding them to the README.
 
-Build with JDK 17 and Android SDK platform 34. Set `ANDROID_HOME` if the SDK
-is outside Android Studio's default location:
+Build with JDK 17 and Android SDK platform 34. Set `ANDROID_HOME` to your SDK
+directory. On the development Mac, these commands select the installed SDK
+and Homebrew JDK if the environment variables are unset.
+
+```bash
+export ANDROID_HOME="${ANDROID_HOME:-$HOME/Library/Android/sdk}"
+export JAVA_HOME="${JAVA_HOME:-/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home}"
+```
+
+From the repository root, enter the Android project and build the app.
 
 ```bash
 cd android
@@ -99,8 +115,10 @@ From the repository root, install it on a connected test device with:
 "${ANDROID_HOME:-$HOME/Library/Android/sdk}/platform-tools/adb" install -r android/app/build/outputs/apk/debug/app-debug.apk
 ```
 
-The Gradle build syncs `index.html` and `js/` into the APK automatically;
-never copy web files into `android/` by hand.
+The `syncWebAssets` task in `android/app/build.gradle` packages `index.html`,
+`js/**`, `assets/android-splash.webp` and `assets/endings/*.webp` before
+each build. Edit these files in the repository root. If an asset uses a new
+path or file type, update the task’s include patterns so the APK contains it.
 
 ## Android tools on the development Mac
 
@@ -143,16 +161,19 @@ js/music.js       the soundtrack (15 tracks in a text notation) and its sequence
 js/fighters.js    roster: stats, abilities, quotes
 js/faces.js       head drawing for every character, facial expressions
 js/fx.js          particles, comic hit words, screen shake
-js/stages.js      ten stage backgrounds and their ambient particles
+js/stages.js      ten arena backgrounds, ambient particles and story-specific scenery
 js/fighter.js     one fighter's physics, abilities and mood
 js/battle.js      a fight's simulation: collisions, stomps, clashes, projectiles
 js/ai.js          computer opponent (reaction delay and skill by difficulty)
 js/ui.js          menus, panels, logo
 js/match.js       fight scene: rounds, timer, HUD, effects, pause
 js/scenes.js      title, fighter select, results, options, how-to-play
-js/story.js       story script, cutscenes, continue screen, credits
-js/main.js        canvas scaling, main loop, scene transitions
+js/story.js       Kenji and Gonta scripts, story flow, cutscenes, Gallery and credits
+js/story-routes.js  scripts for the other eight fighters, added to HF.STORIES
+js/main.js        Android startup screen, canvas scaling, main loop, scene transitions
+assets/           Android opening artwork and ending illustrations with Gallery thumbnails
 android/          native Android WebView app and Gradle build
+docs/             Markdown guides to the game systems, indexed in docs/README.md
 tests/            headless checks (see Testing)
 ```
 
@@ -172,15 +193,18 @@ tests/            headless checks (see Testing)
 - **Balance changes** (stats in `js/fighters.js`, AI settings in
   `js/ai.js`, damage, timings): run the simulations before and after, and say
   in the changelog entry that balance changed, with the numbers that moved.
-- **Android.** The Gradle build syncs `index.html` and `js/` into the APK
-  (`syncWebAssets` in `android/app/build.gradle`), so never copy web files
-  into `android/`. Changes to touch controls, pause or volume need a check on
-  a device or emulator, not only in the browser.
+- **Story content.** A chapter uses its opponent’s home arena unless it sets
+  `stage`. Its optional `setting` selects story-specific scenery in that arena.
+  Keep route dialogue and epilogues in sync with the Russian catalog in
+  `js/i18n.js`. The ending screen loads `assets/endings/<fighter-id>.webp`
+  and the Gallery grid uses `<fighter-id>-thumb.webp` from the same directory.
+- **Android.** Check changes to touch controls, pause or volume on a device or
+  emulator as well as in the browser preview.
 - **Saves.** Renaming or restructuring `HF.settings` or `HF.unlocks` loses
   players' saved data; adding fields with defaults is fine.
-- **Docs rule.** A change to what the player sees (controls, modes, a
-  fighter's special) isn't done until `README.md` matches, in the same
-  commit.
+- **Docs rule.** Update the relevant guide in `docs/` when a game system
+  changes. For player-visible changes such as controls, modes or a fighter’s
+  special, update `README.md` in the same commit.
 - **Commits:** conventional commits (`feat:`, `fix:`, `docs:`, `refactor:`,
   `chore:`, `test:`; `RELEASE:` for releases). Commit and push to `main`
   once the work is verified (tests pass, the browser checked for visible

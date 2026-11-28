@@ -33,11 +33,11 @@ Fixed or shipped entries move to `CHANGELOG.md` and are pruned from here.
    how hold-to-charge specials (Bao's Spring Bun, Sensei Fuzz's
    Brow-copter) map to gestures, and where the player picks the scheme
    (Options). Add cases to `tests/input-check.js`.
-3. **Story cycles tied to difficulty.** Beating the story unlocks a second
-   and then a third pass, each a new story arc with its own mechanics
-   changes. Easy gives one cycle and then an ending; normal gives two
-   cycles; hard gives three, with a different mechanic in each, and ends
-   with a "true" ending. Needs decisions on the three mechanics, the new
+3. **Story cycles tied to difficulty.** Each fighter currently has one story
+   and earns their ending illustration on any difficulty. The proposal would
+   keep one pass on Easy, unlock a second story arc on Normal, and add a third
+   arc with a "true" ending on Hard. Each arc would introduce a different
+   mechanic. Needs decisions on the three mechanics, the new
    arcs' scripts, how cycle progress is saved (new fields in `HF.unlocks`
    keep old saves working), and whether a player can start a later cycle
    directly once it is unlocked.

@@ -2,7 +2,7 @@
 
 A remake of the lost Flash game *Head-Fu*: two comic anime heads with no bodies, fighting by jumping on each other's heads.
 
-Play in a browser or on Android, with keyboard, gamepad or touch controls.
+Play in a browser or on Android, with keyboard, gamepad or touch controls. For detailed rules, story routes and guides to each game system, open the [game documentation](docs/README.md).
 
 ## History
 
@@ -14,69 +14,84 @@ This remake rebuilds it from memory. The code, drawings, characters, story and m
 
 ## Play in a browser
 
-Download the source code and open `index.html` in a browser.
+Download **Source code (zip)** from the latest release, extract the whole folder, and open `index.html` in a browser. Keep the `js` and `assets` folders beside it. [Latest release](https://github.com/AlexeyMalafeev/head-fu-remake/releases/latest)
+
 The game uses Google Fonts when online and system fonts when offline.
 The title screen shows the version and release codename in the bottom-right corner.
 
 ## Android
 
-Download the `.apk` file attached to a [GitHub release](https://github.com/AlexeyMalafeev/head-fu-remake/releases), open it on your Android phone or tablet, and follow the installation prompts. If Android asks, allow installation from the browser or file manager you used to open the APK.
+Download `app-debug.apk` from the latest release, open it on your Android phone or tablet, and follow the installation prompts. If Android asks, allow installation from the browser or file manager you used to open the APK. [Download the Android app](https://github.com/AlexeyMalafeev/head-fu-remake/releases/latest/download/app-debug.apk)
 
 The Android app icon shows red-headband Kenji landing a stomp on pink-haired Momo.
 
 Tap the opening artwork to enter the main menu and start the music.
 
-The app plays in landscape with on-screen touch controls. Two people can share one phone or tablet: player 1 uses the buttons on the left, and player 2 uses the buttons on the right. Gamepads work too.
+The app plays in landscape and supports touch controls and gamepads.
 
 Press Android Back or the on-screen pause button to pause. The game also pauses when you switch to another app. Use the volume keys to adjust the volume.
 
 ## How to play
 
-- Land on the other head to damage it. Falling from higher hits harder.
-- Jump up into a head that is falling onto you to **CLANG**: the stomp is blocked and you both bounce off.
-- Every fighter has a special move (see below).
-- Rounds are timed. When time runs out, the fighter with the lower health bar (in percent) loses. A tie goes to sudden death: the next hit wins.
+- Land on the other head to damage it. A faster fall hits harder. Release Jump early for a short hop.
+- Jump up into a falling opponent for a **CLANG**. You block the stomp and both bounce off.
+- Every fighter has a special move. Find yours in the [fighter table](#fighters).
+- Knock out your opponent to win the round. If time runs out, the fighter with the higher percentage of health left wins. If the percentages are equal, the next hit that deals damage wins.
 
-| | Move | Jump | Special |
+| Keyboard | Move | Jump | Special |
 |---|---|---|---|
-| Player 1 | A / D | W | S |
-| Player 2 | ← / → | ↑ | ↓ |
-| Solo (vs CPU, story) | either set | also Space | also F |
+| Player 1 | A / D | W or Space | S or F |
+| Player 2 | ← / → | ↑ | ↓, slash (/), or numpad 0 |
 
-Gamepads work too (first pad is player 1). Esc or P pauses. Menus also work with the mouse. On touchscreens, tap menu items and use the on-screen buttons during fights. In two-player fights each player gets their own set: player 1 the bottom-left buttons (◀ ▶ JUMP SPECIAL), player 2 the bottom-right ones. On the fighter select screen, the nine regular fighters fill a 3 × 3 grid, with Emperor Megadome and Random in a row below. On touchscreens, player 1 taps a fighter first, then player 2.
+In Story Mode and VS CPU, you can use either player's keys. Press Esc or P to pause. Use the arrow keys or WASD and Enter in menus, or click with the mouse. When two players pick fighters on one keyboard, player 1 confirms with Space and player 2 with Enter.
+
+**Gamepad.** The first connected pad controls player 1. On a standard pad, use the left stick or D-pad to move. Up, A or Y jumps. Down, B or X uses your special. Start pauses the fight.
+
+**Touch.** Tap to choose menu items. In a solo fight, hold the arrows on the left to move and use Jump and Special on the right. In a two-player fight, each player gets all four buttons on their half of the screen. Player 1 picks a fighter first and plays on the left.
 
 ## Modes
 
-- **Story mode.** Choose a fighter, then a difficulty. All ten fighters have their own story, from four to nine fights. Each stage card shows the fight number and the total, including the finale. After a loss, choose **Retry** to replay that bout or **Give Up** to return to the title. Finish any story to unlock Emperor Megadome for Story and Versus.
-  - **Kenji and the Great Hat Ban.** Face nine opponents on Kenji's quest to overturn the Emperor's ban on hats. When the Emperor puts on his spiked helmet, wait it out or dodge his fireballs. He enters rage mode at half health.
-  - **Gonta and the Great Palace Supper.** A snowstorm strands hungry travelers at the Palace Gate. Fight through four bouts as Gonta to put supper on the table.
-- **Gallery.** Finish a story on any difficulty to see its ending illustration and epilogue. Open Gallery from the title screen to revisit both on this device.
-- **VS CPU**: pick both fighters, a stage and a difficulty. Easy uses the former Normal bots. On Normal and Hard, each fighter has its own reaction time and aim. Hard fighters react faster and aim more accurately.
-- **VS Player 2**: two players on one keyboard, one touchscreen (split on-screen buttons) or two gamepads.
-- **Options**: language (English or Русский), music and sound volume, round time (30–99 s), single round or best of 3/5, fullscreen.
+- **Story Mode.** Choose one of the nine starting fighters, then Easy, Normal or Hard. Finish any story on any difficulty to unlock Emperor Megadome as the tenth fighter in Story and both versus modes.
+- **Gallery.** Completing a fighter’s story reveals their ending illustration and epilogue before the credits. Open Gallery from the title screen to revisit them. Your collection stays in the browser or app where you earned it. Complete the Emperor’s own story to collect his illustration.
+- **VS CPU.** Pick your fighter and opponent, choose Easy, Normal or Hard, then pick an arena. On Normal and Hard, each fighter anticipates your movement when lining up a stomp. Hard opponents react faster and aim more accurately.
+- **VS Player 2.** Share a keyboard or touchscreen, or connect two gamepads. In both versus modes, the nine starting fighters fill a 3 × 3 grid with the Emperor and Random below. Choose any of the ten arenas or select Random. Each arena has its own battle theme.
+- **How to Play.** See the fight rules, controls and special moves for your unlocked fighters.
+- **Options.** Adjust music and sound effects separately, toggle fullscreen, or change the match rules. Round times are 30, 45, 60, 90 or 99 seconds. Choose a single round, best of three (two wins), or best of five (three wins). The default is best of three with 60-second rounds.
 
-Choose **Options → Language / Язык → Русский** for the full Russian translation: menus, controls, fighters and their moves, story dialogue, battle messages and credits. The language changes immediately and is saved with your settings. English is the default; existing settings and fighter unlocks are preserved.
+The game starts in English. For Russian menus, fighter descriptions, dialogue, battle messages and credits, open **Options**, select **Language / Язык** and choose **Русский**. The change takes effect immediately and is saved with your settings.
 
-Both versus modes let you choose any of the ten arenas or select Random. Each
-arena has its own battle theme.
+### Stories
+
+Each stage card shows the fight number and the total, including the finale. During dialogue, press Enter or tap to finish the current line and again to advance. Esc skips the current conversation. After a loss, **Retry** starts the same fight from round one. **Give Up** returns to the title. Starting a story again takes you back to its first chapter.
+
+| Story | Fights | What brings you into the arena |
+|---|---:|---|
+| Kenji and the Great Hat Ban | 9 | Overturn the Emperor’s ban and save Grandma’s headband. |
+| Momo and the Undelivered Letter | 5 | Trace the postmarks on a thirty-year-old letter with a missing address. |
+| Gonta and the Great Palace Supper | 4 | Feed the travelers stranded by a snowstorm at the Palace Gate. |
+| Sensei Fuzz Takes Flight | 4 | Learn to steer a pair of flying eyebrows well enough to follow the sparrows. |
+| Yuki and the Smallest Pawprint | 4 | Follow the tracks through the pass to reunite a fox cub with his mother. |
+| Bao Jumps Off the Menu | 5 | Rehearse a circus act before the evening’s acrobats are announced. |
+| Nori’s First Hat Regatta | 4 | Turn forty festival hats swept downstream into a boat race. |
+| Sumi and the Empty Wall | 4 | Find a way to paint movement on the gallery wall overlooking the bridge. |
+| Poko’s Silent Watch | 4 | Guide carts through the fog when the drivers can’t tell the bell from its echo. |
+| Megadome’s Day Off | 4 | Slip out of the palace for a quiet cup of tea. |
+
+Story fights use your round and timer settings, with one exception. Kenji faces the Emperor in a single 99-second round. Wait for his helmet spikes to retract before stomping. At half health he enters rage and starts mixing arcing fireballs into his ground shots. See [story routes and Gallery rewards](docs/stories.md) for the opponents in each fight.
 
 ## Fighters
 
 | Fighter | Home arena | Style | Special |
 |---|---|---|---|
-| Kenji | Dojo Courtyard | Balanced | **Sky Step**: a second jump in mid-air, refreshed on every stomp |
-| Momo | Courier Bridge | Small, fastest, fragile | **Zoom Dash**: invulnerable side dash that bonks anyone in the way |
-| Gonta | Palace Gate | Slow and heavy, with 150 health | **Quake Pound**: slam into the floor to deal 10 damage and stun your opponent for 1.5 seconds anywhere in the arena if they are on the ground at impact |
-| Sensei Fuzz | Bamboo Grove | Floaty | **Brow-copter**: hold special in the air to hover on flapping eyebrows |
-| Yuki | Frosty Pass | Fast | **Frost Breath**: snowflake that freezes the foe; stomp the ice for bonus damage |
-| Bao | Lantern Market | Bouncy | **Spring Bun**: hold to charge a mega jump; stomps bounce off him while charging |
-| Nori | Hidden Hat Shop | Quick on the ground, modest jump, light stomps | **Pop-Up Hat**: plant a spring hat that gives a rival a short hop and stuns them for one second after landing. The hat deals no damage. Jump clear or wait for it to expire. |
-| Sumi | Portrait Hall | Small and fragile, with precise air control | **Ink Recall**: tap Special to mark your position on the ground or in the air. Tap again within two seconds to return. A rival covering the mark blocks the return. |
-| Poko | Palace Belfry | Sturdy, with a low jump and heavy stomps | **Wall Chime**: tap Special in midair, then touch either wall to bounce up and back into the arena. Works once before landing and has a short cooldown. |
-| Emperor Megadome | Throne Room | Biggest head, unlockable | **Royal Rage**: shoot a fireball straight ahead on the ground or diagonally down in the air |
+| Kenji | Dojo Courtyard | Balanced | **Sky Step.** Press Jump again or tap Special in midair for a second jump. Landing or stomping refreshes it. |
+| Momo | Courier Bridge | Small, fastest, fragile | **Zoom Dash.** Dash sideways, invulnerable, and bonk anyone in the way. |
+| Gonta | Palace Gate | Slow and heavy, with 150 health | **Quake Pound.** Slam into the floor. A grounded opponent anywhere in the arena takes 10 damage and a 1.5-second stun. |
+| Sensei Fuzz | Bamboo Grove | Floaty | **Brow-copter.** Hold Special in the air to hover on flapping eyebrows. |
+| Yuki | Frosty Pass | Fast | **Frost Breath.** Fire a snowflake to freeze your opponent. Stomp the ice for bonus damage. |
+| Bao | Lantern Market | Bouncy | **Spring Bun.** Hold Special on the ground to charge, then release to launch. Stomps bounce off Bao while he charges. |
+| Nori | Hidden Hat Shop | Quick on the ground, modest jump, light stomps | **Pop-Up Hat.** Plant a spring hat on the ground. It pops a rival into the air and stuns them for one second after landing. The hat deals no damage. Jump clear or wait for it to expire. |
+| Sumi | Portrait Hall | Small and fragile, with precise air control | **Ink Recall.** Tap Special to mark your position on the ground or in the air. Tap again within two seconds to return. A rival covering the mark blocks the return. |
+| Poko | Palace Belfry | Sturdy, with a low jump and heavy stomps | **Wall Chime.** Tap Special in midair, then touch either wall to bounce up and back into the arena. Works once before landing and has a short cooldown. |
+| Emperor Megadome | Throne Room | Biggest head, unlockable | **Royal Rage.** Shoot a fireball straight ahead on the ground or diagonally down in the air. |
 
-The original six regular fighters have been tuned for closer matchups: Momo and Yuki
-have less health and stomp damage; Sensei Fuzz has more health, movement
-speed and stomp damage; Bao has more health. Gonta trades stomp armor and power for a floor-wide Quake Pound. The Emperor keeps his stronger boss stats.
-
-For development, build and testing instructions, see [AGENTS.md](AGENTS.md).
+For exact stats, damage and move timings, see the [fighter reference](docs/fighters.md) and [combat rules](docs/combat.md). Release history is in the [changelog](CHANGELOG.md). Build and test instructions are in the [contributor guide](AGENTS.md).

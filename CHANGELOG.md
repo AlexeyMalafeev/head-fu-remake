@@ -7,6 +7,10 @@ codename shared by all of its releases.
 
 ## [Unreleased]
 
+### Changed
+
+- **Game guides.** The README now covers all ten stories and both players’ controls. The [documentation index](docs/README.md) links to fighter stats and move timings, story opponents, Gallery unlocks, arena themes and the game’s other systems.
+
 ## [v1.7.0 "Head Start"] — 2026-11-28
 
 ### Added
