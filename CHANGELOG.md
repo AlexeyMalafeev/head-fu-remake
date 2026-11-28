@@ -7,6 +7,12 @@ codename shared by all of its releases.
 
 ## [Unreleased]
 
+### Changed
+
+- **All ten stories have revised English and Russian dialogue.** Follow the postmarks on Momo’s letter, hear Bao’s cue at the circus, and watch a driver answer Poko’s lantern. The river race, swallow mural and mountain rescue now take place where the story puts them.
+- **Story progress is easier to follow.** Stage totals include the finale, multi-round finales show the round number, and Retry waits for your choice after a loss. Difficulty selection shows your fighter before the first opponent is revealed.
+- **Every ending illustration now includes the fighter’s epilogue.** Momo shares the letter with Sensei under the cherry tree, and Yuki’s illustration shows the fox family reunited. Both pictures and their thumbnails appear in the Gallery.
+
 ## [v1.6.0 "Head Start"] — 2026-11-27
 
 ### Added

@@ -1,0 +1,111 @@
+// Follow the production story menus, round results and saved rewards without a canvas.
+var Image = function () {};
+(function () {
+  'use strict';
+  const game = HF.Game = { go(scene) { this.scene = scene; } };
+  function check(ok, message) { if (!ok) throw new Error(message); }
+  function menu(label) {
+    game.scene.menu.items.find(item => item.label === label).action();
+  }
+  function dialog(lines) {
+    const scene = game.scene;
+    check(scene instanceof HF.DialogScene && scene.lines.length === lines.length, 'Expected dialogue');
+    for (const line of lines) {
+      check(scene.lines[scene.idx].text === HF.t(line.text), 'Unexpected line: ' + line.text);
+      scene.next();
+    }
+  }
+  function round(winner) {
+    const fight = game.scene;
+    fight.endRound(winner, 'time');
+    fight.updatePhase(2.5);
+  }
+  function begin(id) {
+    game.go(new HF.TitleScene());
+    menu('STORY MODE');
+    check(game.scene.isOpen(HF.FIGHTER[id]), 'Locked story: ' + id);
+    game.scene.pick(id);
+    menu('NORMAL');
+    dialog(HF.STORIES[id].intro.lines);
+  }
+  function stage(scene, chapter) {
+    check(scene.stage.def.id === (chapter.stage || HF.FIGHTER[chapter.opp].stage), 'Wrong chapter arena');
+    check(scene.stage.setting === chapter.setting, 'Wrong chapter scenery');
+  }
+  function clear(id) {
+    const route = HF.STORIES[id];
+    const firstArt = !HF.unlocks.artwork[id], firstEmperor = !HF.unlocks.emperor;
+    begin(id);
+    route.chapters.forEach((c, index) => {
+      const card = game.scene;
+      check(card.i === index && card.total === route.chapters.length, 'Incorrect stage number: ' + id);
+      stage(card, c);
+      card.update(3);
+      // A cutscene can change its setting on its first spoken line.
+      if (!c.pre[0].setting && !c.pre[0].bg) stage(game.scene, c);
+      dialog(c.pre);
+      const fight = game.scene;
+      stage(fight, c);
+      check(fight.cfg.players[1].id === c.opp && fight.cfg.players[1].difficulty === 'normal', 'Wrong opponent');
+      const final = index === route.chapters.length - 1;
+      check((fight.cfg.title === 'FINAL BATTLE') === final, 'Incorrect finale: ' + id);
+      check(fight.need === (c.boss ? 1 : Math.ceil(HF.settings.rounds / 2)), 'Wrong win target');
+      if (final && fight.need > 1) {
+        check(fight.ban.sub === 'FINAL BATTLE', 'Show the finale with the round number');
+        round(-1);
+        check(fight.wins[0] === 0 && fight.wins[1] === 0, 'A draw must award no wins');
+        check(fight.ban.text === HF.t('ROUND {n}', { n: 2 }), 'Round number after a draw');
+      }
+      for (let i = 0; i < fight.need; i++) round(0);
+      if (c.post.length) dialog(c.post);
+    });
+    dialog(route.ending.lines);
+    const art = game.scene;
+    check(art.id === id && art.newArtwork === firstArt, 'Wrong illustration reward');
+    check(art.epilogue === (!firstArt && route.repeatEpilogue || route.epilogue), 'Wrong ending: ' + id);
+    check(HF.store.get('unlocks').artwork[id] && HF.store.get('unlocks').emperor, 'Rewards must persist');
+    art.onDone();
+    check(game.scene instanceof HF.CreditsScene && game.scene.unlocked === firstEmperor, 'Wrong unlock announcement');
+    const gallery = new HF.GalleryScene(id);
+    check(gallery.isOpen(HF.FIGHTER[id]), 'Gallery did not unlock');
+    gallery.pick(id);
+    check(game.scene.epilogue === route.epilogue, 'Missing Gallery epilogue');
+  }
+
+  const starters = HF.FIGHTERS.filter(f => f.id !== 'emperor');
+  starters.forEach((fighter, index) => {
+    HF.unlocks = { emperor: false, artwork: {} };
+    HF.setLanguage(index % 2 ? 'en' : 'ru');
+    HF.settings.rounds = [1, 3, 5][index % 3];
+    clear(fighter.id);
+  });
+  // Pre-Gallery saves have already opened Emperor but have no completed hero artwork.
+  HF.unlocks = { emperor: true, artwork: {} };
+  HF.settings.rounds = 3;
+  clear('kenji');
+  clear('kenji');
+  clear('emperor');
+  HF.setLanguage('ru');
+  for (const [rounds, expected] of [[1, 'ОДИН'], [3, 'ДО 2 ПОБЕД'], [5, 'ДО 3 ПОБЕД']]) {
+    HF.settings.rounds = rounds;
+    const option = new HF.OptionsScene().menu.items.find(item => item.label === 'ROUNDS');
+    check(HF.t(option.value()) === expected, 'Russian match format: ' + expected);
+    begin('momo');
+    const chapter = game.scene.c;
+    game.scene.update(3);
+    dialog(chapter.pre);
+    const fight = game.scene;
+    const need = Math.ceil(rounds / 2);
+    for (let i = 0; i < need; i++) round(1);
+    const prompt = game.scene;
+    check(prompt.message === HF.STORIES.momo.retry, 'Defeat must open the continue menu');
+    prompt.update(30);
+    check(game.scene === prompt, 'Continue must wait for the player');
+    menu('RETRY');
+    check(game.scene !== fight && game.scene.cfg.players[1].id === chapter.opp && game.scene.round === 1, 'Retry the same bout');
+    for (let i = 0; i < need; i++) round(1);
+    menu('GIVE UP');
+    check(game.scene instanceof HF.TitleScene, 'Giving up must return to the title');
+  }
+  print('Story OK: ten routes, nine first clears, returning saves, chapter stages, rounds, retries and Gallery epilogues');
+})();

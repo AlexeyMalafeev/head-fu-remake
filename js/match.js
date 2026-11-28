@@ -15,7 +15,7 @@
     constructor(cfg) {
       this.cfg = cfg;
       this.demo = cfg.mode === 'demo';
-      this.stage = new HF.Stage(cfg.stage);
+      this.stage = new HF.Stage(cfg.stage, cfg.setting);
       this.battle = new HF.Battle({
         defs: cfg.players.map((p) => HF.FIGHTER[p.id]),
         boss: [false, !!cfg.boss],
@@ -88,8 +88,10 @@
       this.lastRatio = [1, 1];
       this.roundWinner = null;
       const final = this.need > 1 && this.wins[0] === this.need - 1 && this.wins[1] === this.need - 1;
-      const text = this.cfg.title || (final ? 'FINAL ROUND' : this.need > 1 ? HF.t('ROUND {n}', { n: this.round }) : 'READY?');
-      this.banner(text, { dur: 0.95, color: '#fff' });
+      const text = this.need > 1 ? HF.t('ROUND {n}', { n: this.round }) : (this.cfg.title || 'READY?');
+      this.banner(final && !this.cfg.title ? 'FINAL ROUND' : text, {
+        dur: 0.95, color: '#fff', sub: this.need > 1 ? this.cfg.title : undefined,
+      });
       if (!this.demo) HF.Audio.play('round');
     }
 

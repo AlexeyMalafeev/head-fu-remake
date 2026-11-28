@@ -11,8 +11,9 @@
       bg: 'bridge',
       left: 'momo',
       lines: [
-        { who: 'narrator', text: 'Under the bridge, Momo found an envelope stuck between two stones. The address had washed away.' },
-        { who: 'momo', face: 'think', text: 'A pressed cherry petal and a bite mark. Finally, a delivery that needs a detective!' },
+        { who: 'momo', face: 'focus', text: 'Six parcels, eight minutes. New record! Hang on. Who left a letter under my bridge?' },
+        { who: 'narrator', text: 'Two stones had kept the envelope out of the current. The address was mud. Three little teeth had bitten into the seal.' },
+        { who: 'momo', face: 'think', text: 'I could do my whole afternoon round before this dries. Well, whoever you are, it’s your turn.' },
       ],
     },
     chapters: [
@@ -20,65 +21,77 @@
         opp: 'sumi',
         rank: 0,
         pre: [
-          { who: 'momo', face: 'worried', text: 'There’s ink under the mud. Can you make it legible?' },
-          { who: 'sumi', face: 'focus', text: 'If I wet the paper, the last letters will run. Bounce me some dust off that frame. Dry brushes only.' },
+          { who: 'momo', face: 'worried', text: 'Can you read mud? I usually wash it off, but there goes the ink.' },
+          { who: 'sumi', face: 'think', text: 'Leave it flat to dry. I’ll brush it off. You’ll poke a hole in it if you keep checking.' },
+          { who: 'momo', face: 'focus', text: 'Oh, I can wait. I can absolutely wait. Sumi? Please spar with me before I poke it again.' },
         ],
         post: [
-          { who: 'momo', face: 'think', text: 'Three little teeth in the seal. I know a bun who tastes his own glue.' },
+          { who: 'sumi', face: 'happy', text: 'Dry as a bone. See the leaf inside a circle? Forwarding stamp. And this postmark is thirty springs old.' },
+          { who: 'momo', face: 'shock', text: 'Thirty! Better start with the sender. Bao knows every bun that ever nibbled a seal.' },
         ],
       },
       {
         opp: 'bao',
         rank: 1,
         pre: [
-          { who: 'bao', face: 'worried', text: 'That bite? We used to seal letters with rice paste. Everybody nibbled a corner.' },
-          { who: 'momo', face: 'focus', text: 'Race you for the last jar. I need to see if the paste matches!' },
+          { who: 'bao', face: 'happy', text: 'Rice paste. We all used to sneak a taste. Those could be anybody’s teeth.' },
+          { who: 'momo', face: 'think', text: 'Then why is there a square nick between two of the bites?' },
+          { who: 'bao', face: 'smug', text: 'I have the old seal samples! Market rules. Beat the stallholder and pick your prize. Most people take a bun.' },
         ],
         post: [
-          { who: 'bao', face: 'happy', text: 'Same paste! That seal belonged to the old postmaster. Nori used to forward his mail.' },
+          { who: 'bao', face: 'focus', text: 'Here. Same nick. The postmaster dropped his stamp on my stove. Nori forwarded his mail when he retired.' },
+          { who: 'momo', face: 'happy', text: 'Aha! Find the sender and he can tell me who it was for.' },
         ],
       },
       {
         opp: 'nori',
         rank: 2,
         pre: [
-          { who: 'momo', face: 'think', text: 'Bao knew the sender. I still need the address. What does a leaf in a circle mean?' },
-          { who: 'nori', face: 'worried', text: 'That’s my old forwarding stamp! I kept the slips in a hat. Then I stacked thirty hats on top.' },
-          { who: 'momo', face: 'focus', text: 'Pop them up one at a time. I’ll read the slips as they fall.' },
+          { who: 'momo', face: 'focus', text: 'Bao says you used to forward the postmaster’s mail. Ring any bells?' },
+          { who: 'nori', face: 'shock', text: 'My leaf stamp! His forwarding slip is in the bottom hat. Thirty spring hats above it. Stand back.' },
+          { who: 'momo', face: 'smug', text: 'Hand me the stack. If I can beat you on a floor full of springs, will you trust me with your filing?' },
+          { who: 'nori', face: 'think', text: 'You win, you can lift the stack. I’d sooner lose a bout than another ceiling tile.' },
         ],
         post: [
-          { who: 'nori', face: 'happy', text: 'Box seven, palace gate. Look at that. I used to file things.' },
+          { who: 'nori', face: 'happy', text: 'One hat stuck to the ceiling. One slip stuck to the brim. Box seven, Palace Gate.' },
         ],
       },
       {
         opp: 'gonta',
         rank: 3,
         pre: [
-          { who: 'gonta', face: 'worried', text: 'BOX SEVEN STUCK. GONTA SHAKE. MOMO CATCH MAIL BEFORE PUDDLE.' },
-          { who: 'momo', face: 'focus', text: 'All of it? Even the seed catalogues?' },
+          { who: 'gonta', face: 'focus', text: 'BOX SEVEN JAMMED. LAST SHAKE PUT SEED CATALOGUES IN PUDDLE.' },
+          { who: 'momo', face: 'focus', text: 'I can catch those. Test me first. If I’m quick enough to beat you, give the box a shake.' },
         ],
         post: [
-          { who: 'gonta', face: 'proud', text: 'ESPECIALLY SEEDS. LOOK. POSTMASTER LEFT NEW ADDRESS INSIDE LID.' },
+          { who: 'narrator', text: 'Gonta shook the lid. Momo came up with a mouthful of seed catalogues. All dry.' },
+          { who: 'gonta', face: 'proud', text: 'READING NEW ADDRESS INSIDE LID. BAMBOO GROVE. HOUSE WITH EYEBROW ON DOORBELL.' },
         ],
       },
       {
         opp: 'sensei',
         rank: 4,
         pre: [
-          { who: 'sensei', face: 'think', text: 'My writing! I mailed myself a letter the day I retired. What did I say?' },
-          { who: 'momo', face: 'smug', text: 'Postal challenge. Beat the courier to prove you were the courier.' },
+          { who: 'sensei', face: 'think', text: 'Before you open it, feel under the flap. A cherry petal. I tucked it in on my last postal round.' },
+          { who: 'momo', face: 'shock', text: 'It’s there! Who was the letter for?' },
+          { who: 'sensei', face: 'blush', text: 'Me. I put it in the post on my last day, then moved before the next collection. Ever won a postmaster’s stamp, courier?' },
+          { who: 'momo', face: 'happy', text: 'The old courier’s bout? I thought that went out with rice paste. Put up your eyebrows!' },
         ],
         post: [
-          { who: 'sensei', face: 'happy', text: 'I remember now. It said to go see the cherries. I always missed them on my rounds.' },
+          { who: 'sensei', face: 'happy', text: 'Fairly won. Stamp it delivered for me. Shall we open it where you found it?' },
         ],
       },
     ],
     ending: {
       bg: 'bridge',
       left: 'momo',
+      right: 'sensei',
+      setting: 'cherries',
       lines: [
-        { who: 'momo', face: 'happy', text: 'Special delivery. Best opened right here under the tree.' },
-        { who: 'narrator', text: 'For once, Momo stayed until the last petal fell. Her delivery slip smelled of cherries.' },
+        { who: 'narrator', text: 'Under the cherry tree Sensei broke the seal. A pressed petal slipped out onto his beard.' },
+        { who: 'sensei', face: 'calm', text: '“Dear me. When you retire, stay till the blossoms fall. Just once.” Are you due anywhere, Momo?' },
+        { who: 'momo', face: 'happy', text: 'Probably. Scoot over, Postmaster.' },
+        { who: 'narrator', text: 'For once, the fastest head in the valley stayed until the last petal fell.' },
       ],
     },
   };
@@ -86,13 +99,14 @@
   HF.STORIES.sensei = {
     title: 'Sensei Fuzz Takes Flight',
     retry: 'Even a master gets homework.',
-    epilogue: 'Tomorrow, the sparrows teach turning.',
+    epilogue: 'Tomorrow’s lesson takes just one branch.',
     intro: {
       bg: 'bamboo',
       left: 'sensei',
       lines: [
-        { who: 'sensei', face: 'proud', text: 'Today I shall teach the sparrows how to hover.' },
-        { who: 'narrator', text: 'Thirty sparrows banked left. Sensei went straight into a shrub.' },
+        { who: 'sensei', face: 'proud', text: 'Class! Observe how beautifully your teacher hovers.' },
+        { who: 'narrator', text: 'Thirty sparrows banked left. Sensei flew straight into a shrub. One leaf stuck fast in his beard.' },
+        { who: 'sensei', face: 'think', text: 'Ah. The class appears to have moved on.' },
       ],
     },
     chapters: [
@@ -100,51 +114,55 @@
         opp: 'kenji',
         rank: 0,
         pre: [
-          { who: 'sensei', face: 'worried', text: 'Student, when I float, what do my eyebrows do?' },
-          { who: 'kenji', face: 'smug', text: 'Mostly they cover my eyes. Hop up. This time I’ll watch from below.' },
+          { who: 'kenji', face: 'shock', text: 'Ow! Your left eyebrow went up first. I know because the right one is still in my eye.' },
+          { who: 'sensei', face: 'worried', text: 'Trade places with me, student. You watch from below and teach me to rise level. I’ll take your usual exam.' },
+          { who: 'kenji', face: 'smug', text: 'My exam? Win a bout against the teacher. I like teaching already.' },
         ],
         post: [
-          { who: 'kenji', face: 'happy', text: 'Your left brow always takes off first. Try listening for both flaps.' },
+          { who: 'kenji', face: 'happy', text: 'You pass. Listen to those flaps, though. Flap-flap instead of FLAP. Poko can give you a steadier beat.' },
         ],
       },
       {
         opp: 'poko',
         rank: 2,
         pre: [
-          { who: 'poko', face: 'focus', text: 'One chime per flap. Stay with me until the echo comes back!' },
+          { who: 'poko', face: 'focus', sfx: 'wallChime', text: 'DONG. Both brows on the strike. Spar with me until you can feel that level rise.' },
           { who: 'sensei', face: 'worried', text: 'At my age things echo even when nobody rings.' },
         ],
         post: [
-          { who: 'poko', face: 'happy', text: 'Both together! Now find some wind that talks back.' },
+          { who: 'sensei', face: 'happy', text: 'Both on the beat and I rise straight. Now if I want to bank left... I could let the right one lift a whisker early.' },
+          { who: 'poko', face: 'happy', text: 'Try it behind Momo. She hasn’t gone straight across that bridge in her life.' },
         ],
       },
       {
         opp: 'momo',
         rank: 3,
         pre: [
-          { who: 'momo', face: 'happy', text: 'The wind on this bridge changes every time I dash. Want a lift?' },
-          { who: 'sensei', face: 'think', text: 'Last time somebody offered me a lift I landed in a shrub. Pass on my left first.' },
+          { who: 'momo', face: 'happy', text: 'Hey, you brought a wind indicator! That leaf in your beard just pointed at me.' },
+          { who: 'sensei', face: 'focus', text: 'Give me a moving target, courier. One bridge bout. Afterwards I’ll try that left bank in your slipstream.' },
         ],
         post: [
-          { who: 'momo', face: 'happy', text: 'You turned! You can stop gripping that leaf with your teeth now.' },
+          { who: 'momo', face: 'shock', text: 'You followed my turn! And the leaf landed on me. Feeling brave? Try banking in the crosswind at Frosty Pass.' },
         ],
       },
       {
         opp: 'yuki',
         rank: 4,
         pre: [
-          { who: 'yuki', face: 'focus', text: 'Cross my pass without getting blown into Tibet. I’ll supply the crosswind.' },
+          { who: 'yuki', face: 'focus', text: 'See the red shrine gate? The wind blows sideways across it. One bout to warm up, then follow my snowflake through.' },
           { who: 'sensei', face: 'happy', text: 'A private lesson! I brought my best eyebrows.' },
         ],
-        post: [],
+        post: [
+          { who: 'yuki', face: 'happy', text: 'You banked into the gust and landed on the gate. The gate is still standing. I’d call that control.' },
+        ],
       },
     ],
     ending: {
       bg: 'bamboo',
       left: 'sensei',
       lines: [
-        { who: 'narrator', text: 'At dawn, the smallest sparrow dipped a wing. This time Sensei followed her round the bamboo.' },
-        { who: 'sensei', face: 'happy', text: 'Same time tomorrow, teacher? I can bring crumbs.' },
+        { who: 'narrator', text: 'At dawn the smallest sparrow dipped a wing. Sensei dipped a brow and followed her round the bamboo. Then she landed on a twig. He eyed its width.' },
+        { who: 'sensei', face: 'happy', text: 'Same time tomorrow, teacher? I’ll bring crumbs. Perhaps you could bring a slightly wider branch.' },
       ],
     },
   };
@@ -157,8 +175,8 @@
       bg: 'snow',
       left: 'yuki',
       lines: [
-        { who: 'narrator', text: 'A fox cub curled up in Yuki’s spare scarf. Beyond the pass, a vixen called.' },
-        { who: 'yuki', face: 'focus', text: 'Your mother sounds worried. Keep the scarf. We travel quiet.' },
+        { who: 'narrator', text: 'Inside one big pawprint lay a very small one. Beside the next big print there was only a shivering fox cub.' },
+        { who: 'yuki', face: 'calm', text: 'Into my spare blue scarf with you. Hear her calling? You can show me which prints are yours.' },
       ],
     },
     chapters: [
@@ -166,52 +184,61 @@
         opp: 'momo',
         rank: 0,
         pre: [
-          { who: 'momo', face: 'worried', text: 'The cub followed my speed trail yesterday. Can you cut me off before he chases me again?' },
-          { who: 'yuki', face: 'smug', text: 'Run. I’ll show him how snow catches a pink blur.' },
+          { who: 'momo', face: 'worried', text: 'Stop! A fox came over this bridge looking for her baby. What are you carrying off in that scarf?' },
+          { who: 'yuki', face: 'think', text: 'The little fool who followed your dash yesterday. He’s finally warm. I’m taking him to his mother.' },
+          { who: 'momo', face: 'focus', text: 'I lost sight of him once already. You want across my bridge, you’ll have to get past me.' },
         ],
         post: [
-          { who: 'momo', face: 'happy', text: 'Look past my tracks. His mother went toward the gate!' },
+          { who: 'momo', face: 'happy', text: 'I give. Look at him snuggling up to you. The small prints stop at the bridge. The big ones go under Nori’s shop awning.' },
         ],
       },
       {
         opp: 'nori',
         rank: 1,
         pre: [
-          { who: 'nori', face: 'worried', text: 'Something red just shot under my hat racks. Now every spring is ticking.' },
-          { who: 'yuki', face: 'focus', text: 'Keep the hats popping. I’ll draw them away from the cub.' },
+          { who: 'nori', face: 'worried', text: 'A grown fox ducked behind my rack. All my floor traps are still set. I can get you through them.' },
+          { who: 'yuki', face: 'focus', text: 'You’d spring the whole row on him. Try me in the clear aisle. If I win, you hold the cub and I clear the traps myself.' },
         ],
         post: [
-          { who: 'nori', face: 'think', text: 'See that red thread? His mum brushed past here. My best tassel went with her.' },
+          { who: 'narrator', text: 'From his nest of blue wool on Nori’s brim, the cub watched Yuki spring the hats one at a time. Pop. Pop. All clear.' },
+          { who: 'nori', face: 'think', text: 'There she goes, through the bamboo. That red tassel behind her ear is off my best hat!' },
         ],
       },
       {
         opp: 'sensei',
         rank: 3,
         pre: [
-          { who: 'sensei', face: 'calm', text: 'Shut your eyes. Can you hear her over the bamboo?' },
-          { who: 'yuki', face: 'worried', text: 'All I hear is your beard rustling.' },
-          { who: 'sensei', face: 'happy', text: 'Then catch me by sound. My beard is quite good for beginners.' },
+          { who: 'yuki', face: 'worried', text: 'Back in my scarf, little one. The big tracks vanish on these bamboo leaves. Now all I hear is your beard rustling.' },
+          { who: 'sensei', face: 'happy', text: 'An excellent beard for beginners. Spar with me. After every rustle, listen in the gap before the next one.' },
         ],
         post: [
-          { who: 'yuki', face: 'focus', text: 'Two short barks. Downhill, beyond the gate. Little one, I hear her too.' },
+          { who: 'yuki', face: 'focus', text: 'There. Two barks uphill, by the iced-up mouth of the pass. I hear you now.' },
         ],
       },
       {
         opp: 'gonta',
         rank: 4,
+        stage: 'snow',
+        setting: 'iceBlock',
         pre: [
-          { who: 'gonta', face: 'worried', text: 'ICE BLOCK PATH. GONTA BREAK IT. FOX SCARED OF BOOM.' },
-          { who: 'yuki', face: 'think', text: 'Aim your pound at me. I’ll freeze the pieces into an arch before they fall.' },
+          { who: 'gonta', face: 'worried', text: 'MOTHER BEHIND ICE. GONTA CAN BREAK IT. LITTLE FOX SCARED OF BOOM.' },
+          { who: 'yuki', face: 'calm', text: 'He’s tucked in the hollow log, ears under the scarf. Listen. He’s snoring.' },
+          { who: 'gonta', face: 'focus', text: 'GONTA NEED PARTNER QUICK ENOUGH TO CATCH FALLING ICE. TRY ON DRY GROUND FIRST.' },
         ],
-        post: [],
+        post: [
+          { who: 'gonta', face: 'proud', text: 'YOU QUICK ENOUGH. GONTA TAKE MIDDLE. WATCH SIDES.' },
+          { who: 'narrator', text: 'Gonta cracked the ice down the middle. Yuki sealed the loose sides together overhead. The snoring never stopped.' },
+        ],
       },
     ],
     ending: {
       bg: 'snow',
       left: 'yuki',
+      setting: 'arch',
       lines: [
-        { who: 'narrator', text: 'Beneath the ice arch two noses touched. The vixen tugged the cub home by one trailing tassel.' },
-        { who: 'yuki', face: 'blush', text: 'Yes, you can keep it. That’s what second scarves are for.' },
+        { who: 'narrator', text: 'Under their new arch the vixen shook a red tassel out of her eye. A little blue bundle uncurled, sniffed her nose and wagged its tail.' },
+        { who: 'yuki', face: 'blush', text: 'Off you go. Nori can put the hat on my account.' },
+        { who: 'narrator', text: 'Two sets of prints climbed the pass. This time the small ones ran alongside the big ones.' },
       ],
     },
   };
@@ -219,13 +246,14 @@
   HF.STORIES.bao = {
     title: 'Bao Jumps Off the Menu',
     retry: 'Let the dough rise again.',
-    epilogue: 'Top billing for a little dumpling.',
+    epilogue: 'Top billing for a little bun.',
     intro: {
       bg: 'market',
       left: 'bao',
       lines: [
-        { who: 'bao', face: 'worried', text: 'The circus printed my name under refreshments. I auditioned for acrobat!' },
-        { who: 'narrator', text: 'The ringmaster agreed to an audition, if Bao could put together an act before sundown.' },
+        { who: 'bao', face: 'shock', text: 'I signed up under ACROBATS. Somebody moved my name next to the soy sauce!' },
+        { who: 'narrator', text: 'The ringmaster turned the programme over and drew an empty star. One audition in the market before the evening bill went up. The star could be Bao’s.' },
+        { who: 'bao', face: 'focus', text: 'Right. What can I jump through that nobody can eat?' },
       ],
     },
     chapters: [
@@ -234,51 +262,57 @@
         rank: 0,
         pre: [
           { who: 'bao', face: 'think', text: 'Got a hoop a bun could jump through?' },
-          { who: 'nori', face: 'smug', text: 'Knock the middle out of my spring hat and you’ve got one.' },
+          { who: 'nori', face: 'smug', text: 'Beat me and take your pick of the damaged hats. The crown comes right out of that straw one.' },
         ],
         post: [
-          { who: 'nori', face: 'shock', text: 'A perfect circle. And now I sell sun visors.' },
+          { who: 'nori', face: 'shock', text: 'Take the brim. I’ll put a price on the hole as soon as I work out where to stick the label.' },
         ],
       },
       {
         opp: 'sumi',
         rank: 1,
+        stage: 'market',
         pre: [
-          { who: 'sumi', face: 'think', text: 'From the cheap seats your hoop looks like a noodle. Can I put gold on it?' },
-          { who: 'bao', face: 'happy', text: 'I’ll spin it as we bounce. All you need is one good brushstroke.' },
+          { who: 'sumi', face: 'think', text: 'From the cheap seats your hoop looks like a noodle. May I paint it gold?' },
+          { who: 'bao', face: 'worried', text: 'With what? There’s a sign on that gilding pot. “Portraits of champions only.”' },
+          { who: 'sumi', face: 'wink', text: 'Then beat the artist and sit for your portrait. You may wear a hoop.' },
         ],
         post: [
-          { who: 'sumi', face: 'proud', text: 'There. Even the fellow selling noodles can tell the difference.' },
+          { who: 'sumi', face: 'proud', text: 'There’s a gold portrait of you on the rim. And a very thick gold frame. Visible from the back row!' },
         ],
       },
       {
         opp: 'sensei',
         rank: 2,
         pre: [
-          { who: 'sensei', face: 'calm', text: 'Your landing is loud enough to curdle milk. Try landing on my eyebrows.' },
-          { who: 'bao', face: 'worried', text: 'What if I miss?' },
+          { who: 'sensei', face: 'calm', text: 'Soft landing first. Aim for my eyebrows.' },
+          { who: 'narrator', text: 'Bao missed by the length of a bun. A magnificent white beard caught him.' },
+          { who: 'sensei', face: 'smug', text: 'Now you know why I grew it. Practice bout. Win the landing cushion and it’s yours for the show.' },
         ],
         post: [
-          { who: 'sensei', face: 'smug', text: 'Then you discover why I grew a beard.' },
+          { who: 'sensei', face: 'think', text: 'When do you plan to land? Oh. You’re on the cushion already.' },
         ],
       },
       {
         opp: 'poko',
         rank: 3,
         pre: [
-          { who: 'bao', face: 'worried', text: 'The audience can see the hoop now. Trouble is, once I tuck my chin in, I can’t.' },
-          { who: 'poko', face: 'focus', text: 'Take off on the chime. Open your eyes on the echo. Let’s rehearse at full bounce.' },
+          { who: 'bao', face: 'worried', text: 'My hoop’s gold and my landing’s soft. Trouble is, once I tuck up, I can’t see when to open out.' },
+          { who: 'poko', face: 'focus', sfx: 'wallChime', text: 'DONG! Take off at the strike. Untuck when the echo reaches you. Give me a bout to rehearse the timing.' },
         ],
         post: [
-          { who: 'bao', face: 'happy', text: 'Right on the echo! Ring that from the cheap seats tonight, will you?' },
+          { who: 'bao', face: 'happy', text: 'Right on the echo! Will you ring for me tonight?' },
+          { who: 'poko', face: 'happy', text: 'Look for the bell in the cheap seats. I’ll be under it.' },
         ],
       },
       {
         opp: 'kenji',
         rank: 4,
+        stage: 'market',
+        setting: 'circus',
         pre: [
-          { who: 'kenji', face: 'happy', text: 'The crowd’s here! I’ll launch you on the last bounce. You do the scary bit.' },
-          { who: 'bao', face: 'focus', text: 'Ring up high. Steamer down low. Nobody light the stove!' },
+          { who: 'kenji', face: 'happy', text: 'Last light! The ringmaster left one slot after our exhibition bout. Winner gets a solo.' },
+          { who: 'bao', face: 'focus', text: 'That’ll do. Gold ring up high, cushion in the steamer. Nobody light the stove!' },
         ],
         post: [],
       },
@@ -286,8 +320,11 @@
     ending: {
       bg: 'market',
       left: 'bao',
+      setting: 'circus',
       lines: [
-        { who: 'narrator', text: 'Bao sailed through the golden hoop. He landed in his steamer without so much as rattling the lid.' },
+        { who: 'kenji', face: 'happy', text: 'Market champion, you’re on. Clear the ring for Bao!' },
+        { who: 'narrator', sfx: 'wallChime', text: 'From the cheap seats came one DONG. Bao leapt. On the echo he opened out, sailed through the gold and settled in his steamer. The lid didn’t rattle.' },
+        { who: 'narrator', text: 'The ringmaster crossed Bao off the menu. In the star above the acrobats he wrote BAO. The back row wanted an encore.' },
         { who: 'bao', face: 'proud', text: 'For my encore I shall disappear before anyone finds the soy sauce.' },
       ],
     },
@@ -300,51 +337,63 @@
     intro: {
       bg: 'hatshop',
       left: 'nori',
+      setting: 'bare',
       lines: [
-        { who: 'narrator', text: 'A summer shower washed Nori’s entire stock into the stream. Customers were already lining the banks.' },
-        { who: 'nori', face: 'think', text: 'Refunds for forty hats? Or tickets for one boat race?' },
+        { who: 'narrator', text: 'Forty festival hats, paid for and ready to collect. Then the stream burst its banks. By breakfast the shop held forty bare pegs and one soup bowl.' },
+        { who: 'nori', face: 'think', text: 'Before anybody says “refund”, would the owners kindly follow their boats downstream? First annual hat regatta!' },
       ],
     },
     chapters: [
       {
         opp: 'bao',
         rank: 0,
+        stage: 'bridge',
+        setting: 'regatta',
         pre: [
-          { who: 'bao', face: 'worried', text: 'That straw boat is taking on water. Permission to throw flour at it?' },
-          { who: 'nori', face: 'focus', text: 'Hit my hat while it’s in the air. We’ll patch the leak with dough.' },
+          { who: 'bao', face: 'worried', text: 'That straw brim is leaking. I’ve got some sticky dough left. Bet it’ll hold better than your soup bowl.' },
+          { who: 'nori', face: 'smug', text: 'My bowl is the rescue boat! Bout on the bank. I win, you patch the brim. You win, you can christen the bowl.' },
         ],
         post: [
-          { who: 'bao', face: 'proud', text: 'Watertight. Smells fantastic too.' },
+          { who: 'bao', face: 'proud', text: 'There. Patch pressed on tight. May I still call your boat the Gravy Queen?' },
         ],
       },
       {
         opp: 'sumi',
         rank: 2,
+        stage: 'bridge',
+        setting: 'regatta',
         pre: [
-          { who: 'sumi', face: 'wink', text: 'Identical boats! I bet on the one with the brim.' },
-          { who: 'nori', face: 'happy', text: 'Tag each passing hat with your ink. I’ll keep them bouncing.' },
+          { who: 'sumi', face: 'think', text: 'Gorgeous ribbons. But when a hat tips up, all its owner sees is the wet underside of a brim.' },
+          { who: 'nori', face: 'focus', text: 'Big racing numbers underneath, then. Paint while I fish them out in the Gravy Queen?' },
+          { who: 'sumi', face: 'wink', text: 'I charge a sitting fee. One good bout with the artist.' },
         ],
         post: [
-          { who: 'sumi', face: 'happy', text: 'The spotted one just overtook the stripes!' },
+          { who: 'sumi', face: 'happy', text: 'Forty’s dry. Listen to the banks now! Number six has its own song. They’ll reach the old sluice next.' },
         ],
       },
       {
         opp: 'gonta',
         rank: 3,
+        stage: 'bridge',
+        setting: 'sluice',
         pre: [
-          { who: 'gonta', face: 'worried', text: 'GONTA COUNT THIRTY-NINE. WHERE LEAF HAT?' },
-          { who: 'nori', face: 'shock', text: 'Snagged under the sluice! Shake the gate while I bounce it free.' },
+          { who: 'gonta', face: 'worried', text: 'COUNT THIRTY-NINE PAST SLUICE. WHERE NUMBER FORTY? GONTA PICKED LEAF HAT.' },
+          { who: 'nori', face: 'shock', text: 'Wedged under the watergate! Give it one shake when I get my bowl underneath.' },
+          { who: 'gonta', face: 'focus', text: 'GONTA GUARD SLUICE. ONLY CHAMPION PAST RAIL. WIN AND GONTA LIFT RAIL FOR YOU.' },
         ],
         post: [
-          { who: 'gonta', face: 'happy', text: 'FORTY. LITTLE LEAF IN LAST PLACE. GONTA CHEER FOR LEAF.' },
+          { who: 'gonta', face: 'happy', text: 'FORTY FLOAT AGAIN. LITTLE LEAF IN LAST PLACE. GONTA CHEER LOUDER.' },
         ],
       },
       {
         opp: 'momo',
         rank: 4,
+        stage: 'bridge',
+        setting: 'numbered',
         pre: [
-          { who: 'momo', face: 'smug', text: 'I’ll be the finish line. Catch me before the boats reach the bridge!' },
-          { who: 'nori', face: 'worried', text: 'Finish lines usually stay put. That’s half their charm.' },
+          { who: 'momo', face: 'smug', text: 'One finish ribbon. I can stretch it between the bridge posts before they arrive. Call the finish, too, for a price.' },
+          { who: 'nori', face: 'worried', text: 'I’m a little short of cash. Unless you take soup bowls?' },
+          { who: 'momo', face: 'happy', text: 'Give me a bout while the boats round that last bend. I’ve been dying to try a spring hat all morning.' },
         ],
         post: [],
       },
@@ -352,9 +401,13 @@
     ending: {
       bg: 'bridge',
       left: 'nori',
+      right: 'momo',
+      setting: 'finish',
       lines: [
-        { who: 'narrator', text: 'Forty hats bobbed ashore. Each customer claimed a boat, tipped the water out and put it on.' },
-        { who: 'nori', face: 'smug', text: 'Next year we charge extra for a cabin. I still have those soup bowls.' },
+        { who: 'momo', face: 'happy', text: 'Ribbon’s up! Six takes it by a brim! And here comes forty... backwards!' },
+        { who: 'gonta', face: 'happy', text: 'LAST PLACE ALL TO ITSELF. GONTA PROUD OF LEAF.' },
+        { who: 'narrator', text: 'Each owner met a hat at the bank, tipped the river out and put it on. Nobody asked for a refund.' },
+        { who: 'nori', face: 'smug', text: 'Next year the Gravy Queen gets a cabin. I know where to get another bowl.' },
       ],
     },
   };
@@ -364,63 +417,74 @@
     retry: 'There’s ink left in the pot.',
     epilogue: 'The wall grew wings.',
     intro: {
-      bg: 'gallery',
+      bg: 'bridge',
       left: 'sumi',
+      setting: 'wall',
       lines: [
-        { who: 'narrator', text: 'The gallery gave Sumi one whole wall. After a lifetime in the margins she had no idea where to start.' },
-        { who: 'sumi', face: 'think', text: 'I can draw a still head. How do you draw where it’s going?' },
+        { who: 'narrator', text: 'The gallery offered Sumi its wall overlooking the bridge. Enough fresh plaster for a hundred portraits. She made one dot.' },
+        { who: 'sumi', face: 'think', text: 'I spent my whole life in the margins of a decree. The day I hopped off the paper, somebody should have drawn THAT.' },
+        { who: 'sumi', face: 'focus', text: 'A still head is easy. How do you draw where it’s going?' },
       ],
     },
     chapters: [
       {
         opp: 'momo',
         rank: 0,
+        stage: 'bridge',
+        setting: 'wall',
         pre: [
-          { who: 'momo', face: 'happy', text: 'Try drawing me. Ready? Already gone!' },
-          { who: 'sumi', face: 'focus', text: 'Every time you cross my ink, I’ll have a piece of your trail.' },
+          { who: 'momo', face: 'happy', text: 'Draw me! I promise to sit still. For about half a blink.' },
+          { who: 'sumi', face: 'wink', text: 'If I can beat you in a bout, will you give me a whole blink?' },
         ],
         post: [
-          { who: 'momo', face: 'shock', text: 'My dash looks like a feather!' },
+          { who: 'narrator', text: 'Momo skidded past the wet brush. A curved black stroke splashed across Sumi’s cheek. It looked like a feather.' },
+          { who: 'momo', face: 'shock', text: 'There’s my portrait! How are you going to hang up your cheek?' },
         ],
       },
       {
         opp: 'kenji',
         rank: 1,
         pre: [
-          { who: 'kenji', face: 'think', text: 'That feather on your cheek looks familiar. Barn swallows nest under our dojo roof.' },
-          { who: 'sumi', face: 'sparkle', text: 'Oh! Can you jump high enough for me to see into the eaves? I’ll bounce off you.' },
+          { who: 'kenji', face: 'think', text: 'That mark on your cheek! Swallows turn like that under our eaves.' },
+          { who: 'sumi', face: 'focus', text: 'Let me try one. Beak, belly, round little tail. Hmm. Yours are much quicker than mine.' },
+          { who: 'kenji', face: 'happy', text: 'Win a bout and I’ll give you my bounce up to the nest. You can get a proper look.' },
         ],
         post: [
-          { who: 'sumi', face: 'happy', text: 'Forked tails! I’ve been giving them all sparrow bottoms. Pass the ink.' },
+          { who: 'sumi', face: 'happy', text: 'Forked tails! No wonder mine looked like a sparrow in a hurry. Poko’s rebound makes just the arc I need for a wing.' },
         ],
       },
       {
         opp: 'poko',
         rank: 2,
         pre: [
-          { who: 'poko', face: 'think', text: 'A feather needs a wing. Want the shape of my wall bounce?' },
-          { who: 'sumi', face: 'happy', text: 'Both walls, please. I need a pair.' },
+          { who: 'poko', face: 'think', text: 'My wall bounce? Nobody’s wanted to draw that before. Shall I turn right or left?' },
+          { who: 'sumi', face: 'happy', text: 'Both, please. I need a pair of wings. Give me a bout from the left. If I win, pose from the right.' },
         ],
         post: [
-          { who: 'poko', face: 'happy', text: 'Two wings. What makes them fly?' },
+          { who: 'poko', face: 'happy', text: 'One arc from each wall. Why does the bird look pinned to the page?' },
         ],
       },
       {
         opp: 'sensei',
         rank: 4,
+        stage: 'bridge',
+        setting: 'sketch',
         pre: [
-          { who: 'sensei', face: 'calm', text: 'Leave a little blank space under each wing. Watch me glide through it.' },
-          { who: 'sumi', face: 'sparkle', text: 'You mean the empty bit is part of the picture? My biggest brush can do that!' },
+          { who: 'sensei', face: 'calm', text: 'About to fill that gap between the strokes? Would you grant me one bout on your clean patch first?' },
+          { who: 'sumi', face: 'think', text: 'One. But if I win, you have to tell me why my swallow won’t fly.' },
         ],
-        post: [],
+        post: [
+          { who: 'narrator', text: 'Sensei glided through the gap between the two black arcs. Sumi lifted her brush. For the first time she could see air under both wings.' },
+        ],
       },
     ],
     ending: {
-      bg: 'gallery',
+      bg: 'bridge',
       left: 'sumi',
+      setting: 'swallows',
       lines: [
-        { who: 'narrator', text: 'At closing time a flock of ink swallows swept across the plaster. One flew a little past the edge.' },
-        { who: 'sumi', face: 'wink', text: 'That one’s mine. I still like the margins.' },
+        { who: 'narrator', text: 'By closing time the wall above the bridge was all swallows. Momo’s dash in every tail, Poko’s arcs for wings, clean plaster between.' },
+        { who: 'sumi', face: 'wink', text: 'The one that flew off the edge? Look at its cheek. That one’s me. I still like the margins.' },
       ],
     },
   };
@@ -428,65 +492,81 @@
   HF.STORIES.poko = {
     title: 'Poko’s Silent Watch',
     retry: 'One more signal.',
-    epilogue: 'The valley blinked goodnight.',
+    epilogue: 'One last wink from the valley.',
     intro: {
-      bg: 'belfry',
+      bg: 'bridge',
       left: 'poko',
+      setting: 'fog',
       lines: [
-        { who: 'narrator', text: 'Fog swallowed the palace road. Poko rang for the night carts. The sound came straight back at him.' },
-        { who: 'poko', face: 'worried', text: 'If I can’t ring them home, maybe I can blink.' },
+        { who: 'narrator', sfx: 'wallChime', text: 'At the fork below Courier Bridge, a cart turned left towards the millpond. From the fog came Poko’s bell. Then the same note came from the water.' },
+        { who: 'poko', face: 'shock', text: 'That driver can hear me twice and see me neither time. Whoa! Back a wheel!' },
+        { who: 'narrator', text: 'A wheel stopped at the water’s edge. Poko caught the wink of a lantern in the driver’s teeth.' },
+        { who: 'poko', face: 'think', text: 'Keep that lit. I’ll find you a light to answer.' },
       ],
     },
     chapters: [
       {
         opp: 'bao',
         rank: 0,
+        setting: 'fog',
         pre: [
-          { who: 'bao', face: 'think', text: 'My lanterns are yours if you can shake them loose. They’re tied up for the festival.' },
-          { who: 'poko', face: 'happy', text: 'Then let’s give the rafters a little music.' },
+          { who: 'bao', face: 'worried', text: 'Every lantern up there is promised to the night market. What am I supposed to tell the stallholders?' },
+          { who: 'poko', face: 'focus', text: 'Their customers are about to drive into a pond. Put the market lanterns up as the prize for our opening bout. I’ll enter.' },
         ],
         post: [
-          { who: 'bao', face: 'happy', text: 'A whole cartload! Hang them where the road bends.' },
+          { who: 'bao', face: 'happy', text: 'Prize is yours. Down they come! I’ll keep one burning here. Look, the drivers are already lining up behind it.' },
+          { who: 'poko', face: 'focus', text: 'A steady light means keep going. At the fork we need something different.' },
         ],
       },
       {
         opp: 'sumi',
         rank: 1,
+        stage: 'market',
+        setting: 'fog',
         pre: [
-          { who: 'poko', face: 'worried', text: 'I set two lanterns side by side. In the fog they look like one fat moon.' },
-          { who: 'sumi', face: 'think', text: 'I’ll ink a shutter black. Bounce it past the light and tell me when the moon winks.' },
+          { who: 'sumi', face: 'think', text: 'Two lanterns next to each other look like one fat moon in this soup. Here. Put my black ink board in front of one.' },
+          { who: 'poko', face: 'happy', text: 'A shutter! I’ll hang it. Try to keep me busy in a bout. If I can read it while dodging you, the drivers have a chance.' },
         ],
         post: [
-          { who: 'poko', face: 'happy', text: 'There! Long blink, short blink. Even from the floor I can tell them apart.' },
+          { who: 'sumi', face: 'wink', text: 'Watch. Flash, flash. Then dark. I can work the shutter with my chin.' },
+          { who: 'poko', face: 'focus', text: 'Two short flashes mean turn. Bao, tell every driver before they leave your steady light.' },
         ],
       },
       {
         opp: 'yuki',
         rank: 2,
+        setting: 'fog',
         pre: [
-          { who: 'yuki', face: 'focus', text: 'From the pass I see one light. Bounce high enough for me to see the second.' },
-          { who: 'poko', face: 'focus', text: 'Watch the gap between the beats. That’s when I change direction.' },
+          { who: 'yuki', face: 'focus', text: 'I can see Bao’s lamp from the pass. Who takes the second shutter to the gate?' },
+          { who: 'poko', face: 'happy', text: 'Winner goes on. Loser keeps the pass light till the carts are through. My watch is longer than my bounce.' },
         ],
         post: [
-          { who: 'yuki', face: 'happy', text: 'Two lights mean turn. I’ll signal the gate.' },
+          { who: 'yuki', face: 'happy', text: 'I saw Sumi’s two flashes and the first cart turned. Go. I’ll keep this stretch steady.' },
         ],
       },
       {
         opp: 'gonta',
         rank: 4,
+        setting: 'fog',
         pre: [
-          { who: 'gonta', face: 'worried', text: 'GONTA SEE LIGHT. CARTS TOO LOW.' },
-          { who: 'poko', face: 'happy', text: 'Bounce me onto the gatepost. Let’s see how far the light goes!' },
+          { who: 'gonta', face: 'worried', text: 'GONTA SEE GATE LAMP. DRIVER IN LOW CART SEE WALL.' },
+          { who: 'poko', face: 'think', text: 'Help me rehearse the lift. If I can beat the gate guard up here, will you trust me with his gatepost?' },
+          { who: 'gonta', face: 'focus', text: 'WIN POST. GONTA TEST FROM TURNIP CART. LOWEST TURNIPS IN VALLEY.' },
         ],
-        post: [],
+        post: [
+          { who: 'narrator', setting: 'gateSignal', text: 'Poko raised the lamp above the wall and worked the shutter twice. Two short flashes lit the turnip cart.' },
+          { who: 'gonta', face: 'happy', text: 'GONTA SEE BOTH! GONTA KEEP POST. GO WATCH FROM TOWER.' },
+        ],
       },
     ],
     ending: {
       bg: 'belfry',
       left: 'poko',
+      setting: 'fog',
       lines: [
-        { who: 'narrator', text: 'From the belfry Poko watched each lantern answer its neighbor. The last cart rolled home in silence.' },
-        { who: 'poko', face: 'happy', text: 'First quiet shift in twenty years. My ears are still ringing.' },
+        { who: 'narrator', text: 'From the belfry Poko followed the last cart. Past Bao’s steady lamp, round Sumi’s bend, down past Yuki. At the gate Gonta flashed twice.' },
+        { who: 'narrator', bg: 'gate', setting: 'homeSignal', text: 'The driver swung round the gatepost onto the home road and tipped his little lamp twice in thanks.' },
+        { who: 'poko', face: 'happy', text: 'Twenty years on watch. That’s the first time a cart’s wished me good night.' },
       ],
     },
   };
@@ -500,7 +580,7 @@
       left: 'emperor',
       lines: [
         { who: 'emperor', face: 'worried', text: 'I ordered a day off. It arrived with six speeches and a parade.' },
-        { who: 'narrator', text: 'Megadome slipped out to buy one ordinary cup of tea. He forgot to take off his crown.' },
+        { who: 'narrator', text: 'Megadome gave the speeches to the throne and slipped out for an ordinary cup of tea. His tiny crown went with him.' },
       ],
     },
     chapters: [
@@ -508,41 +588,43 @@
         opp: 'gonta',
         rank: 0,
         pre: [
-          { who: 'gonta', face: 'focus', text: 'EMPEROR LEAVE PALACE. GONTA MUST ANNOUNCE.' },
-          { who: 'emperor', face: 'think', text: 'What if I beat you to the other side before you finish my titles?' },
+          { who: 'gonta', face: 'focus', text: 'GATE RULE. ANNOUNCE EMPEROR. ALL NINETEEN TITLES.' },
+          { who: 'emperor', face: 'think', text: 'Must it be aloud? A quiet bout. If I win, announce me to yourself.' },
+          { who: 'gonta', face: 'think', text: 'GONTA ACCEPT. ALREADY THINKING THIRD TITLE.' },
         ],
         post: [
-          { who: 'gonta', face: 'think', text: 'GONTA STILL ON THIRD TITLE.' },
+          { who: 'narrator', text: 'Gonta silently mouthed the last title, swallowed it with an impressive gulp and opened the gate. Nobody came running.' },
         ],
       },
       {
         opp: 'nori',
         rank: 1,
         pre: [
-          { who: 'nori', face: 'smug', text: 'For a convincing disguise, lose the royal bounce. Try dodging these hats like you owe me money.' },
-          { who: 'emperor', face: 'proud', text: 'A monarch always pays his milliner! Eventually.' },
+          { who: 'nori', face: 'smug', text: 'It’s the royal bounce that gives you away. My customers dodge the bill. You wait for the bill to bow.' },
+          { who: 'emperor', face: 'proud', text: 'Fit me for a common bounce. I shall pay my milliner as soon as... ah. Yes. Like that?' },
+          { who: 'nori', face: 'wink', text: 'Exactly. Try it in a bout. If you can beat me, I’ll let you walk out owing nothing.' },
         ],
         post: [
-          { who: 'nori', face: 'happy', text: 'Perfect. You look exactly like my other customers.' },
+          { who: 'narrator', text: 'A customer squeezed past the crown without a bow. “Excuse me, you’re blocking the mirror.” Megadome beamed.' },
         ],
       },
       {
         opp: 'momo',
         rank: 3,
         pre: [
-          { who: 'momo', face: 'shock', text: 'A race at last! The Emperor always makes me let him win.' },
-          { who: 'emperor', face: 'blush', text: 'How tiresome of him. Give this ordinary customer your very fastest dash.' },
+          { who: 'momo', face: 'smug', text: 'Anyone for a bridge bout? I usually give the Emperor the first bounce. Would the gentleman like one too?' },
+          { who: 'emperor', face: 'blush', text: 'What a bore he sounds. Your fastest dash, please. I can wait my turn.' },
         ],
         post: [
-          { who: 'momo', face: 'happy', text: 'Look at you panting! The Emperor would have called a carriage.' },
+          { who: 'momo', face: 'happy', text: 'Fair and square. You’re out of puff, but you’re grinning. Tea stall’s on the left.' },
         ],
       },
       {
         opp: 'bao',
         rank: 4,
         pre: [
-          { who: 'bao', face: 'happy', text: 'Last cushion at the tea stall. House rule says we bounce for it.' },
-          { who: 'emperor', face: 'happy', text: 'Finally. A rule somebody else wrote.' },
+          { who: 'bao', face: 'happy', text: 'One cushion, one cup, same price for everyone. Fancy a second? Beat the stallholder and the refill’s on me.' },
+          { who: 'emperor', face: 'happy', text: 'Finally. A rule somebody else wrote. Put my coin by the first cup.' },
         ],
         post: [],
       },
@@ -550,10 +632,12 @@
     ending: {
       bg: 'market',
       left: 'emperor',
+      right: 'bao',
       lines: [
-        { who: 'bao', face: 'wink', text: 'Here’s your tea, Your Majesty. The crown was a bit of a giveaway.' },
-        { who: 'emperor', face: 'think', text: 'You all knew? Even the courier?' },
-        { who: 'narrator', text: 'Across the market Momo winked. Megadome paid for his tea and stayed for a second cup.' },
+        { who: 'bao', face: 'wink', text: 'Earned your refill, Your Majesty. Careful, the steam’s fogging up your crown.' },
+        { who: 'emperor', face: 'think', text: 'The whole time? The guard, the hatter... even the courier?' },
+        { who: 'momo', face: 'happy', text: 'Best bout you ever gave me. Same time next week, ordinary customer?' },
+        { who: 'narrator', text: 'Bao poured the second cup. For once, nobody made a speech.' },
       ],
     },
   };

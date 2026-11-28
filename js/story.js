@@ -11,9 +11,9 @@
   const KENJI = {
     title: 'Kenji and the Great Hat Ban',
     retry: "Grandma's headband believes in you!",
-    epilogue: 'You saved the hats. Again!',
+    epilogue: 'Grandma’s headband stays on.',
     intro: {
-      bg: HF.FIGHTER.kenji.stage,
+      bg: 'dojo',
       left: 'kenji',
       lines: [
         { who: 'narrator', text: 'In the Valley of Noggins, everyone is just a head. Nobody knows why. It is considered rude to ask.' },
@@ -31,13 +31,13 @@
         rank: 0,
         pre: [
           { who: 'momo', face: 'happy', text: "Halt! I'm Momo, the Emperor's fastest messenger!" },
-          { who: 'momo', face: 'sparkle', text: "And his number one fan! I have his poster on my... um. I have a head." },
+          { who: 'momo', face: 'sparkle', text: 'And his number one fan! He offered to sign my sleeve. I’ve been saving up for an arm ever since.' },
           { who: 'kenji', face: 'focus', text: "Out of my way, Momo. I'm on a mission." },
           { who: 'momo', face: 'smug', text: "Nobody gets past Momo! Unless they're faster. Which they're NOT." },
         ],
         post: [
           { who: 'momo', face: 'cry', text: "Waaah! I'm telling the Emperor! ...As fast as possible!" },
-          { who: 'kenji', face: 'smug', text: 'One down. My forehead is just getting warmed up.' },
+          { who: 'kenji', face: 'happy', text: 'You’re passing Grandma’s on the way! Tell her I’m taking her headband to the palace!' },
         ],
       },
       {
@@ -115,7 +115,7 @@
           { who: 'sumi', face: 'smug', text: 'Of the hat decree. The clerk tried to blot me out, so I hopped off the page.' },
           { who: 'sumi', face: 'focus', text: 'Wait. Did he send you? The last head he sent had an eraser twice your size.' },
           { who: 'kenji', face: 'worried', text: 'I’m here about the ban! Look, this headband is all I’ve got.' },
-          { who: 'sumi', face: 'happy', text: 'Then let’s have a friendly bout. Try to keep track of where I leave my ink!' },
+          { who: 'sumi', face: 'focus', text: 'Let me feel that headband for myself. One bout. If the ink stays on my cheek, I’ll believe you.' },
           { who: 'narrator', text: 'Tip: Sumi can blink back to her ink mark. Cover the mark to block her return.' },
         ],
         post: [
@@ -146,7 +146,7 @@
         pre: [
           { who: 'poko', face: 'happy', text: 'Good morning! I’m Poko, the palace bell ringer.' },
           { who: 'kenji', face: 'think', text: 'It’s almost sunset. And isn’t that bell a hat?' },
-          { who: 'poko', face: 'focus', text: 'It’s a musical instrument! I used to ring it at dawn. Then the Emperor had it taken down for waking him too early.' },
+          { who: 'poko', face: 'focus', text: 'The big bell stays up there. This little one was the dawn bell. His Majesty had it taken down for waking him up.' },
           { who: 'kenji', face: 'smug', text: 'Let me guess. He banned mornings, too.' },
           { who: 'poko', face: 'smug', text: 'Only before noon. The throne room is through here. First, a warm-up bout. Let’s see if you can ring my bell!' },
           { who: 'narrator', text: 'Tip: When Poko tips his bell, he can bounce off either wall. Give him room and watch where he lands.' },
@@ -165,7 +165,8 @@
           { who: 'kenji', face: 'angry', text: 'Why did you ban hats?! Hats bring joy to heads everywhere!' },
           { who: 'emperor', face: 'sad', text: 'Because... NO HAT FITS ME!' },
           { who: 'emperor', face: 'cry', text: "Do you know what that's like? Look at this crown! It's from a CHILDREN'S PARTY!" },
-          { who: 'kenji', face: 'shock', text: "...Oh. That's actually kind of sad." },
+          { who: 'kenji', face: 'think', text: 'What about that helmet behind your throne? Looks about your size.' },
+          { who: 'emperor', face: 'cry', text: 'That’s battle armour! Have YOU ever tried eating breakfast under five pounds of spikes?' },
           { who: 'emperor', face: 'furious', shake: true, text: "If I can't wear a hat, NOBODY CAN! Feel the weight of an EMPIRE... on your FACE!" },
           { who: 'narrator', text: 'Tip: when the Emperor puts on his spiked helmet, do NOT stomp him. Wait it out, or dodge his fireballs!' },
         ],
@@ -173,7 +174,7 @@
       },
     ],
     ending: {
-      bg: HF.FIGHTER.emperor.stage,
+      bg: 'throne',
       left: 'kenji',
       right: 'emperor',
       music: 'story',
@@ -182,19 +183,20 @@
         { who: 'kenji', face: 'sad', text: "Emperor... you didn't need to ban hats. You just needed the right one." },
         { who: 'granny', left: 'granny', face: 'happy', text: 'Did somebody say they need a BIG hat?' },
         { who: 'kenji', left: 'kenji', face: 'shock', text: 'GRANDMA?! How did you get here?' },
-        { who: 'granny', left: 'granny', face: 'smug', text: 'I rolled. Downhill, mostly. Now hold still, Your Majesty...' },
-        { who: 'narrator', text: '*knit knit knit knit knit knit knit*' },
+        { who: 'granny', left: 'granny', face: 'smug', text: 'Momo gave me your message. I brought my big project. Forty winters of knitting and I only have one stitch left.' },
+        { who: 'narrator', text: 'Granny rolled the last loop over one needle. The striped beanie sprang open.' },
         { who: 'emperor', face: 'shock', hat: { emperor: 'beanie' }, text: 'It... it fits. IT FITS!' },
         { who: 'emperor', face: 'joy', text: 'By royal decree: hats are UN-BANNED! And Granny is the new Royal Knitter!' },
         { who: 'granny', face: 'wink', text: "I'll need a raise. And a pair of hands." },
         { who: 'sumi', left: 'sumi', face: 'wink', text: 'Hold that pose, Your Majesty. This one’s going in the official portrait!' },
         { who: 'kenji', left: 'kenji', face: 'win', text: 'Thanks, Grandma. Head-fu forever!' },
-        { who: 'narrator', shake: true, sfx: 'wallChime', text: 'From the courtyard came one enormous DONG. This time, the Emperor rang it himself.' },
+        { who: 'narrator', bg: 'belfry', left: 'poko', right: 'emperor', shake: true, sfx: 'wallChime', text: 'At the belfry Poko ducked his head. The Emperor tapped the little dawn bell himself. One enormous DONG for hats.' },
         { who: 'narrator', text: 'And so, peace returned to the Valley of Noggins. Everyone wore hats again.' },
         { who: 'narrator', text: 'Except Gonta, who wore a rice ball.' },
         { who: 'narrator', text: 'THE END...?' },
       ],
     },
+    repeatEpilogue: 'You saved the hats. Again!',
   };
 
   const GONTA = {
@@ -202,7 +204,7 @@
     retry: 'GONTA STILL HAVE SOUP TO MAKE.',
     epilogue: 'There’s always room for one more.',
     intro: {
-      bg: HF.FIGHTER.gonta.stage,
+      bg: 'gate',
       left: 'gonta',
       right: 'emperor',
       lines: [
@@ -220,23 +222,25 @@
           { who: 'gonta', face: 'focus', text: 'BAO HAVE BIG POT?' },
           { who: 'bao', face: 'worried', text: 'I do. Last time I lent it out, someone tried to steam me in it.' },
           { who: 'gonta', face: 'worried', text: 'GONTA MAKING RICE SOUP. BAO IS NOT INGREDIENT.' },
-          { who: 'bao', face: 'smug', text: 'Show me your Quake Pound. If my pot survives the shaking, you can borrow it.' },
+          { who: 'bao', face: 'think', text: 'Rice soup? Good. The pot’s wedged fast in the stove. I can rock it loose if you take the heavy side.' },
+          { who: 'gonta', face: 'proud', text: 'TRY GONTA IN BOUT. YOU LOSE, GONTA TAKE HEAVY SIDE.' },
           { who: 'narrator', text: 'Tip: Quake Pound hits grounded rivals anywhere in the arena. Wait for Bao to land.' },
         ],
         post: [
-          { who: 'bao', face: 'stun', text: 'The pot held up better than I did. Take it. I’ll bring the ladle.' },
+          { who: 'narrator', text: 'Bao took one rim in his teeth. Gonta heaved at the other. The pot came free with a pop.' },
+          { who: 'bao', face: 'happy', text: 'I’ll start the rice at the gate. You go find sixty bowls. And don’t fetch me sixty lids by mistake.' },
         ],
       },
       {
         opp: 'momo',
         rank: 1.5,
         pre: [
-          { who: 'gonta', face: 'focus', text: 'MOMO TELL EVERYONE. SUPPER AT GATE.' },
-          { who: 'momo', face: 'smug', text: 'Royal couriers only carry urgent news. Beat me in a bout and I’ll put yours first.' },
+          { who: 'gonta', face: 'focus', text: 'MOMO ASK HOUSES FOR SPARE BOWLS. SIXTY HUNGRY HEADS AT GATE.' },
+          { who: 'momo', face: 'think', text: 'Ahead of the palace invitations? I can reach sixty kitchens. Beat me and I’ll put your bowls on my urgent list.' },
           { who: 'gonta', face: 'angry', shake: true, text: 'HUNGRY IS URGENT.' },
         ],
         post: [
-          { who: 'momo', face: 'happy', text: 'All right, urgent supper. I’ll tell the travelers to bring their bowls!' },
+          { who: 'momo', face: 'happy', text: 'First on the list! I’ll have a bowl from every kitchen lined up at the gate before that rice boils.' },
         ],
       },
       {
@@ -264,17 +268,18 @@
       },
     ],
     ending: {
-      bg: HF.FIGHTER.gonta.stage,
+      bg: 'gate',
       left: 'gonta',
       right: 'kenji',
       lines: [
-        { who: 'narrator', sfx: 'wallChime', text: 'At the first ring of Poko’s bell, bowls clattered all the way to the Palace Gate.' },
-        { who: 'kenji', face: 'happy', text: 'Table’s out. Where do you want the champion to sit?' },
-        { who: 'gonta', face: 'smug', text: 'CHAMPION ON LADLE DUTY. KENJI CAN POUR TEA.' },
+        { who: 'narrator', sfx: 'wallChime', text: 'Poko rang for supper. Momo had lined up sixty bowls at the gate. Bao lifted the lid, and sixty hungry heads leaned in.' },
+        { who: 'kenji', face: 'smug', text: 'There’s the table. I’ll just take my usual champion’s seat by the pot...' },
+        { who: 'gonta', face: 'proud', text: 'GONTA WON. GONTA TAKE LADLE. KENJI POUR TEA.' },
         { who: 'emperor', right: 'emperor', face: 'angry', text: 'My pantry! I told you to account for every sack!' },
         { who: 'gonta', face: 'proud', text: 'THREE SACKS. SIXTY BOWLS. SECONDS FOR LITTLE HEADS.' },
         { who: 'emperor', face: 'think', text: 'And how do you account for the biggest head in the valley?' },
         { who: 'gonta', face: 'happy', text: 'GONTA GET YOU BIGGER BOWL. SIT WITH EVERYBODY.' },
+        { who: 'narrator', text: 'The Emperor squeezed in beside the smallest traveler. When the big bowl arrived, he nudged it down the table for everyone to share.' },
         { who: 'narrator', text: 'The next morning, the road reopened. The table stayed.' },
         { who: 'narrator', text: 'From then on, when the supper bell rang, nobody needed a palace invitation.' },
       ],
@@ -289,6 +294,10 @@
   }
 
   // ----------------------------- story flow -----------------------------
+  function chapterStage(chapter) {
+    return chapter.stage || HF.FIGHTER[chapter.opp].stage;
+  }
+
   class StoryRun {
     constructor(id, diff) {
       this.id = id;
@@ -304,7 +313,7 @@
       HF.Game.go(new CardScene(this.id, c, this.ch, this.route.chapters.length, () => this.dialog(c, c.pre, () => this.fight())));
     }
     dialog(c, lines, onDone) {
-      HF.Game.go(new DialogScene({ bg: HF.FIGHTER[c.opp].stage, left: this.id, right: c.opp, lines }, onDone));
+      HF.Game.go(new DialogScene({ bg: chapterStage(c), setting: c.setting, left: this.id, right: c.opp, lines }, onDone));
     }
     fight() {
       const c = this.route.chapters[this.ch];
@@ -318,7 +327,8 @@
             { id: this.id, ctrl: 'human' },
             { id: c.opp, ctrl: 'ai', difficulty: this.diff, skillOffset: this.diff === 'easy' ? 0 : skillOffset },
           ],
-          stage: HF.FIGHTER[c.opp].stage,
+          stage: chapterStage(c),
+          setting: c.setting,
           rounds: c.boss ? 1 : HF.settings.rounds,
           time: c.boss ? 99 : HF.settings.time,
           boss: !!c.boss,
@@ -347,7 +357,8 @@
       HF.unlocks.emperor = true;
       HF.saveUnlocks();
       HF.Game.go(new ArtworkScene(this.id, 'View credits',
-        () => HF.Game.go(new CreditsScene(this.route, newEmperor)), newArtwork));
+        () => HF.Game.go(new CreditsScene(this.route, newEmperor)), newArtwork,
+        newArtwork ? this.route.epilogue : (this.route.repeatEpilogue || this.route.epilogue)));
     }
     lost() {
       HF.Game.go(new ContinueScene(this.id, this.route.retry, () => this.fight(), () => HF.Game.go(new HF.TitleScene())));
@@ -416,7 +427,7 @@
     draw(ctx) {
       HF.UI.backdrop(ctx, this.t, '#5a2a4a', '#6a3358');
       U.text(ctx, 'STORY MODE', W / 2, 49, { size: 46, color: '#ffe14d' });
-      U.text(ctx, 'Pick a fighter with a story', W / 2, 91, { size: 22, display: false });
+      U.text(ctx, 'In this valley, everyone is just a head. A bout of Head-Fu settles most arguments.', W / 2, 91, { size: 20, display: false });
       this.drawCards(ctx);
       const f = this.cards[this.selected].f;
       const route = HF.STORIES[f.id];
@@ -466,7 +477,8 @@
   }
 
   class ArtworkScene {
-    constructor(id, button, onDone, newArtwork = false) {
+    constructor(id, button, onDone, newArtwork = false, epilogue = HF.STORIES[id].epilogue) {
+      this.epilogue = epilogue;
       this.id = id;
       this.image = loadArtwork(id);
       this.button = button;
@@ -483,7 +495,7 @@
     draw(ctx) {
       ctx.fillStyle = '#201829';
       ctx.fillRect(0, 0, W, H);
-      const h = H - 60;
+      const h = H - 84;
       if (this.image.complete && this.image.naturalWidth) {
         const scale = Math.min(W / this.image.naturalWidth, h / this.image.naturalHeight);
         const w = this.image.naturalWidth * scale, height = this.image.naturalHeight * scale;
@@ -493,8 +505,9 @@
       }
       if (this.newArtwork) U.text(ctx, 'Added to gallery', 26, h + 15, { align: 'left', size: 16, color: '#ffe14d', display: false });
       U.text(ctx, HF.STORIES[this.id].title, 26, h + (this.newArtwork ? 38 : 30), { align: 'left', maxWidth: 680, size: 24 });
-      HF.UI.panel(ctx, W - 198, h + 7, 180, 46, { fill: '#503155', r: 10 });
-      U.text(ctx, this.button, W - 108, h + 30, { size: 21, maxWidth: 162 });
+      U.text(ctx, this.epilogue, 26, h + 65, { align: 'left', size: 19, maxWidth: 690, display: false, lw: 4 });
+      HF.UI.panel(ctx, W - 198, h + 19, 180, 46, { fill: '#503155', r: 10 });
+      U.text(ctx, this.button, W - 108, h + 42, { size: 21, maxWidth: 162 });
     }
   }
 
@@ -509,7 +522,6 @@
     constructor(id) {
       this.id = id;
       this.route = HF.STORIES[id];
-      this.rival = this.route.chapters[this.route.chapters.length - 1].opp;
       this.t = 0;
       this.back = () => HF.Game.go(new StoryScene(id));
       const pick = (d) => () => {
@@ -544,7 +556,6 @@
       U.text(ctx, 'STORY MODE', W / 2, 70, { size: 60, color: '#ffe14d' });
       U.text(ctx, this.route.title, W / 2, 122, { size: 22, display: false, weight: 700, lw: 5 });
       HF.drawHead(ctx, this.id, { x: 170, y: 330, r: 80, facing: 1, expr: 'focus', t: this.t, look: { x: 1, y: 0 } });
-      HF.drawHead(ctx, this.rival, { x: 790, y: 320, r: this.rival === 'emperor' ? 96 : 80, facing: -1, expr: 'smug', t: this.t, look: { x: -1, y: 0 } });
       U.text(ctx, 'CHOOSE DIFFICULTY', W / 2, 230, { size: 26 });
       this.menu.draw(ctx);
       drawStoryBack(ctx);
@@ -557,7 +568,7 @@
       this.script = script;
       this.onDone = onDone;
       this.lines = script.lines.map((line) => Object.assign({}, line, { text: HF.t(line.text) }));
-      this.stage = script.bg ? new HF.Stage(script.bg) : null;
+      this.stage = script.bg ? new HF.Stage(script.bg, script.setting) : null;
       this.slots = { left: script.left || null, right: script.right || null };
       this.slotT = { left: 1, right: 1 };
       this.faces = {};
@@ -583,6 +594,7 @@
         return;
       }
       const l = this.lines[this.idx];
+      if (l.bg || (l.setting && this.stage)) this.stage = new HF.Stage(l.bg || this.stage.def.id, l.setting);
       for (const side of ['left', 'right']) {
         if (l[side] && l[side] !== this.slots[side]) {
           this.slots[side] = l[side];
@@ -718,7 +730,7 @@
       this.total = total;
       this.onDone = onDone;
       this.t = 0;
-      this.stage = new HF.Stage(HF.FIGHTER[c.opp].stage);
+      this.stage = new HF.Stage(chapterStage(c), c.setting);
       this.done = false;
     }
     enter() {
@@ -742,12 +754,12 @@
       const k = U.easeOutBack(Math.min(1, this.t * 2.5));
       const final = this.i === this.total - 1;
       const hero = HF.FIGHTER[this.id];
-      const label = final ? 'FINAL STAGE' : HF.t('STAGE {n} / {total}', { n: this.i + 1, total: this.total - 1 });
+      const label = HF.t(final ? 'FINAL STAGE {n} / {total}' : 'STAGE {n} / {total}', { n: this.i + 1, total: this.total });
       U.text(ctx, label, W / 2, 90, { size: 54 * k, color: final ? '#ff4d4d' : '#ffe14d' });
       HF.drawHead(ctx, hero.id, { x: 260 - (1 - k) * 300, y: 270, r: 84 * Math.sqrt(hero.stats.radius / 46), facing: 1, expr: 'focus', t: this.t, look: { x: 1, y: 0 } });
       const or = 84 * Math.sqrt(opp.stats.radius / 46);
       HF.drawHead(ctx, opp.id, { x: 700 + (1 - k) * 300, y: 270, r: or, facing: -1, expr: this.c.boss ? 'furious' : 'smug', t: this.t, look: { x: -1, y: 0 } });
-      U.text(ctx, 'VS', W / 2, 270, { size: 80 * k, color: '#ff4d6d' });
+      U.text(ctx, 'VS', W / 2, 270, { size: 80 * k, maxWidth: 236, color: '#ff4d6d' });
       U.text(ctx, opp.name, 700, 400, { maxWidth: 430, size: 30, color: opp.color });
       U.text(ctx, opp.title, 700, 430, { size: 18, display: false, weight: 700, lw: 4 });
       U.text(ctx, hero.name, 260, 400, { maxWidth: 430, size: 30, color: hero.color });
@@ -761,8 +773,6 @@
       this.id = id;
       this.message = message;
       this.t = 0;
-      this.count = 9.99;
-      this.quit = quit;
       this.menu = new HF.UI.Menu(
         [
           { label: 'RETRY', action: retry },
@@ -777,22 +787,12 @@
     }
     update(dt) {
       this.t += dt;
-      const before = Math.ceil(this.count);
-      this.count -= dt;
-      if (Math.ceil(this.count) !== before && this.count > 0) HF.Audio.play('tick');
-      if (this.count <= 0) {
-        this.count = 0;
-        this.quit();
-        this.quit = () => {};
-        return;
-      }
       this.menu.update(dt);
     }
     draw(ctx) {
       HF.UI.backdrop(ctx, this.t, '#22203a', '#2b2846');
       U.text(ctx, 'CONTINUE?', W / 2, 80, { size: 64, color: '#ffe14d' });
       HF.drawHead(ctx, this.id, { x: W / 2, y: 240, r: 90, facing: 1, expr: 'cry', t: this.t });
-      U.text(ctx, String(Math.ceil(this.count)), W / 2 + 190, 240, { size: 90, color: '#ff4d6d' });
       U.text(ctx, this.message, W / 2, 360, { size: 19, display: false, weight: 700, lw: 5 });
       this.menu.draw(ctx);
     }
@@ -803,7 +803,7 @@
     ['HEAD-FU REBOUND', 64, '#ffe14d'],
     ['The Way of the Noggin', 26, '#ffd6f0'],
     ['', 30],
-    ['STARRING', 30, '#7bdff2'],
+    ['GAME CAST', 30, '#7bdff2'],
     ['Kenji  -  The Hothead', 22],
     ['Momo  -  The Pink Blur', 22],
     ['Bao  -  The Steamed Bun', 22],
@@ -829,7 +829,6 @@
 
   class CreditsScene {
     constructor(route, newEmperor) {
-      this.epilogue = route.epilogue;
       this.emperorHat = route === KENJI ? 'beanie' : null;
       this.t = 0;
       this.unlocked = newEmperor;
@@ -883,10 +882,9 @@
           U.text(ctx, 'NEW FIGHTER UNLOCKED!', 0, -110, { size: 36, color: '#ffe14d' });
           HF.drawHead(ctx, 'emperor', { x: 0, y: -10, r: 64, facing: 1, expr: 'sparkle', t: this.t, hat: this.emperorHat });
           U.text(ctx, 'EMPEROR MEGADOME', 0, 90, { size: 30, color: '#c9a7ff' });
-          U.text(ctx, 'Story and Versus modes unlocked', 0, 122, { size: 17, display: false, weight: 700, lw: 4 });
+          U.text(ctx, 'Play as Emperor Megadome in Story and Versus.', 0, 122, { maxWidth: 550, size: 17, display: false, weight: 700, lw: 4 });
         } else {
-          U.text(ctx, 'THE END', 0, -40, { size: 60, color: '#ffe14d' });
-          U.text(ctx, this.epilogue, 0, 30, { size: 20, display: false, weight: 700, lw: 4 });
+          U.text(ctx, 'THE END', 0, 0, { size: 60, color: '#ffe14d' });
         }
         ctx.restore();
         if (this.doneT > 1) U.text(ctx, HF.Input.touch.enabled ? 'TAP TO ADVANCE' : 'press ENTER', W / 2, 410, { size: 18, display: false, weight: 700, lw: 4 });

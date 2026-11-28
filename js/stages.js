@@ -139,6 +139,21 @@
     ctx.fillRect(x - 7 * s, y - 19 * s, 14 * s, 4 * s);
     ctx.fillRect(x - 7 * s, y + 15 * s, 14 * s, 4 * s);
   }
+  function cherryTree(ctx) {
+    ctx.fillStyle = '#6b4226';
+    ctx.beginPath();
+    ctx.moveTo(812, 472);
+    ctx.quadraticCurveTo(790, 380, 840, 300);
+    ctx.lineTo(860, 305);
+    ctx.quadraticCurveTo(820, 390, 842, 472);
+    ctx.fill();
+    for (const [x, y, r, c] of [[800, 270, 60, '#ffb7d0'], [880, 250, 70, '#ff9ec3'], [930, 300, 50, '#ffb7d0'], [760, 310, 45, '#ffc9dc'], [860, 320, 50, '#ffadc9']]) {
+      ctx.fillStyle = c;
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, TAU);
+      ctx.fill();
+    }
+  }
   function bamboo(ctx, x, w, color, node, top = 0) {
     ctx.fillStyle = color;
     ctx.fillRect(x - w / 2, top, w, G - top + 4);
@@ -218,20 +233,7 @@
         ctx.fillRect(340, 418, 620, 10);
         ctx.fillRect(340, 446, 620, 8);
         for (let x = 350; x < W; x += 34) ctx.fillRect(x, 405, 10, 66);
-        // cherry tree
-        ctx.fillStyle = '#6b4226';
-        ctx.beginPath();
-        ctx.moveTo(812, 472);
-        ctx.quadraticCurveTo(790, 380, 840, 300);
-        ctx.lineTo(860, 305);
-        ctx.quadraticCurveTo(820, 390, 842, 472);
-        ctx.fill();
-        for (const [x, y, r, c] of [[800, 270, 60, '#ffb7d0'], [880, 250, 70, '#ff9ec3'], [930, 300, 50, '#ffb7d0'], [760, 310, 45, '#ffc9dc'], [860, 320, 50, '#ffadc9']]) {
-          ctx.fillStyle = c;
-          ctx.beginPath();
-          ctx.arc(x, y, r, 0, TAU);
-          ctx.fill();
-        }
+        cherryTree(ctx);
         floorPlanks(ctx, '#d39a63', '#a8703f', 'rgba(90,50,20,0.35)');
       },
     },
@@ -618,7 +620,7 @@
       name: 'Hidden Hat Shop',
       music: 'hatshop',
       ambient: 'glow',
-      draw(ctx) {
+      draw(ctx, stocked = true) {
         sky(ctx, ['#221936', '#403453', '#654960']);
         ctx.fillStyle = '#221a31';
         ctx.fillRect(28, 112, 904, 358);
@@ -630,6 +632,7 @@
             ctx.fillRect(x, y, 282, 13);
             ctx.fillStyle = '#ae7965';
             ctx.fillRect(x, y, 282, 3);
+            if (!stocked) continue;
             for (let i = 0; i < 3; i++) {
               const hx = x + 50 + i * 91;
               const [crown, band] = [['#477b81', '#ffcf77'], ['#a85576', '#ffa475'], ['#6a5e99', '#c0c9a5']][((x + y) % 5 + i) % 3];
@@ -758,10 +761,216 @@
   HF.STAGE = {};
   for (const s of STAGES) HF.STAGE[s.id] = s;
 
+  // Story locations share their arena's collision floor and music. Dress only this
+  // stage instance so a visit to the gallery or a versus rematch keeps the usual set.
+  const emptyHatShop = { ...HF.STAGE.hatshop, draw: (ctx) => HF.STAGE.hatshop.draw(ctx, false) };
+
+  function riverRace(ctx, t, setting) {
+    ctx.fillStyle = grad(ctx, 331, 410, ['#81c6b4', '#4d99a2', '#4a8e90']);
+    ctx.beginPath();
+    ctx.moveTo(82, 356);
+    ctx.quadraticCurveTo(480, 304, 878, 354);
+    ctx.lineTo(878, 412);
+    ctx.lineTo(82, 412);
+    ctx.fill();
+    ctx.fillStyle = 'rgba(220,255,241,.48)';
+    for (let i = 0; i < 12; i++) ctx.fillRect(120 + (i * 83 + t * 12) % 707, 356 + i % 4 * 11, 25, 2);
+    if (setting === 'sluice') {
+      ctx.fillStyle = '#78442d';
+      ctx.fillRect(610, 317, 14, 98);
+      ctx.fillRect(728, 317, 14, 98);
+      for (let i = 0; i < 3; i++) ctx.fillRect(605, 332 + i * 14, 143, 12);
+    }
+    for (let i = 0; i < 9; i++) {
+      const x = 111 + (i * 127 + t * (14 + i % 3)) % 736;
+      const y = 359 + i % 3 * 10 + Math.sin(t * 2 + i) * 2;
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(Math.sin(t + i) * 0.08);
+      ctx.fillStyle = ['#bc5358', '#dbb761', '#577b62'][i % 3];
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 22, 5, 0, 0, TAU);
+      ctx.fill();
+      ctx.fillRect(-10, -10, 20, 10);
+      if (setting !== 'regatta') {
+        ctx.font = U.font(10, false, 700);
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#fff4cb';
+        ctx.fillText(String(i === 8 ? 40 : i + 1), 0, -1);
+      }
+      ctx.restore();
+    }
+    if (setting === 'finish') {
+      ctx.strokeStyle = '#f86f75';
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(72, 340);
+      ctx.quadraticCurveTo(475, 390, 888, 340);
+      ctx.stroke();
+    }
+  }
+
+  function galleryWall(ctx, setting) {
+    ctx.fillStyle = '#a35542';
+    ctx.fillRect(520, 79, 440, 300);
+    ctx.fillStyle = '#ffead1';
+    ctx.fillRect(530, 92, 430, 273);
+    ctx.fillStyle = '#694754';
+    if (setting === 'sketch') {
+      ctx.beginPath();
+      ctx.moveTo(548, 145);
+      ctx.quadraticCurveTo(630, 132, 684, 225);
+      ctx.moveTo(714, 218);
+      ctx.quadraticCurveTo(756, 140, 848, 130);
+      ctx.lineWidth = 8;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = '#694754';
+      ctx.stroke();
+      return;
+    }
+    if (setting === 'wall') {
+      ctx.beginPath();
+      ctx.arc(620, 240, 3, 0, TAU);
+      ctx.fill();
+      return;
+    }
+    for (const [x, y, s] of [[492, 151, 1.1], [586, 199, .8], [672, 145, 1], [770, 224, 1.2], [884, 157, .9]]) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(s, s);
+      ctx.beginPath();
+      ctx.moveTo(-24, 13);
+      ctx.quadraticCurveTo(-4, 1, -33, -12);
+      ctx.quadraticCurveTo(-8, -9, 2, -2);
+      ctx.quadraticCurveTo(19, -27, 42, -27);
+      ctx.quadraticCurveTo(18, -14, 13, 0);
+      ctx.lineTo(21, 3);
+      ctx.lineTo(4, 5);
+      ctx.lineTo(-14, 15);
+      ctx.lineTo(-9, 8);
+      ctx.fill();
+      if (x < 520) {
+        ctx.fillStyle = '#ea9ca8';
+        ctx.fillRect(9, 1, 7, 2);
+      }
+      ctx.restore();
+    }
+  }
+
+  function signalRoad(ctx, t, setting) {
+    ctx.fillStyle = 'rgba(64,75,102,0.66)';
+    ctx.fillRect(0, 0, W, G);
+    for (let i = 0; i < 3; i++) {
+      const y = 178 + i * 62 + Math.sin(t * 0.5 + i) * 7;
+      ctx.fillStyle = grad(ctx, y - 50, y + 52, ['rgba(215,225,235,0)', 'rgba(214,224,237,.29)', 'rgba(215,225,235,0)']);
+      ctx.fillRect(0, y - 50, W, 102);
+    }
+    if (setting === 'fog') return;
+    const phase = t % 3;
+    const flash = phase < 0.22 || (phase > 0.42 && phase < 0.64);
+    const x = setting === 'gateSignal' ? 670 : 530;
+    if (setting === 'homeSignal') {
+      ctx.beginPath();
+      ctx.moveTo(292, 349);
+      ctx.lineTo(x, 349);
+      ctx.lineTo(675, 257);
+      ctx.lineWidth = 16;
+      ctx.strokeStyle = '#8e8593';
+      ctx.stroke();
+    }
+    ctx.fillStyle = '#725448';
+    ctx.fillRect(x + 13, 149, 8, 188);
+    ctx.fillRect(x - 4, 149, 21, 7);
+    lantern(ctx, x, 190, 1, flash ? '#ffdf63' : '#574253');
+    if (setting === 'homeSignal') {
+      const distance = Math.min(t / 6, 1);
+      const cartX = 340 + distance * 260, cartY = 341 - Math.max(0, cartX - x) * .64;
+      ctx.fillStyle = '#472b37';
+      for (const dx of [-14, 14]) {
+        ctx.beginPath();
+        ctx.arc(cartX + dx, cartY + 6, 6, 0, TAU);
+        ctx.fill();
+      }
+      HF.drawHead(ctx, 'nori', { x: cartX, y: cartY - 15, r: 10, facing: 1, expr: 'happy', t });
+      ctx.fillStyle = '#ad774d';
+      ctx.fillRect(cartX - 21, cartY - 9, 42, 13);
+      const answer = cartX > x && ((phase > 1.3 && phase < 1.52) || (phase > 1.72 && phase < 1.94));
+      lantern(ctx, cartX + 24, cartY - 20, .26, answer ? '#ffe884' : '#60495a');
+    }
+  }
+
+  function storyBackdrop(ctx, setting, t) {
+    switch (setting) {
+      case 'cherries':
+        ctx.translate(-690, -170);
+        ctx.scale(1.4, 1.4);
+        cherryTree(ctx);
+        break;
+      case 'regatta': case 'numbered': case 'sluice': case 'finish':
+        riverRace(ctx, t, setting);
+        break;
+      case 'wall': case 'sketch': case 'swallows':
+        galleryWall(ctx, setting);
+        break;
+      case 'fog': case 'gateSignal': case 'homeSignal':
+        signalRoad(ctx, t, setting);
+        break;
+      case 'iceBlock': case 'arch':
+        ctx.fillStyle = grad(ctx, 182, G, ['#e0f5fa', '#a7dbed', '#72b5d0']);
+        ctx.strokeStyle = '#75b7cd';
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.moveTo(310, G);
+        ctx.lineTo(332, 290);
+        ctx.lineTo(444, 179);
+        ctx.lineTo(592, 196);
+        ctx.lineTo(666, 310);
+        ctx.lineTo(680, G);
+        if (setting === 'arch') {
+          ctx.lineTo(620, G);
+          ctx.bezierCurveTo(610, 190, 396, 190, 373, G);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.strokeStyle = '#e0f7fb';
+        ctx.lineWidth = 3;
+        for (const [x, y] of [[407, 234], [562, 222], [348, 320], [620, 284]]) {
+          ctx.beginPath();
+          ctx.moveTo(x, y);
+          ctx.lineTo(x + 12, y - 19);
+          ctx.stroke();
+        }
+        break;
+      case 'circus':
+        ctx.strokeStyle = '#925845';
+        ctx.lineWidth = 9;
+        ctx.beginPath();
+        ctx.moveTo(410, 228);
+        ctx.lineTo(390, G);
+        ctx.moveTo(550, 228);
+        ctx.lineTo(570, G);
+        ctx.stroke();
+        ctx.strokeStyle = '#f5cb56';
+        ctx.lineWidth = 12;
+        ctx.beginPath();
+        ctx.arc(480, 184, 86, 0, TAU);
+        ctx.stroke();
+        ctx.fillStyle = '#c28f5c';
+        ctx.fillRect(435, 417, 90, 23);
+        ctx.beginPath();
+        ctx.ellipse(480, 417, 45, 9, 0, 0, TAU);
+        ctx.fillStyle = '#965d51';
+        ctx.fill();
+        break;
+    }
+  }
+
   // A stage instance owns the cached background and its ambient particles.
   class Stage {
-    constructor(id) {
-      this.def = HF.STAGE[id] || STAGES[0];
+    constructor(id, setting) {
+      this.setting = setting;
+      this.def = setting === 'bare' && id === 'hatshop' ? emptyHatShop : HF.STAGE[id] || STAGES[0];
       this.parts = [];
       this.t = 0;
       for (let i = 0; i < 30; i++) this.spawn(true);
@@ -809,6 +1018,11 @@
     drawBack(ctx) {
       ctx.drawImage(Stage.background(this.def), 0, 0, W, H);
       if (this.def.live) this.def.live(ctx, this.t);
+      if (this.setting) {
+        ctx.save();
+        storyBackdrop(ctx, this.setting, this.t);
+        ctx.restore();
+      }
     }
 
     drawFront(ctx) {

@@ -23,7 +23,7 @@ and the roster.
 
 ## Testing
 
-`./tests/run-tests.sh` runs ten headless checks with the JavaScriptCore
+`./tests/run-tests.sh` runs eleven headless checks with the JavaScriptCore
 shell that ships with macOS (nothing to install). Run it
 after every change to game code:
 
@@ -51,6 +51,9 @@ after every change to game code:
     balance and story boss results. They also score each Normal and Hard bot
     against the other nine fighters at its own tier and one tier below.
     The simulations throw on a NaN position or a head below the floor.
+11. **Story flow** (`tests/story-check.js`) follows all ten routes through their
+    chapter cards, dialogues, actual round results, ending illustrations and
+    credits. It covers fresh and returning saves, retries and Russian win targets.
 
 The simulation replaces `Math.random` with a test-only seeded generator;
 normal gameplay keeps its usual randomness. Each matchup has its own stream,

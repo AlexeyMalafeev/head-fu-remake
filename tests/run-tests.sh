@@ -10,11 +10,14 @@
 #   8. Quake Pound range, damage, stun and impact-frame movement
 #   9. Royal Rage air and ground projectiles
 #  10. AI-vs-AI simulations: difficulty ladder, roster balance, final boss tuning
+#  11. story routes, round counts, retries, unlocks and Gallery epilogues
 cd "$(dirname "$0")/.." || exit 1
 JSC=/System/Library/Frameworks/JavaScriptCore.framework/Versions/Current/Helpers/jsc
 "$JSC" tests/prelude.js js/util.js js/music.js js/fighters.js js/stages.js tests/music-check.js || exit 1
 "$JSC" tests/prelude.js tests/input-prelude.js js/input.js tests/input-check.js || exit 1
 "$JSC" tests/prelude.js tests/i18n-prelude.js js/util.js js/i18n.js js/fighters.js js/stages.js js/story.js js/story-routes.js tests/i18n-check.js || exit 1
+"$JSC" tests/prelude.js tests/i18n-prelude.js js/util.js js/i18n.js js/input.js js/fighters.js js/stages.js \
+  js/fx.js js/fighter.js js/battle.js js/ai.js js/ui.js js/match.js js/scenes.js js/story.js js/story-routes.js tests/story-check.js || exit 1
 "$JSC" tests/prelude.js js/util.js tests/sim-random.js tests/engineering-check.js || exit 1
 "$JSC" tests/prelude.js js/util.js js/fighters.js js/fighter.js js/battle.js tests/hat-check.js || exit 1
 "$JSC" tests/prelude.js js/util.js js/fighters.js js/fighter.js js/battle.js tests/ink-check.js || exit 1

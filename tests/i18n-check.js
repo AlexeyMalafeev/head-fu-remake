@@ -11,10 +11,11 @@
     const route = HF.STORIES[fighter.id];
     check(route && route.chapters.length >= 4, fighter.name + ' needs a story with at least four fights');
     source.push(route.title, route.retry, route.epilogue);
+    if (route.repeatEpilogue) source.push(route.repeatEpilogue);
     scripts.push(route.intro, route.ending);
     for (const c of route.chapters) scripts.push({ lines: c.pre }, { lines: c.post });
   }
-  source.push('Choose a fighter and play their story.', 'Pick a fighter with a story', 'TAP TO ADVANCE');
+  source.push('Choose a fighter and play their story.', 'In this valley, everyone is just a head. A bout of Head-Fu settles most arguments.', 'Play as Emperor Megadome in Story and Versus.', 'GAME CAST', 'FINAL STAGE {n} / {total}', 'TAP TO ADVANCE');
   for (const script of scripts) {
     for (const line of script.lines) {
       source.push(line.text);
