@@ -4,7 +4,7 @@ Install the APK attached to the latest GitHub release and tap the opening artwor
 
 ## What the app packages
 
-The Android activity opens a WebView, an embedded browser, at `file:///android_asset/index.html?android`. The query flag selects the tap-to-start artwork. JavaScript and local storage are enabled. The game logic, synthesized audio and ending illustrations all run from the files installed with the app. The web page can fetch its display fonts when online.
+The Android activity opens a WebView, an embedded browser, at `file:///android_asset/index.html?android`. The query flag selects the tap-to-start artwork and the separate row of fight controls below the arena. JavaScript and local storage are enabled. The game logic, synthesized audio and ending illustrations all run from the files installed with the app. The web page can fetch its display fonts when online.
 
 Before building, Gradle’s `syncWebAssets` task copies the shared game into the app’s generated assets directory.
 

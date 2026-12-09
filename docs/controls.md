@@ -23,6 +23,8 @@ During story dialogue, a confirm or tap reveals the rest of the line. Confirm or
 
 ## Sharing a touchscreen
 
+In the Android app, the arena scales to leave room for a row of buttons underneath, with Pause in the middle. In a browser, touch buttons sit over the arena.
+
 In solo play, movement arrows are on the lower left and Jump and Special are on the lower right. In VS Player 2, each half has all four buttons. Player 1 uses the left half and player 2 the right. The game tracks fingers independently, so both players can move and jump at once. Sliding a held finger can change buttons within that player’s controls. Lifting the finger or cancelling the touch releases it.
 
 The Android Back button also pauses a fight. See [Android controls](android.md), the [input bindings](../js/input.js) and the [multi-touch checks](../tests/input-check.js).

@@ -7,6 +7,8 @@
   const Game = (HF.Game = {
     canvas: null,
     ctx: null,
+    strip: null,
+    stripVisible: false,
     scale: 1,
     scene: null,
     trans: null,
@@ -32,8 +34,13 @@
       });
       // Redraw cached stage art once the display font has arrived.
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => HF.STAGES.forEach((s) => (s._cache = null)));
-      if (new URLSearchParams(window.location.search).has('android')) this.showStartupSplash();
-      else this.start();
+      if (new URLSearchParams(window.location.search).has('android')) {
+        this.strip = document.createElement('canvas');
+        this.strip.style.display = 'none';
+        document.body.style.flexDirection = 'column';
+        document.body.appendChild(this.strip);
+        this.showStartupSplash();
+      } else this.start();
     },
 
     showStartupSplash() {
@@ -54,7 +61,7 @@
     },
 
     start() {
-      HF.Input.init(this.canvas);
+      HF.Input.init(this.canvas, this.strip);
       this.canvas.focus();
       this.go(new HF.TitleScene(), false);
       const tick = (ts) => {
@@ -65,11 +72,27 @@
     },
 
     resize() {
-      const s = Math.min(window.innerWidth / W, window.innerHeight / H) || 1;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let height = window.innerHeight;
+      if (this.strip) {
+        this.stripVisible = HF.Input.controlsVisible();
+        if (!this.stripVisible) HF.Input.clearTouches();
+        this.strip.style.display = this.stripVisible ? 'block' : 'none';
+        if (this.stripVisible) {
+          // Keep the row within a quarter of the screen height on wide phones.
+          const width = Math.min(window.innerWidth, height * W / (4 * HF.Input.stripHeight));
+          const row = Math.floor(width * HF.Input.stripHeight / W);
+          this.strip.style.width = width + 'px';
+          this.strip.style.height = row + 'px';
+          this.strip.width = Math.round(width * dpr);
+          this.strip.height = Math.round(row * dpr);
+          height -= row;
+        }
+      }
+      const s = Math.min(window.innerWidth / W, height / H) || 1;
       const cw = Math.max(16, Math.floor(W * s)), ch = Math.max(9, Math.floor(H * s));
       this.canvas.style.width = cw + 'px';
       this.canvas.style.height = ch + 'px';
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       this.canvas.width = Math.round(cw * dpr);
       this.canvas.height = Math.round(ch * dpr);
       this.scale = this.canvas.width / W;
@@ -109,10 +132,17 @@
       }
       try {
         if (!tr || tr.swapped) this.scene.update(dt);
+        if (this.strip && this.stripVisible !== HF.Input.controlsVisible()) this.resize();
         const ctx = this.ctx;
         ctx.setTransform(this.scale, 0, 0, this.scale, 0, 0);
         ctx.clearRect(0, 0, W, H);
         this.scene.draw(ctx);
+        if (this.stripVisible) {
+          const row = this.strip.getContext('2d');
+          row.setTransform(this.strip.width / W, 0, 0, this.strip.height / HF.Input.stripHeight, 0, 0);
+          row.clearRect(0, 0, W, HF.Input.stripHeight);
+          HF.Input.drawTouchControls(row);
+        }
         if (this.trans) this.drawIris(ctx, this.trans);
       } catch (e) {
         console.error(e);

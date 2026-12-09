@@ -7,6 +7,10 @@ codename until a new one is chosen.
 
 ## [Unreleased]
 
+### Changed
+
+- **Android controls sit below the fight.** The arena scales down to make room for both players’ buttons and Pause, so you can see the entire floor in solo and two-player fights.
+
 ## [v1.8.0 "Knitting with no hands"] — 2026-11-28
 
 ### Added

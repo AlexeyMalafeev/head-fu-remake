@@ -44,7 +44,16 @@
   const DUO_BUTTONS = [...duoSet(0, 0), ...duoSet(1, 480), PAUSE_BUTTON];
   const PLAYER_COLORS = ['#3a86ff', '#ff4d6d'];
 
+  // The Android strip has its own 960 × 104 coordinate space.
+  const stripSet = (player, positions) => SOLO_BUTTONS.slice(0, 4).map((b, i) => ({
+    ...b, player, x: positions[i], y: 52, r: 39,
+  }));
+  const stripPause = { ...PAUSE_BUTTON, y: 52, r: 32 };
+  const STRIP_SOLO = [...stripSet(0, [60, 158, 802, 900]), stripPause];
+  const STRIP_DUO = [...stripSet(0, [54, 146, 290, 382]), ...stripSet(1, [578, 670, 814, 906]), stripPause];
+
   HF.Input = {
+    stripHeight: 104,
     keys: new Set(),
     hits: new Set(),
     padDown: [new Set(), new Set()],
@@ -55,8 +64,8 @@
     pointerOwners: new Map(),
     anyHit: false,
 
-    init(canvas) {
-      this.touch.enabled = navigator.maxTouchPoints > 0;
+    init(canvas, strip) {
+      this.touch.enabled = !!strip || navigator.maxTouchPoints > 0;
       window.addEventListener('keydown', (e) => {
         if (BLOCK.has(e.code)) e.preventDefault();
         if (e.repeat) return;
@@ -71,10 +80,20 @@
       });
       const unlockAudio = () => HF.Audio.unlock();
       for (const type of ['touchend', 'pointerup', 'click', 'keydown']) window.addEventListener(type, unlockAudio, true);
+      this.bindPointers(canvas, false);
+      if (strip) this.bindPointers(strip, true);
+    },
+
+    bindPointers(canvas, strip) {
+      const point = (e) => {
+        if (!strip) return HF.Game.toLogical(e.clientX, e.clientY);
+        const r = canvas.getBoundingClientRect();
+        return { x: (e.clientX - r.left) * HF.W / r.width, y: (e.clientY - r.top) * this.stripHeight / r.height };
+      };
       canvas.addEventListener('pointerdown', (e) => {
         if (e.pointerType === 'touch' || e.pointerType === 'pen') this.touch.enabled = true;
-        const p = HF.Game.toLogical(e.clientX, e.clientY);
-        const control = this.touchControlAt(p.x, p.y);
+        const p = point(e);
+        const control = this.touchControlAt(p.x, p.y, strip);
         if (control) {
           e.preventDefault();
           this.pointers.set(e.pointerId, control);
@@ -84,6 +103,7 @@
           if (canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId);
           return;
         }
+        if (strip) return;
         this.mouse.x = p.x;
         this.mouse.y = p.y;
         this.mouse.clicked = true;
@@ -91,19 +111,20 @@
         canvas.focus();
       });
       canvas.addEventListener('pointermove', (e) => {
-        const p = HF.Game.toLogical(e.clientX, e.clientY);
+        const p = point(e);
         if (this.pointers.has(e.pointerId)) {
           e.preventDefault();
           // A finger may slide between its own player's buttons, never onto the other player's.
           const previous = this.pointers.get(e.pointerId);
           if (previous && previous.action === 'pause') return;
           const owner = previous ? previous.player : this.pointerOwners.get(e.pointerId);
-          const control = this.touchControlAt(p.x, p.y);
+          const control = this.touchControlAt(p.x, p.y, strip);
           this.pointers.set(e.pointerId, control && control.player === owner ? control : null);
           this.pointerOwners.set(e.pointerId, owner);
           this.refreshTouches();
           return;
         }
+        if (strip) return;
         this.mouse.x = p.x;
         this.mouse.y = p.y;
         this.mouse.moved = true;
@@ -127,13 +148,14 @@
     },
 
     touchButtons() {
+      if (HF.Game.strip) return HF.Game.scene.solo ? STRIP_SOLO : STRIP_DUO;
       return HF.Game.scene.solo ? SOLO_BUTTONS : DUO_BUTTONS;
     },
 
-    touchControlAt(x, y) {
-      if (!this.controlsVisible()) return null;
+    touchControlAt(x, y, strip) {
+      if (strip !== !!HF.Game.strip || !this.controlsVisible()) return null;
       for (const b of this.touchButtons()) {
-        const r = b.r + 10;
+        const r = b.r + (strip ? 6 : 10);
         if ((x - b.x) ** 2 + (y - b.y) ** 2 <= r * r) return b;
       }
       return null;
@@ -157,15 +179,19 @@
       if (!this.controlsVisible()) return;
       ctx.save();
       const buttons = this.touchButtons();
-      if (buttons === DUO_BUTTONS) {
+      const strip = !!HF.Game.strip;
+      if (buttons === DUO_BUTTONS || buttons === STRIP_DUO) {
         for (let p = 0; p < 2; p++) {
           ctx.globalAlpha = 0.8;
-          HF.U.text(ctx, 'P' + (p + 1), p * 480 + 101, 404, { size: 18, color: PLAYER_COLORS[p], lw: 4 });
+          const x = strip ? 218 + p * 524 : p * 480 + 101;
+          HF.U.text(ctx, 'P' + (p + 1), x, strip ? 52 : 404, {
+            size: strip ? 24 : 18, color: PLAYER_COLORS[p], lw: 4,
+          });
         }
       }
       for (const b of buttons) {
         const pressed = b.action === 'pause' ? this.touch.pauseHit : this.touch.down[b.player].has(b.action);
-        ctx.globalAlpha = pressed ? 0.9 : b.action === 'pause' ? 0.5 : 0.62;
+        ctx.globalAlpha = strip ? 1 : pressed ? 0.9 : b.action === 'pause' ? 0.5 : 0.62;
         ctx.beginPath();
         ctx.arc(b.x, b.y, b.r, 0, HF.TAU);
         ctx.fillStyle = pressed ? b.color : 'rgba(20,14,35,0.72)';
@@ -175,7 +201,7 @@
         ctx.stroke();
         const size = b.action === 'special' ? 12 : b.action === 'jump' ? 17 : b.action === 'pause' ? 18 : 32;
         const scale = b.action === 'pause' ? 1 : b.r / (b.action === 'jump' ? 50 : 46);
-        HF.U.text(ctx, b.label, b.x, b.y + 1, { maxWidth: b.r * 1.8, size: size * scale, color: pressed ? '#1d1830' : '#fff', lw: 3 });
+        HF.U.text(ctx, b.label, b.x, b.y + 1, { maxWidth: b.r * 1.8, size: strip ? size * 1.2 : size * scale, color: pressed ? '#1d1830' : '#fff', lw: 3 });
       }
       ctx.restore();
     },

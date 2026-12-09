@@ -80,4 +80,28 @@ pointer('pointerdown', 12, 480, 105);
 assert(HF.Input.pausePressed(), 'pause button should work in two-player fights');
 pointer('pointerup', 12, 480, 105);
 HF.Input.endFrame();
+// Android uses a separate, scaled row. Arena taps must never trigger row buttons.
+const rowEvents = {};
+HF.Game.strip = {
+  addEventListener(type, fn) { rowEvents[type] = fn; },
+  getBoundingClientRect() { return { left: 20, top: 300, width: 480, height: 52 }; },
+};
+HF.Input.bindPointers(HF.Game.strip, true);
+const rowTouch = (type, id, x) => rowEvents[type]({
+  pointerId: id, clientX: 20 + x / 2, clientY: 326, pointerType: 'touch', preventDefault() {},
+});
+pointer('pointerdown', 13, 54, 52);
+assert(!HF.Input.player(0, false).left, 'arena taps must ignore Android row coordinates');
+rowTouch('pointerdown', 14, 54);
+rowTouch('pointerdown', 15, 814);
+assert(HF.Input.player(0, false).left && HF.Input.player(1, false).jump, 'both Android players can hold buttons');
+rowTouch('pointermove', 14, 578);
+assert(!HF.Input.player(1, false).left, 'sliding across the row cannot control the other player');
+rowTouch('pointerup', 14, 578);
+rowTouch('pointercancel', 15, 814);
+assert(!HF.Input.player(1, false).jump, 'cancelling a row touch releases jump');
+HF.Game.scene.solo = true;
+rowTouch('pointerdown', 16, 900);
+rowTouch('pointerdown', 17, 480);
+assert(HF.Input.player(0, true).special && HF.Input.pausePressed(), 'solo special and shared pause work below the arena');
 print('input OK: multi-touch, pointer cancellation, pause, mouse, keyboard, audio unlock and two-player touch');
