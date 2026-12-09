@@ -575,6 +575,10 @@
         },
       });
       const changeLanguage = () => HF.setLanguage(S.language === 'ru' ? 'en' : 'ru');
+      const toggleControls = () => {
+        S.controlsBelow = !S.controlsBelow;
+        HF.saveSettings();
+      };
       const times = [30, 45, 60, 90, 99];
       const rounds = [1, 3, 5];
       const cycle = (key, list) => ({
@@ -598,10 +602,14 @@
           Object.assign({ label: 'SOUND FX' }, vol('sfx')),
           Object.assign({ label: 'ROUND TIME', value: () => HF.t('{n} SEC', { n: S.time }) }, cycle('time', times)),
           Object.assign({ label: 'ROUNDS', value: () => (S.rounds === 1 ? 'SINGLE' : HF.t('BEST OF {n}', { n: HF.settings.language === 'ru' ? Math.ceil(S.rounds / 2) : S.rounds })) }, cycle('rounds', rounds)),
+          ...(HF.Game.strip ? [{
+            label: 'TOUCH CONTROLS', value: () => S.controlsBelow ? 'BELOW ARENA' : 'OVER ARENA',
+            left: toggleControls, right: toggleControls, action: toggleControls,
+          }] : []),
           { label: 'FULLSCREEN', value: () => (document.fullscreenElement ? 'ON' : 'OFF'), left: () => toggleFull(), right: () => toggleFull(), action: () => toggleFull() },
           { label: 'BACK', action: () => HF.Game.go(new TitleScene()) },
         ],
-        { y: 157, gap: 47, size: 30, width: 560, row: true, onBack: () => HF.Game.go(new TitleScene()) }
+        { y: 157, gap: HF.Game.strip ? 44 : 47, size: 30, width: 560, row: true, onBack: () => HF.Game.go(new TitleScene()) }
       );
     }
 

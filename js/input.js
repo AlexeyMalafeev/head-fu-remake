@@ -148,12 +148,12 @@
     },
 
     touchButtons() {
-      if (HF.Game.strip) return HF.Game.scene.solo ? STRIP_SOLO : STRIP_DUO;
+      if (HF.Game.stripVisible) return HF.Game.scene.solo ? STRIP_SOLO : STRIP_DUO;
       return HF.Game.scene.solo ? SOLO_BUTTONS : DUO_BUTTONS;
     },
 
     touchControlAt(x, y, strip) {
-      if (strip !== !!HF.Game.strip || !this.controlsVisible()) return null;
+      if (strip !== !!HF.Game.stripVisible || !this.controlsVisible()) return null;
       for (const b of this.touchButtons()) {
         const r = b.r + (strip ? 6 : 10);
         if ((x - b.x) ** 2 + (y - b.y) ** 2 <= r * r) return b;
@@ -179,7 +179,7 @@
       if (!this.controlsVisible()) return;
       ctx.save();
       const buttons = this.touchButtons();
-      const strip = !!HF.Game.strip;
+      const strip = !!HF.Game.stripVisible;
       if (buttons === DUO_BUTTONS || buttons === STRIP_DUO) {
         for (let p = 0; p < 2; p++) {
           ctx.globalAlpha = 0.8;

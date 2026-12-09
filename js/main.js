@@ -71,11 +71,15 @@
       requestAnimationFrame(tick);
     },
 
+    get wantsStrip() {
+      return !!this.strip && HF.settings.controlsBelow && HF.Input.controlsVisible();
+    },
+
     resize() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       let height = window.innerHeight;
       if (this.strip) {
-        this.stripVisible = HF.Input.controlsVisible();
+        this.stripVisible = this.wantsStrip;
         if (!this.stripVisible) HF.Input.clearTouches();
         this.strip.style.display = this.stripVisible ? 'block' : 'none';
         if (this.stripVisible) {
@@ -132,7 +136,7 @@
       }
       try {
         if (!tr || tr.swapped) this.scene.update(dt);
-        if (this.strip && this.stripVisible !== HF.Input.controlsVisible()) this.resize();
+        if (this.stripVisible !== this.wantsStrip) this.resize();
         const ctx = this.ctx;
         ctx.setTransform(this.scale, 0, 0, this.scale, 0, 0);
         ctx.clearRect(0, 0, W, H);

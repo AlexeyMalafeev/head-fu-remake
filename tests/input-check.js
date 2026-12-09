@@ -86,6 +86,7 @@ HF.Game.strip = {
   addEventListener(type, fn) { rowEvents[type] = fn; },
   getBoundingClientRect() { return { left: 20, top: 300, width: 480, height: 52 }; },
 };
+HF.Game.stripVisible = true;
 HF.Input.bindPointers(HF.Game.strip, true);
 const rowTouch = (type, id, x) => rowEvents[type]({
   pointerId: id, clientX: 20 + x / 2, clientY: 326, pointerType: 'touch', preventDefault() {},
@@ -104,4 +105,10 @@ HF.Game.scene.solo = true;
 rowTouch('pointerdown', 16, 900);
 rowTouch('pointerdown', 17, 480);
 assert(HF.Input.player(0, true).special && HF.Input.pausePressed(), 'solo special and shared pause work below the arena');
+HF.Input.clearTouches();
+HF.Game.stripVisible = false;
+rowTouch('pointerdown', 18, 900);
+assert(!HF.Input.player(0, true).special, 'hidden Android row must ignore touches');
+pointer('pointerdown', 19, 786, 446);
+assert(HF.Input.player(0, true).jump, 'Android overlay accepts arena touches');
 print('input OK: multi-touch, pointer cancellation, pause, mouse, keyboard, audio unlock and two-player touch');

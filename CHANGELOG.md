@@ -9,7 +9,7 @@ codename until a new one is chosen.
 
 ### Changed
 
-- **Android controls sit below the fight.** The arena scales down to make room for both players’ buttons and Pause, so you can see the entire floor in solo and two-player fights.
+- **Choose where Android touch controls appear.** By default, both players’ buttons and Pause sit below the arena so the whole floor stays visible. For a larger arena, set **Touch Controls** to **Over Arena** in **Options**. The app remembers your choice.
 
 ## [v1.8.0 "Knitting with no hands"] — 2026-11-28
 

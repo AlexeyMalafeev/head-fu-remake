@@ -4,6 +4,16 @@ var Image = function () {};
   'use strict';
   const game = HF.Game = { go(scene) { this.scene = scene; } };
   function check(ok, message) { if (!ok) throw new Error(message); }
+  const layoutOption = () => new HF.OptionsScene().menu.items.find(item => item.label === 'TOUCH CONTROLS');
+  check(!layoutOption(), 'Browser should keep its existing Options menu');
+  game.strip = {};
+  check(layoutOption().value() === 'BELOW ARENA', 'Android defaults to controls below the arena');
+  layoutOption().right();
+  check(!HF.store.get('settings').controlsBelow && layoutOption().value() === 'OVER ARENA', 'Save overlay choice');
+  layoutOption().action();
+  check(HF.store.get('settings').controlsBelow, 'Save return to controls below the arena');
+  delete game.strip;
+
   function menu(label) {
     game.scene.menu.items.find(item => item.label === label).action();
   }

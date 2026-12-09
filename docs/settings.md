@@ -9,6 +9,7 @@ Open **Options** from the title screen. Use Left or Right to adjust the selected
 | Sound FX | 0–100% in steps of 10% | 80% |
 | Round Time | 30, 45, 60, 90 or 99 seconds | 60 seconds |
 | Rounds | Single, Best of 3, Best of 5 | Best of 3 |
+| Touch Controls (Android only) | Below Arena, Over Arena | Below Arena |
 | Fullscreen | Enter or leave fullscreen where the browser supports it | Follows the current display state |
 
 The game remembers your last difficulty when you choose one in Story Mode or VS CPU. Normal is selected the first time. The round rules apply to the next match. Kenji’s final boss fight has its own [timer and round limit](stories.md#kenjis-final-battle).
@@ -19,7 +20,7 @@ The browser or Android app keeps saves locally. Reopen the game in the same brow
 
 | Local storage key | Contents |
 |---|---|
-| `headfu.settings` | Music, sound effects, language, round time and match length. |
+| `headfu.settings` | Music, sound effects, language, round time, match length and Android touch layout. |
 | `headfu.difficulty` | Last selected `easy`, `normal` or `hard` difficulty, shared by Story Mode and VS CPU. |
 | `headfu.unlocks` | `emperor` records whether the fighter is playable. `artwork` records completed stories by fighter ID and opens Granny when it contains all ten other endings. |
 

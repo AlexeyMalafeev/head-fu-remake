@@ -503,7 +503,7 @@
         ctx.fillRect(0, 0, W, H);
       }
       if (this.paused) this.drawPause(ctx);
-      if (!HF.Game.strip) HF.Input.drawTouchControls(ctx);
+      if (!HF.Game.stripVisible) HF.Input.drawTouchControls(ctx);
     }
 
     drawHat(ctx, hat, color) {
@@ -832,7 +832,7 @@
               ? ['MOVE  A D / ← →      JUMP  W / ↑ / SPACE      SPECIAL  S / ↓']
               : ['P1:  A D move   W jump   S special', 'P2:  ← → move   ↑ jump   ↓ special'];
         // two-player touch buttons fill the bottom edge, so that hint sits higher
-        const y = touch && !this.solo && !HF.Game.strip ? 160 : H - 46;
+        const y = touch && !this.solo && !HF.Game.stripVisible ? 160 : H - 46;
         lines.forEach((s, k) => U.text(ctx, s, W / 2, y + k * 24 - (lines.length - 1) * 12, { size: 18, display: false, weight: 700, lw: 5 }));
         ctx.globalAlpha = 1;
       }
