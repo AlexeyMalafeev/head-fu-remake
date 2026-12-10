@@ -3,8 +3,8 @@
   'use strict';
   const HF = (window.HF = window.HF || {});
 
-  HF.VERSION = '1.8.0';
-  HF.CODENAME = 'Knitting with no hands';
+  HF.VERSION = '1.9.0';
+  HF.CODENAME = 'Control the controls';
 
   // Logical resolution. The canvas is scaled to fit the window.
   HF.W = 960;

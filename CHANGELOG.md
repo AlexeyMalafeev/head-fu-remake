@@ -7,6 +7,8 @@ codename until a new one is chosen.
 
 ## [Unreleased]
 
+## [v1.9.0 "Control the controls"] — 2026-12-10
+
 ### Changed
 
 - **Choose where Android touch controls appear.** By default, both players’ buttons and Pause sit below the arena so the whole floor stays visible. For a larger arena, set **Touch Controls** to **Over Arena** in **Options**. The app remembers your choice.
