@@ -261,7 +261,7 @@ creating a tag or release outside a version bump or an explicit release request.
 5. Publish the GitHub Release from that tag. Use the matching changelog
    section as the release notes and attach the APK built from the tagged
    commit:
-   `gh release create vX.Y.Z --verify-tag --title 'vX.Y.Z "Codename"' --notes-file <notes> android/app/build/outputs/apk/debug/app-debug.apk`.
+   `gh release create vX.Y.Z --verify-tag --title 'Head-Fu Rebound vX.Y.Z — "Codename"' --notes-file <notes> android/app/build/outputs/apk/debug/app-debug.apk`.
    Use `--latest` for the newest release and `--latest=false` when
    publishing an older version. Verify that the release is published and the APK
    is available to download.
