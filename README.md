@@ -27,7 +27,7 @@ The Android app icon shows red-headband Kenji landing a stomp on pink-haired Mom
 
 Tap the opening artwork to enter the main menu and start the music.
 
-The app plays in landscape and supports touch controls and gamepads. By default, both players’ buttons sit below the arena, with Pause in the middle. For a larger arena, open **Options**, select **Touch Controls** and choose **Over Arena**. Choose **Below Arena** to move the buttons back.
+The app plays in landscape and supports touch controls and gamepads. By default, both players’ buttons sit below the arena, with Pause in the middle. For a larger arena, open **Options**, select **Touch Controls** and choose **Over Arena**. Choose **Below Arena** to move the buttons back. In both layouts, you can tap just outside a button’s circle and slide between the arrows to change direction.
 
 Press Android Back or the on-screen pause button to pause. The game also pauses when you switch to another app. Use the volume keys to adjust the volume.
 

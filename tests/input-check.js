@@ -93,6 +93,16 @@ const rowTouch = (type, id, x) => rowEvents[type]({
 });
 pointer('pointerdown', 13, 54, 52);
 assert(!HF.Input.player(0, false).left, 'arena taps must ignore Android row coordinates');
+// Chrome may deliver a touch just inside the strip to the arena listener.
+pointer('pointerdown', 20, 21, 301);
+assert(HF.Input.player(0, false).left, 'top-left strip corner should work through the arena listener');
+pointer('pointermove', 20, 72, 301);
+assert(HF.Input.player(0, false).left, 'slight midpoint drift should keep left held');
+pointer('pointermove', 20, 76, 301);
+assert(HF.Input.player(0, false).right, 'sliding past the buffer should switch to right');
+pointer('pointermove', 20, 70, 301);
+assert(HF.Input.player(0, false).right, 'slight drift back should keep right held');
+pointer('pointerup', 20, 70, 301);
 rowTouch('pointerdown', 14, 54);
 rowTouch('pointerdown', 15, 814);
 assert(HF.Input.player(0, false).left && HF.Input.player(1, false).jump, 'both Android players can hold buttons');
@@ -111,4 +121,28 @@ rowTouch('pointerdown', 18, 900);
 assert(!HF.Input.player(0, true).special, 'hidden Android row must ignore touches');
 pointer('pointerdown', 19, 786, 446);
 assert(HF.Input.player(0, true).jump, 'Android overlay accepts arena touches');
+HF.Input.clearTouches();
+
+for (const strip of [true, false]) {
+  HF.Game.stripVisible = strip;
+  const hit = (x, y) => HF.Input.touchControlAt(x, y, strip);
+  for (const solo of [true, false]) {
+    HF.Game.scene.solo = solo;
+    const buttons = HF.Input.touchButtons();
+    for (let i = 0; i < buttons.length - 1; i += 2) {
+      const a = buttons[i], b = buttons[i + 1];
+      const mid = (a.x + b.x) / 2;
+      for (const y of strip ? [1, 103] : [a.y - 55, a.y + 55]) {
+        assert(hit(mid - 1, y) === a && hit(mid + 1, y) === b, 'off-center taps should split at the midpoint');
+        assert(hit(mid, y) === b, 'no gap between adjacent targets');
+      }
+    }
+    if (strip) {
+      assert(hit(0, 1) === buttons[0] && hit(959, 103).action === 'special', 'strip reaches both edges');
+      assert(!hit(437, 52) && !hit(523, 52), 'space beside Pause stays neutral');
+    } else {
+      assert(!hit(60, 365) && !hit(480, 458), 'arena and player boundary stay neutral');
+    }
+  }
+}
 print('input OK: multi-touch, pointer cancellation, pause, mouse, keyboard, audio unlock and two-player touch');

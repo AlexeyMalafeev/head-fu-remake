@@ -29,17 +29,17 @@
   // compact copy of it in their half of the screen (player 1 left, player 2 right).
   const PAUSE_BUTTON = { action: 'pause', x: 480, y: 105, r: 23, label: 'II', color: '#d8d0f0' };
   const SOLO_BUTTONS = [
-    { player: 0, action: 'left', x: 66, y: 446, r: 46, label: '◀', color: '#3a86ff' },
-    { player: 0, action: 'right', x: 172, y: 446, r: 46, label: '▶', color: '#3a86ff' },
-    { player: 0, action: 'jump', x: 786, y: 446, r: 50, label: 'JUMP', color: '#ffd23f' },
+    { player: 0, action: 'left', x: 62, y: 446, r: 46, label: '◀', color: '#3a86ff' },
+    { player: 0, action: 'right', x: 186, y: 446, r: 46, label: '▶', color: '#3a86ff' },
+    { player: 0, action: 'jump', x: 774, y: 446, r: 50, label: 'JUMP', color: '#ffd23f' },
     { player: 0, action: 'special', x: 898, y: 446, r: 46, label: 'SPECIAL', color: '#ff4d6d' },
     PAUSE_BUTTON,
   ];
   const duoSet = (player, x0) => [
-    { player, action: 'left', x: x0 + 56, y: 458, r: 40, label: '◀', color: '#3a86ff' },
-    { player, action: 'right', x: x0 + 146, y: 458, r: 40, label: '▶', color: '#3a86ff' },
-    { player, action: 'jump', x: x0 + 326, y: 458, r: 44, label: 'JUMP', color: '#ffd23f' },
-    { player, action: 'special', x: x0 + 422, y: 458, r: 40, label: 'SPECIAL', color: '#ff4d6d' },
+    { player, action: 'left', x: x0 + 54, y: 458, r: 40, label: '◀', color: '#3a86ff' },
+    { player, action: 'right', x: x0 + 156, y: 458, r: 40, label: '▶', color: '#3a86ff' },
+    { player, action: 'jump', x: x0 + 324, y: 458, r: 44, label: 'JUMP', color: '#ffd23f' },
+    { player, action: 'special', x: x0 + 426, y: 458, r: 40, label: 'SPECIAL', color: '#ff4d6d' },
   ];
   const DUO_BUTTONS = [...duoSet(0, 0), ...duoSet(1, 480), PAUSE_BUTTON];
   const PLAYER_COLORS = ['#3a86ff', '#ff4d6d'];
@@ -49,8 +49,18 @@
     ...b, player, x: positions[i], y: 52, r: 39,
   }));
   const stripPause = { ...PAUSE_BUTTON, y: 52, r: 32 };
-  const STRIP_SOLO = [...stripSet(0, [60, 158, 802, 900]), stripPause];
-  const STRIP_DUO = [...stripSet(0, [54, 146, 290, 382]), ...stripSet(1, [578, 670, 814, 906]), stripPause];
+  const STRIP_SOLO = [...stripSet(0, [56, 168, 792, 904]), stripPause];
+  const STRIP_DUO = [...stripSet(0, [51, 153, 280, 382]), ...stripSet(1, [578, 680, 807, 909]), stripPause];
+
+  // Round only the outside corners so there is no gap between paired buttons.
+  function insidePair(x, y, first, second, strip) {
+    const half = (second.x - first.x) / 2;
+    if (strip) return y >= 0 && y <= HF.Input.stripHeight && x >= first.x - half && x <= second.x + half;
+    const corner = 16;
+    const dx = Math.max(0, Math.abs(x - (first.x + half)) - (2 * half - corner));
+    const dy = Math.max(0, Math.abs(y - first.y) - (half + 10 - corner));
+    return dx * dx + dy * dy <= corner * corner;
+  }
 
   HF.Input = {
     stripHeight: 104,
@@ -85,15 +95,21 @@
     },
 
     bindPointers(canvas, strip) {
-      const point = (e) => {
-        if (!strip) return HF.Game.toLogical(e.clientX, e.clientY);
-        const r = canvas.getBoundingClientRect();
-        return { x: (e.clientX - r.left) * HF.W / r.width, y: (e.clientY - r.top) * this.stripHeight / r.height };
+      // Browsers can dispatch touches near the strip's top edge to the arena canvas.
+      const controlAt = (e, previous) => {
+        if (HF.Game.stripVisible) {
+          const r = HF.Game.strip.getBoundingClientRect();
+          const x = (e.clientX - r.left) * HF.W / r.width;
+          const y = (e.clientY - r.top) * this.stripHeight / r.height;
+          return this.touchControlAt(x, y, true, previous);
+        }
+        if (strip) return null;
+        const p = HF.Game.toLogical(e.clientX, e.clientY);
+        return this.touchControlAt(p.x, p.y, false, previous);
       };
       canvas.addEventListener('pointerdown', (e) => {
         if (e.pointerType === 'touch' || e.pointerType === 'pen') this.touch.enabled = true;
-        const p = point(e);
-        const control = this.touchControlAt(p.x, p.y, strip);
+        const control = controlAt(e);
         if (control) {
           e.preventDefault();
           this.pointers.set(e.pointerId, control);
@@ -104,6 +120,7 @@
           return;
         }
         if (strip) return;
+        const p = HF.Game.toLogical(e.clientX, e.clientY);
         this.mouse.x = p.x;
         this.mouse.y = p.y;
         this.mouse.clicked = true;
@@ -111,20 +128,20 @@
         canvas.focus();
       });
       canvas.addEventListener('pointermove', (e) => {
-        const p = point(e);
         if (this.pointers.has(e.pointerId)) {
           e.preventDefault();
           // A finger may slide between its own player's buttons, never onto the other player's.
           const previous = this.pointers.get(e.pointerId);
           if (previous && previous.action === 'pause') return;
           const owner = previous ? previous.player : this.pointerOwners.get(e.pointerId);
-          const control = this.touchControlAt(p.x, p.y, strip);
+          const control = controlAt(e, previous);
           this.pointers.set(e.pointerId, control && control.player === owner ? control : null);
           this.pointerOwners.set(e.pointerId, owner);
           this.refreshTouches();
           return;
         }
         if (strip) return;
+        const p = HF.Game.toLogical(e.clientX, e.clientY);
         this.mouse.x = p.x;
         this.mouse.y = p.y;
         this.mouse.moved = true;
@@ -152,13 +169,21 @@
       return HF.Game.scene.solo ? SOLO_BUTTONS : DUO_BUTTONS;
     },
 
-    touchControlAt(x, y, strip) {
+    touchControlAt(x, y, strip, previous) {
       if (strip !== !!HF.Game.stripVisible || !this.controlsVisible()) return null;
-      for (const b of this.touchButtons()) {
-        const r = b.r + (strip ? 6 : 10);
-        if ((x - b.x) ** 2 + (y - b.y) ** 2 <= r * r) return b;
+      // Each layout lists arrow and action pairs followed by a separate Pause button.
+      const buttons = this.touchButtons();
+      for (let i = 0; i < buttons.length - 1; i += 2) {
+        const first = buttons[i], second = buttons[i + 1];
+        if (!insidePair(x, y, first, second, strip)) continue;
+        const offset = x - (first.x + second.x) / 2;
+        // Ignore small wobbles across the midpoint while a finger is held.
+        if (Math.abs(offset) < 5 && (previous === first || previous === second)) return previous;
+        return offset < 0 ? first : second;
       }
-      return null;
+      const pause = buttons[buttons.length - 1];
+      const r = pause.r + (strip ? 6 : 10);
+      return (x - pause.x) ** 2 + (y - pause.y) ** 2 <= r * r ? pause : null;
     },
 
     refreshTouches() {
@@ -183,7 +208,7 @@
       if (buttons === DUO_BUTTONS || buttons === STRIP_DUO) {
         for (let p = 0; p < 2; p++) {
           ctx.globalAlpha = 0.8;
-          const x = strip ? 218 + p * 524 : p * 480 + 101;
+          const x = strip ? 216.5 + p * 527 : p * 480 + 105;
           HF.U.text(ctx, 'P' + (p + 1), x, strip ? 52 : 404, {
             size: strip ? 24 : 18, color: PLAYER_COLORS[p], lw: 4,
           });
