@@ -7,6 +7,8 @@ codename until a new one is chosen.
 
 ## [Unreleased]
 
+## [v1.9.1 "Control the controls"] — 2026-12-16
+
 ### Changed
 
 - **Touch controls are easier to hit.** In solo and two-player fights, the arrows, Jump and Special sit farther apart and accept taps beyond their circles. You can slide between the arrows without losing movement. These changes apply both below and over the arena.
