@@ -3,8 +3,8 @@
   'use strict';
   const HF = (window.HF = window.HF || {});
 
-  HF.VERSION = '1.9.1';
-  HF.CODENAME = 'Control the controls';
+  HF.VERSION = '1.10.0';
+  HF.CODENAME = 'A Head in Motion';
 
   // Logical resolution. The canvas is scaled to fit the window.
   HF.W = 960;

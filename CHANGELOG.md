@@ -7,6 +7,8 @@ codename until a new one is chosen.
 
 ## [Unreleased]
 
+## [v1.10.0 "A Head in Motion"] — 2026-12-24
+
 ### Added
 
 - **Try Momentum in Options.** Choose Low or High to coast farther and take longer to turn on the ground and in midair. Press the opposite direction to brake. At full speed on the ground, Kenji slides about 15 pixels on Off, 31 on Low and 63 on High. The experiment defaults to Off, which keeps the original movement and bot behavior.
