@@ -15,6 +15,34 @@ Fixed or shipped entries move to `CHANGELOG.md` and are pruned from here.
    blinking, effects), which lets inner layers show through the outer ones;
    the usual fix is to draw the sprite opaque to an offscreen canvas and fade
    that as one image.
+2. **A hit after time expires can change the winner.** In a v1.9.1 test,
+   Kenji led on health when the clock hit zero. An Emperor fireball already
+   in flight landed during the 1.4-second “TIME!” banner and won the round
+   for the Emperor. Stop advancing combat during the banner and compare
+   health at zero. Test a projectile in flight and a tie that should go to
+   sudden death.
+3. **Android settings can reset on a cold start.** On the Android 14
+   emulator with WebView 113, round count and touch layout reverted to
+   defaults after stopping and reopening v1.9.1. The same test with Momentum
+   also lost the selected level. Reloading the page in the same process
+   kept the settings. The Android 16 emulator with WebView 133 kept the
+   settings across a cold start. Check settings, difficulty and unlocks on
+   a physical device and isolate the storage failure before changing the
+   save format.
+
+## Playtest feedback
+
+After completing all eleven stories, the playtester flagged two areas for
+improvement.
+
+1. **Bots feel too easy even on Hard.** Identify tactics a player can repeat
+   to beat Hard opponents and teach the bots to respond. Check the changes
+   in human playtests as well as bot matches. A bot that beats Normal can
+   still be easy for a human to outplay.
+2. **Some story text and dialogue still feel weak.** The writing has improved,
+   but some passages still need work. Read each route in sequence, mark the
+   lines that fall flat, and revise them in the fighter’s voice. Keep the
+   English and Russian scripts in sync.
 
 ## Features
 
