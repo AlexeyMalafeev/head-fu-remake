@@ -4,6 +4,32 @@ var Image = function () {};
   'use strict';
   const game = HF.Game = { go(scene) { this.scene = scene; } };
   function check(ok, message) { if (!ok) throw new Error(message); }
+  function coast() {
+    const match = new HF.MatchScene({
+      mode: 'cpu', players: [{ id: 'kenji', ctrl: 'human' }, { id: 'momo', ctrl: 'ai', difficulty: 'hard' }],
+    });
+    const battle = match.battle;
+    battle.active = true;
+    for (const f of battle.f) f.vx = 200;
+    battle.step(1 / 120, [null, null]);
+    return battle.f.map(f => f.vx);
+  }
+  const options = new HF.OptionsScene().menu;
+  const momentum = options.items.find(item => item.label === 'MOMENTUM');
+  check(momentum.value() === 'OFF', 'Momentum starts off');
+  const off = coast();
+  options.i = options.items.indexOf(momentum);
+  options.update(0, { right: true });
+  check(momentum.value() === 'LOW' && HF.store.get('settings').momentum === 'low', 'Save low momentum');
+  options.update(0, { ok: true });
+  check(momentum.value() === 'HIGH' && HF.store.get('settings').momentum === 'high', 'Save high momentum');
+  check(coast().every((speed, i) => speed > off[i]), 'Both fighters coast farther in the next match');
+  HF.setLanguage('ru');
+  check(HF.t(momentum.label) === 'ИНЕРЦИЯ' && HF.t(momentum.hint) !== momentum.hint, 'Russian momentum setting');
+  check(HF.t(momentum.value()) === 'СИЛЬНАЯ', 'Russian high momentum');
+  options.update(0, { left: true });
+  check(HF.t(momentum.value()) === 'СЛАБАЯ', 'Russian low momentum');
+  HF.setLanguage('en');
   const layoutOption = () => new HF.OptionsScene().menu.items.find(item => item.label === 'TOUCH CONTROLS');
   check(!layoutOption(), 'Browser should keep its existing Options menu');
   game.strip = {};
@@ -12,6 +38,20 @@ var Image = function () {};
   check(!HF.store.get('settings').controlsBelow && layoutOption().value() === 'OVER ARENA', 'Save overlay choice');
   layoutOption().action();
   check(HF.store.get('settings').controlsBelow, 'Save return to controls below the arena');
+  const android = new HF.OptionsScene().menu;
+  const row = android.rect(android.items.findIndex(item => item.label === 'MOMENTUM'));
+  function tap(x) {
+    Object.assign(HF.Input.mouse, { x, y: row.y + row.h / 2, clicked: true });
+    android.update(0, {});
+    HF.Input.mouse.clicked = false;
+  }
+  tap(row.x + row.w - 28);
+  check(HF.settings.momentum === 'high', 'Tap the right arrow to raise momentum');
+  tap(row.x + row.w / 2 + 28);
+  check(HF.settings.momentum === 'low', 'Tap the left arrow to lower momentum');
+  tap(row.x + 50);
+  tap(row.x + 50);
+  check(HF.store.get('settings').momentum === 'off', 'Tap the label to cycle back to off');
   delete game.strip;
 
   function menu(label) {

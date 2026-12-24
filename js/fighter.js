@@ -9,6 +9,12 @@
   const INK_WINDOW = 2;
   const POUND_SPEED = 1650;
   const DASH_SPEED = 820;
+  // Horizontal deceleration in px/s² when reversing or releasing a direction.
+  const MOMENTUM = {
+    off:  { turn: 3400, ground: 2800, air: 500 },
+    low:  { turn: 2400, ground: 1400, air: 320 },
+    high: { turn: 1500, ground: 700, air: 160 },
+  };
 
   class Fighter {
     constructor(def, opts = {}) {
@@ -17,6 +23,7 @@
       this.st = def.stats;
       this.r = this.st.radius;
       this.mass = this.st.mass;
+      this.motion = MOMENTUM[opts.momentum] || MOMENTUM.off;
       this.ability = def.ability;
       this.maxHp = opts.hp || this.st.hp;
       this.side = opts.side || 0;
@@ -81,6 +88,11 @@
 
     canAct() {
       return !this.ko && !this.result && !this.hatPopped && this.hurtT <= 0 && this.stunT <= 0 && this.frozenT <= 0;
+    }
+
+    steeringAccel(turning) {
+      const control = this.onGround ? 1 : this.st.air * (this.gliding ? 1.35 : 1);
+      return (turning ? this.motion.turn : 3400) * control;
     }
 
     setEmote(name, dur) {
@@ -179,11 +191,13 @@
       } else if (this.state === 'pound' || this.state === 'charge') {
         this.vx = U.approach(this.vx, 0, 3000 * dt);
       } else if (!this.ko) {
-        const spd = st.speed * (this.rage ? 1.2 : 1);
-        const ctrl = this.onGround ? 1 : st.air * (this.gliding ? 1.35 : 1);
-        if (move) this.vx = U.approach(this.vx, move * spd, 3400 * ctrl * dt);
-        else {
-          const decel = this.frozenT > 0 ? 260 : this.onGround ? 2800 : 500;
+        if (move) {
+          const spd = st.speed * (this.rage ? 1.2 : 1);
+          this.vx = U.approach(this.vx, move * spd, this.steeringAccel(move * this.vx < 0) * dt);
+        } else {
+          // Keep knockback, ice and round-end movement independent of the setting.
+          const motion = act && b.active ? this.motion : MOMENTUM.off;
+          const decel = this.frozenT > 0 ? 260 : this.onGround ? motion.ground : motion.air;
           this.vx = U.approach(this.vx, 0, decel * dt);
         }
       }

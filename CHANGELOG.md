@@ -7,6 +7,15 @@ codename until a new one is chosen.
 
 ## [Unreleased]
 
+### Added
+
+- **Try Momentum in Options.** Choose Low or High to coast farther and take longer to turn on the ground and in midair. Press the opposite direction to brake. At full speed on the ground, Kenji slides about 15 pixels on Off, 31 on Low and 63 on High. The experiment defaults to Off, which keeps the original movement and bot behavior.
+- **Bots brake earlier with Momentum.** Both fighters use the same movement rules. We adjusted bot balance for each level. In the standard simulation against the other ten fighters on Normal, each Hard bot scored 67–75% on Low and 67–74% on High. Draws count as half a win.
+
+### Fixed
+
+- **Options arrows respond where you tap.** The left arrow now lowers the setting even when the displayed value is short.
+
 ## [v1.9.1 "Control the controls"] — 2026-12-16
 
 ### Changed

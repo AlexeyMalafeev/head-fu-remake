@@ -18,6 +18,7 @@
       this.stage = new HF.Stage(cfg.stage, cfg.setting);
       this.battle = new HF.Battle({
         defs: cfg.players.map((p) => HF.FIGHTER[p.id]),
+        momentum: HF.settings.momentum,
         boss: [false, !!cfg.boss],
         hp: cfg.hp || [],
         armor: cfg.armor || [],

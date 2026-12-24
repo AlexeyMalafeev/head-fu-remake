@@ -1,5 +1,11 @@
 # Combat and rounds
 
+## Momentum
+
+With **Momentum** enabled in [Options](settings.md#momentum), both fighters carry more horizontal speed through a jump or landing. Let go to coast, or hold the opposite direction to brake and then reverse. Start braking before you reach your target, especially when steering a stomp. Momentum leaves acceleration from rest, top speed, jump height and damage rules unchanged.
+
+At full speed on level ground, Kenji coasts about 15 pixels with Momentum **Off**, 31 on **Low** and 63 on **High** after you let go. These distances use the game's 960-pixel arena view. Other fighters have different running speeds.
+
 ## Landing a stomp
 
 Steer over the other fighter and land on the top of their head. Your relative vertical speed at contact determines how hard you hit. A short hop can reach a nearby opponent quickly. A full jump gives you more time to steer and build falling speed. A successful stomp bounces you up. Holding Jump at impact gives that rebound 12% more upward speed.

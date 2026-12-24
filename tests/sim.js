@@ -3,13 +3,15 @@
 (function () {
   const DT = 1 / 120;
   const seed = typeof SIM_SEED !== 'undefined' ? SIM_SEED : 20261115;
+  const momentum = typeof SIM_MOMENTUM !== 'undefined' ? SIM_MOMENTUM : 'off';
+  if (!HF.MOMENTUM_LEVELS.includes(momentum)) throw new Error('Unknown momentum level: ' + momentum);
   Math.random = SimRandom.random;
   function seedFight(key, i) {
     SimRandom.seed(SimRandom.key(seed + ':' + key + ':' + i));
   }
 
   function fight(idA, idB, skillA, skillB, seconds) {
-    const b = new HF.Battle({ defs: [HF.FIGHTER[idA], HF.FIGHTER[idB]] });
+    const b = new HF.Battle({ defs: [HF.FIGHTER[idA], HF.FIGHTER[idB]], momentum });
     b.active = true;
     const ais = [new HF.AI(b.f[0], b, skillA), new HF.AI(b.f[1], b, skillB)];
     let t = 0;
@@ -60,6 +62,7 @@
   const pct = (x) => Math.round(x * 100) + '%';
 
   print('Simulation seed: ' + seed + '; fights per matchup: ' + N);
+  if (momentum !== 'off') print('Momentum: ' + momentum);
   print('== Difficulty ladder (same fighter vs itself, all fighters) ==');
   for (const [hi, lo] of [['normal', 'easy'], ['hard', 'normal'], ['hard', 'easy']]) {
     let wins = 0, games = 0, kos = 0, time = 0, stomps = 0;
@@ -130,7 +133,7 @@
       let w = 0, spikes = 0;
       for (let i = 0; i < N; i++) {
         seedFight('story:' + story + ':' + kSkill, i);
-        const b = new HF.Battle({ defs: [HF.FIGHTER.kenji, HF.FIGHTER.emperor], boss: [false, true], hp: [100, 130], armor: [null, 1] });
+        const b = new HF.Battle({ defs: [HF.FIGHTER.kenji, HF.FIGHTER.emperor], momentum, boss: [false, true], hp: [100, 130], armor: [null, 1] });
         b.active = true;
         const ais = [new HF.AI(b.f[0], b, kSkill), new HF.AI(b.f[1], b, story, offset)];
         let t = 0;

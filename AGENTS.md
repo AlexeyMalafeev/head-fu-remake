@@ -28,7 +28,7 @@ reference for each game system.
 
 ## Testing
 
-`./tests/run-tests.sh` runs eleven headless checks with the JavaScriptCore
+`./tests/run-tests.sh` runs twelve headless checks with the JavaScriptCore
 shell that ships with macOS (nothing to install). Run it
 after every change to game code:
 
@@ -64,6 +64,9 @@ after every change to game code:
     chapter cards, dialogue, round results, ending screens, Gallery and credits.
     It supplies win, loss and draw results to the match scene to check round
     counts, retries, fresh and returning saves, and Russian win targets.
+12. **Momentum** (`tests/momentum-check.js`) compares coasting, reversals,
+    jump speed, knockback, round resets and bot braking on both sides. It
+    checks that Poko still reaches the wall after priming Wall Chime.
 
 The simulation replaces `Math.random` with a test-only seeded generator;
 normal gameplay keeps its usual randomness. Each matchup has its own stream,
@@ -79,6 +82,8 @@ Draws count half. To use another seed or sample size, create a temporary
 JavaScript file with `var SIM_SEED = 8675309; var SIM_N = 200;`, then pass its
 path to `./tests/run-tests.sh /path/to/config.js`. The seed and count appear
 in the output; identical code and settings give identical output.
+Set `var SIM_MOMENTUM = 'low';` or `'high'` in that file to run the balance
+tables with Momentum enabled. The default is `'off'`.
 GitHub Actions runs the same checks on macOS for pushes and pull requests.
 
 For anything the player sees or

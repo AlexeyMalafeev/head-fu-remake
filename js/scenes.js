@@ -559,7 +559,7 @@
     constructor() {
       this.t = 0;
       const S = HF.settings;
-      const save = () => {
+      const saveVolume = () => {
         HF.saveSettings();
         HF.Audio.applyVolumes();
       };
@@ -567,11 +567,11 @@
         value: () => Math.round(S[key] * 100) + '%',
         left: () => {
           S[key] = Math.max(0, Math.round((S[key] - 0.1) * 10) / 10);
-          save();
+          saveVolume();
         },
         right: () => {
           S[key] = Math.min(1, Math.round((S[key] + 0.1) * 10) / 10);
-          save();
+          saveVolume();
         },
       });
       const changeLanguage = () => HF.setLanguage(S.language === 'ru' ? 'en' : 'ru');
@@ -584,12 +584,12 @@
       const cycle = (key, list) => ({
         left: () => {
           S[key] = list[Math.max(0, list.indexOf(S[key]) - 1)] || list[0];
-          save();
+          HF.saveSettings();
         },
         right: () => {
           const i = list.indexOf(S[key]);
           S[key] = list[Math.min(list.length - 1, i + 1)];
-          save();
+          HF.saveSettings();
         },
       });
       this.menu = new HF.UI.Menu(
@@ -602,6 +602,16 @@
           Object.assign({ label: 'SOUND FX' }, vol('sfx')),
           Object.assign({ label: 'ROUND TIME', value: () => HF.t('{n} SEC', { n: S.time }) }, cycle('time', times)),
           Object.assign({ label: 'ROUNDS', value: () => (S.rounds === 1 ? 'SINGLE' : HF.t('BEST OF {n}', { n: HF.settings.language === 'ru' ? Math.ceil(S.rounds / 2) : S.rounds })) }, cycle('rounds', rounds)),
+          {
+            label: 'MOMENTUM', value: () => S.momentum.toUpperCase(),
+            hint: 'Experimental. Fighters coast farther. Press the opposite direction to brake.',
+            ...cycle('momentum', HF.MOMENTUM_LEVELS),
+            action: () => {
+              const levels = HF.MOMENTUM_LEVELS;
+              S.momentum = levels[(levels.indexOf(S.momentum) + 1) % levels.length];
+              HF.saveSettings();
+            },
+          },
           ...(HF.Game.strip ? [{
             label: 'TOUCH CONTROLS', value: () => S.controlsBelow ? 'BELOW ARENA' : 'OVER ARENA',
             left: toggleControls, right: toggleControls, action: toggleControls,
@@ -609,7 +619,7 @@
           { label: 'FULLSCREEN', value: () => (document.fullscreenElement ? 'ON' : 'OFF'), left: () => toggleFull(), right: () => toggleFull(), action: () => toggleFull() },
           { label: 'BACK', action: () => HF.Game.go(new TitleScene()) },
         ],
-        { y: 157, gap: HF.Game.strip ? 44 : 47, size: 30, width: 560, row: true, onBack: () => HF.Game.go(new TitleScene()) }
+        { y: 106, gap: HF.Game.strip ? 44 : 50, size: 30, width: 560, row: true, hintY: 496, onBack: () => HF.Game.go(new TitleScene()) }
       );
     }
 
@@ -626,10 +636,10 @@
 
     draw(ctx) {
       HF.UI.backdrop(ctx, this.t);
-      U.text(ctx, 'OPTIONS', W / 2, 80, { size: 56, color: '#ffe14d' });
-      HF.UI.panel(ctx, W / 2 - 310, 130, 620, 364);
+      U.text(ctx, 'OPTIONS', W / 2, 42, { size: 52, color: '#ffe14d' });
+      HF.UI.panel(ctx, W / 2 - 310, 78, 620, 404);
       this.menu.draw(ctx);
-      U.text(ctx, HF.Input.touch.enabled ? 'TAP AN ITEM TO CHANGE    BACK TO RETURN' : '↑ ↓ choose    ← → change    ESC back', W / 2, 505, { size: 16, display: false, color: '#cfc6ea', lw: 4 });
+      U.text(ctx, HF.Input.touch.enabled ? 'TAP AN ITEM TO CHANGE    BACK TO RETURN' : '↑ ↓ choose    ← → change    ESC back', W / 2, 520, { size: 16, display: false, color: '#cfc6ea', lw: 4 });
     }
   }
 

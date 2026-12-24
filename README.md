@@ -49,6 +49,8 @@ In Story Mode and VS CPU, you can use either player's keys. Press Esc or P to pa
 
 **Touch.** Tap to choose menu items. In a solo fight, hold the arrows on the left to move and use Jump and Special on the right. In a two-player fight, each player gets all four buttons on their half of the screen. Player 1 picks a fighter first and plays on the left.
 
+**Momentum (experimental).** Open **Options** and select **Momentum**. **Off** is the default and keeps the original movement. On **Low**, you coast farther when you let go and need more time to turn, even in midair. **High** gives you the longest slide. Press the opposite direction to brake. Both fighters use the same setting, including computer opponents.
+
 ## Modes
 
 - **Story Mode.** Choose one of the nine starting fighters, then Easy, Normal or Hard. Finish any story on any difficulty to unlock Emperor Megadome in Story and both versus modes. Complete all ten routes, including the Emperor’s, to unlock Granny in those same modes. Previously collected endings count.

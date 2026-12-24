@@ -5,22 +5,28 @@
   const HF = window.HF;
   const U = HF.U;
 
-  // Skill 0..1 behind each difficulty name.
+  // Low and High adjust Normal and Hard by the same amount for each fighter.
+  // The offsets come from the same-tier and cross-tier matches in tests/sim.js.
   const baseline = 0.5;
   const profiles = {
-    kenji:   { normal: 0.5915, hard: 0.6255 },
-    momo:    { normal: 0.6124, hard: 0.6525 },
-    gonta:   { normal: 0.6489, hard: 0.6947 },
-    sensei:  { normal: 0.6611, hard: 0.7067 },
-    yuki:    { normal: 0.6342, hard: 0.67 },
-    bao:     { normal: 0.6347, hard: 0.6728 },
-    nori:    { normal: 0.6151, hard: 0.6583 },
-    sumi:    { normal: 0.6127, hard: 0.6495 },
-    poko:    { normal: 0.613, hard: 0.655 },
-    emperor: { normal: 0.671, hard: 0.706 },
-    granny:  { normal: 0.631, hard: 0.667 },
+    kenji:   { normal: 0.5915, hard: 0.6255, low:  0.005, high:  0.010 },
+    momo:    { normal: 0.6124, hard: 0.6525, low:  0.005, high:  0.020 },
+    gonta:   { normal: 0.6489, hard: 0.6947, low:  0.010, high:  0.000 },
+    sensei:  { normal: 0.6611, hard: 0.7067, low: -0.004, high: -0.023 },
+    yuki:    { normal: 0.6342, hard: 0.6700, low:  0.004, high:  0.010 },
+    bao:     { normal: 0.6347, hard: 0.6728, low: -0.001, high: -0.014 },
+    nori:    { normal: 0.6151, hard: 0.6583, low:  0.005, high:  0.032 },
+    sumi:    { normal: 0.6127, hard: 0.6495, low: -0.003, high:  0.004 },
+    poko:    { normal: 0.6130, hard: 0.6550, low:  0.000, high:  0.018 },
+    emperor: { normal: 0.6710, hard: 0.7060, low: -0.004, high: -0.033 },
+    granny:  { normal: 0.6310, hard: 0.6670, low: -0.003, high:  0.007 },
   };
-  HF.botSkill = (id, difficulty) => difficulty === 'easy' ? baseline : profiles[id][difficulty];
+  HF.botSkill = (id, difficulty, momentum = 'off') => {
+    if (difficulty === 'easy') return baseline;
+    const profile = profiles[id];
+    const adjustment = momentum === 'low' ? profile.low : momentum === 'high' ? profile.high : 0;
+    return profile[difficulty] + adjustment;
+  };
 
   // Time until a falling body at y0 with velocity vy reaches yT, or null if it never does.
   function timeToY(y0, vy, g, yT) {
@@ -35,7 +41,7 @@
       this.me = me;
       this.anticipate = skill === 'normal' || skill === 'hard';
       this.b = battle;
-      this.setSkill(typeof skill === 'string' ? U.clamp(HF.botSkill(me.id, skill) + offset, 0.05, 0.97) : skill);
+      this.setSkill(typeof skill === 'string' ? U.clamp(HF.botSkill(me.id, skill, battle.momentum) + offset, 0.05, 0.97) : skill);
       this.hist = [];
       this.now = 0;
       this.thinkT = 0;
@@ -133,7 +139,11 @@
         out.right = this.forceDir > 0;
       } else if (this.idleT <= 0 && this.targetX != null) {
         const tx = U.clamp(this.targetX, HF.ARENA_L + me.r, HF.ARENA_R - me.r);
-        const d = tx - me.x;
+        let d = tx - me.x;
+        // Aim using the stopping distance under reverse input. Wall Chime needs contact.
+        if (this.b.momentum !== 'off' && !me.chimePrimed) {
+          d -= me.vx * Math.abs(me.vx) / (2 * me.steeringAccel(true));
+        }
         const dead = me.chimePrimed ? 0 : me.onGround ? 10 : 5;
         out.left = d < -dead;
         out.right = d > dead;

@@ -130,7 +130,11 @@
       }
     },
   };
-  HF.settings = Object.assign({ music: 0.6, sfx: 0.8, time: 60, rounds: 3, language: 'en', controlsBelow: true }, HF.store.get('settings', {}));
+  HF.MOMENTUM_LEVELS = ['off', 'low', 'high'];
+  HF.settings = Object.assign({
+    music: 0.6, sfx: 0.8, time: 60, rounds: 3, language: 'en', controlsBelow: true, momentum: 'off',
+  }, HF.store.get('settings', {}));
+  if (!HF.MOMENTUM_LEVELS.includes(HF.settings.momentum)) HF.settings.momentum = 'off';
   HF.saveSettings = () => HF.store.set('settings', HF.settings);
   HF.unlocks = Object.assign({ emperor: false, artwork: {} }, HF.store.get('unlocks', {}));
   HF.saveUnlocks = () => HF.store.set('unlocks', HF.unlocks);

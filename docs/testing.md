@@ -8,6 +8,7 @@ Run `./tests/run-tests.sh` from the repository root on macOS. The runner uses th
 |---|---|
 | Music and arenas | Compile each song, check bar and channel lengths, and confirm each fighter has a unique home arena and theme. [Music check](../tests/music-check.js) |
 | Input | Exercise keys, pointer presses, cancellation, simultaneous touches, both players’ button groups, pause and audio unlock. [Input check](../tests/input-check.js) |
+| Momentum | Compare coasting and turns on the ground and in the air, check jump and knockback speeds, reset a round and test bot braking and Wall Chime from both sides. [Momentum check](../tests/momentum-check.js) |
 | Translation | Look up fighter, stage and story text, then check the language setting, message templates, wrapping and dialogue reveal. [Translation check](../tests/i18n-check.js) |
 | Story and Gallery | Follow real scene transitions and supply round results. Check chapter stages, retries, round targets, first and repeat endings, and returning saves. [Story check](../tests/story-check.js) |
 | Special moves | Check both sides of the arena and the timing of [Pop-Up Hat](../tests/hat-check.js), [Ink Recall](../tests/ink-check.js), [Wall Chime](../tests/chime-check.js), [Quake Pound](../tests/quake-check.js), [Royal Rage](../tests/royal-check.js) and [Loose End](../tests/yarn-check.js). |

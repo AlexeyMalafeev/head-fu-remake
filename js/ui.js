@@ -62,7 +62,8 @@
           if (m.clicked) {
             const item = this.items[k];
             if (item.left && item.right) {
-              if (m.x < r.x + r.w * 0.75) item.left();
+              if (item.action && m.x < r.x + r.w / 2) item.action();
+              else if (m.x < r.x + r.w * 0.75) item.left();
               else item.right();
               HF.Audio.play('move');
             } else if (item.action) {
@@ -95,16 +96,15 @@
         const label = HF.t(typeof it.label === 'function' ? it.label() : it.label);
         if (o.row) {
           const lx = o.x - o.width / 2 + 10;
-          U.text(ctx, label, lx, y, { maxWidth: o.width * 0.55, size: o.size * 0.8, color, align: 'left' });
+          U.text(ctx, label, lx, y, { maxWidth: o.width / 2, size: o.size * 0.8, color, align: 'left' });
           if (it.value) {
-            const vx = o.x + o.width / 2 - 30;
-            const val = HF.t(it.value());
-            U.text(ctx, val, vx - 20, y, { maxWidth: o.width * 0.35, size: o.size * 0.8, color, align: 'right' });
+            // Keep the arrows on opposite sides of the tap boundary even for short values.
+            const vx = o.x + o.width / 4;
+            const offset = o.width / 4 - 28;
+            U.text(ctx, it.value(), vx, y, { maxWidth: 2 * offset - 40, size: o.size * 0.8, color });
             if (sel) {
-              ctx.font = U.font(o.size * 0.8);
-              const vw = ctx.measureText(val).width;
-              arrow(ctx, vx - 40 - vw, y, -1, color);
-              arrow(ctx, vx, y, 1, color);
+              arrow(ctx, vx - offset, y, -1, color);
+              arrow(ctx, vx + offset, y, 1, color);
             }
           }
           if (sel) cursor(ctx, o.cursor, lx - 34, y, this.t);

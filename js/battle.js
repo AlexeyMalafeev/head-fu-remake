@@ -10,13 +10,15 @@
   const HAT_LIFE = 3.2;
 
   class Battle {
-    // cfg: { defs: [defA, defB], boss: [bool, bool], hp: [num?, num?], armor: [num?, num?] }
+    // cfg: { defs: [defA, defB], momentum: 'off' | 'low' | 'high', boss: [bool, bool], hp: [num?, num?], armor: [num?, num?] }
     constructor(cfg) {
       this.cfg = cfg;
+      this.momentum = HF.MOMENTUM_LEVELS.includes(cfg.momentum) ? cfg.momentum : 'off';
       this.f = cfg.defs.map(
         (d, i) =>
           new HF.Fighter(d, {
             side: i,
+            momentum: this.momentum,
             boss: cfg.boss && cfg.boss[i],
             hp: cfg.hp && cfg.hp[i],
             armor: cfg.armor && cfg.armor[i],

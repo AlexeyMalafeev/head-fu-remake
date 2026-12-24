@@ -11,6 +11,7 @@
 #   9. Royal Rage air and ground projectiles and Granny's rolling yarn
 #  10. AI-vs-AI simulations: difficulty ladder, roster balance, final boss tuning
 #  11. story routes, round counts, retries, unlocks and Gallery epilogues
+#  12. optional momentum, reversal, bot braking and wall approaches
 cd "$(dirname "$0")/.." || exit 1
 JSC=/System/Library/Frameworks/JavaScriptCore.framework/Versions/Current/Helpers/jsc
 "$JSC" tests/prelude.js js/util.js js/music.js js/fighters.js js/stages.js tests/music-check.js || exit 1
@@ -23,5 +24,6 @@ JSC=/System/Library/Frameworks/JavaScriptCore.framework/Versions/Current/Helpers
 "$JSC" tests/prelude.js js/util.js js/fighters.js js/fighter.js js/battle.js tests/ink-check.js || exit 1
 "$JSC" tests/prelude.js js/util.js js/fighters.js js/fighter.js js/battle.js tests/chime-check.js || exit 1
 "$JSC" tests/prelude.js js/util.js js/fighters.js js/fighter.js js/battle.js tests/quake-check.js tests/royal-check.js tests/yarn-check.js || exit 1
+"$JSC" tests/prelude.js js/util.js js/fighters.js js/fighter.js js/battle.js js/ai.js tests/momentum-check.js || exit 1
 echo
 exec "$JSC" tests/prelude.js js/util.js js/fighters.js js/fighter.js js/battle.js js/ai.js tests/sim-random.js "$@" tests/sim.js
