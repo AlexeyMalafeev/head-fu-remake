@@ -88,7 +88,10 @@ path to `./tests/run-tests.sh /path/to/config.js`. The seed and count appear
 in the output; identical code and settings give identical output.
 Set `var SIM_MOMENTUM = 'low';` or `'high'` in that file to run the balance
 tables with Momentum enabled. The default is `'off'`.
-GitHub Actions runs the same checks on macOS for pushes and pull requests.
+GitHub Actions runs the same checks on macOS only when started manually.
+Keep running the suite locally after game code changes. For an optional
+second check, open **Actions**, select **Headless checks** and choose
+**Run workflow**.
 
 For anything the player sees or
 touches (layout, menus, effects, touch controls), also check it in the

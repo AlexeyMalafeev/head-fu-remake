@@ -1,6 +1,8 @@
 # Testing and releases
 
-Run `./tests/run-tests.sh` from the repository root on macOS. The runner uses the system JavaScriptCore shell. GitHub Actions runs the same suite on pushes and pull requests. The tests use stand-ins for browser input and storage, so a run can unlock the Emperor and collect endings without touching a player’s save.
+Run `./tests/run-tests.sh` from the repository root on macOS after each change to game code. The runner uses the system JavaScriptCore shell. The tests use stand-ins for browser input and storage, so a run can unlock the Emperor and collect endings without touching a player’s save.
+
+For an optional check on a clean Mac, open [Headless checks](https://github.com/AlexeyMalafeev/head-fu-remake/actions/workflows/tests.yml) on GitHub, choose **Run workflow**, select a branch and confirm. Pushes and pull requests no longer start the workflow automatically.
 
 ## What the checks exercise
 
