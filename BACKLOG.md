@@ -15,13 +15,7 @@ Fixed or shipped entries move to `CHANGELOG.md` and are pruned from here.
    blinking, effects), which lets inner layers show through the outer ones;
    the usual fix is to draw the sprite opaque to an offscreen canvas and fade
    that as one image.
-2. **A hit after time expires can change the winner.** In a v1.9.1 test,
-   Kenji led on health when the clock hit zero. An Emperor fireball already
-   in flight landed during the 1.4-second “TIME!” banner and won the round
-   for the Emperor. Stop advancing combat during the banner and compare
-   health at zero. Test a projectile in flight and a tie that should go to
-   sudden death.
-3. **Android settings can reset on a cold start.** On the Android 14
+2. **Android settings can reset on a cold start.** On the Android 14
    emulator with WebView 113, round count and touch layout reverted to
    defaults after stopping and reopening v1.9.1. The same test with Momentum
    also lost the selected level. Reloading the page in the same process

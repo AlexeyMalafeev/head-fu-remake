@@ -31,7 +31,7 @@ Start with the attacker’s base stomp power. Multiply by `0.7 + closingSpeed / 
 | Best of three | 2 |
 | Best of five | 3 |
 
-A knockout wins a round. When time expires, compare the fraction of maximum health each fighter has left. For example, Kenji at 50 of 100 health leads Gonta at 60 of 150. If the fractions are equal, the clock shows **!!** and the next damaging hit decides sudden death. A simultaneous knockout awards neither fighter a round win. Both return at full health for the next round.
+A knockout wins a round. When the timer reaches zero, combat freezes during **TIME!** and the fighter with the higher percentage of health left wins. For example, Kenji at 50 of 100 health leads Gonta at 60 of 150. If the percentages are equal, projectiles disappear and the clock shows **!!**. Both fighters resume in place with their cooldowns preserved. The next damaging hit decides sudden death. A simultaneous knockout awards neither fighter a round win. Both return at full health for the next round.
 
 Options sets the round time and match format for versus and ordinary story fights. Kenji’s final boss fight always uses one 99-second round. Starting a new round resets health, moves, traps and projectiles. [Match settings](settings.md)
 

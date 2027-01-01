@@ -60,7 +60,9 @@ after every change to game code:
     balance and story boss results. They also score each Normal and Hard bot
     against the other ten fighters at its own tier and one tier below.
     The simulations throw on a NaN position or a head below the floor.
-11. **Story flow** (`tests/story-check.js`) follows all eleven routes through their
+11. **Timeouts** (`tests/timeout-check.js`) check that combat freezes at zero,
+    projectiles expire and a fresh hit wins sudden death on either side.
+    **Story flow** (`tests/story-check.js`) follows all eleven routes through their
     chapter cards, dialogue, round results, ending screens, Gallery and credits.
     It supplies win, loss and draw results to the match scene to check round
     counts, retries, fresh and returning saves, and Russian win targets.

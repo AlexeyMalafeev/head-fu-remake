@@ -36,7 +36,7 @@ Press Android Back or the on-screen pause button to pause. The game also pauses 
 - Land on the other head to damage it. A faster fall hits harder. Release Jump early for a short hop.
 - Jump up into a falling opponent for a **CLANG**. You block the stomp and both bounce off.
 - Every fighter has a special move. Find yours in the [fighter table](#fighters).
-- Knock out your opponent to win the round. If time runs out, the fighter with the higher percentage of health left wins. If the percentages are equal, the next hit that deals damage wins.
+- Knock out your opponent to win the round. If time runs out, the fighter with the higher percentage of health left wins. Shots still in flight disappear. If the percentages are equal, the next hit that deals damage wins.
 
 | Keyboard | Move | Jump | Special |
 |---|---|---|---|

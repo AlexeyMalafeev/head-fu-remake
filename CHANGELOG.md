@@ -7,6 +7,10 @@ codename until a new one is chosen.
 
 ## [Unreleased]
 
+### Fixed
+
+- **The score at zero decides the round.** Combat freezes during TIME! A shot already in flight can no longer steal a win after the buzzer. If both fighters have the same percentage of health left, those shots disappear before sudden death starts.
+
 ## [v1.10.0 "A Head in Motion"] — 2026-12-24
 
 ### Added

@@ -128,8 +128,16 @@
         return;
       }
 
+      if (this.phase !== 'timeup') this.stepBattle(dt);
+      this.updateTrails(dt);
+      this.updatePhase(dt);
+    }
+
+    stepBattle(dt) {
       const live = this.phase === 'fight';
-      this.acc += dt * this.timeScale;
+      // A frame can straddle zero. Only simulate the part before the buzzer.
+      const elapsed = live && !this.sudden ? Math.min(dt, this.timeLeft) : dt;
+      this.acc += elapsed * this.timeScale;
       let steps = 0;
       while (this.acc >= STEP && steps < 12) {
         const inputs = live ? [this.inputFor(0), this.inputFor(1)] : [null, null];
@@ -139,8 +147,6 @@
       }
       this.handleEvents();
       this.ambientFx();
-      this.updateTrails(dt);
-      this.updatePhase(dt);
     }
 
     updatePhase(dt) {
@@ -198,6 +204,8 @@
           break;
         case 'timeup':
           if (this.phaseT > 1.4) {
+            // A shot frozen at the buzzer can't win sudden death on the first frame.
+            b.proj.length = 0;
             const [a, c] = b.f;
             const ra = a.hp / a.maxHp, rc = c.hp / c.maxHp;
             if (Math.abs(ra - rc) < 1e-9) {
