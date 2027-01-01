@@ -317,15 +317,13 @@
     }
     fight() {
       const c = this.route.chapters[this.ch];
-      // Later opponents are a little sharper than early ones. The boss already has spikes,
-      // rage and a big health bar, so its reflexes are toned down.
-      const skillOffset = c.boss ? -0.05 : (c.rank - 2.5) * 0.04;
+      const skillOffset = HF.storySkillOffset(this.diff, c);
       HF.Game.go(
         new HF.MatchScene({
           mode: 'story',
           players: [
             { id: this.id, ctrl: 'human' },
-            { id: c.opp, ctrl: 'ai', difficulty: this.diff, skillOffset: this.diff === 'easy' ? 0 : skillOffset },
+            { id: c.opp, ctrl: 'ai', difficulty: this.diff, skillOffset },
           ],
           stage: chapterStage(c),
           setting: c.setting,
@@ -539,9 +537,9 @@
       };
       this.menu = new HF.UI.Menu(
         [
-          { label: 'EASY', action: pick('easy'), hint: 'Sleepy opponents. Enjoy the story.' },
+          { label: 'EASY', action: pick('easy'), hint: 'A gentler start to the story.' },
           { label: 'NORMAL', action: pick('normal'), hint: 'A fair fight all the way.' },
-          { label: 'HARD', action: pick('hard'), hint: 'For true masters of the noggin.' },
+          { label: 'HARD', action: pick('hard'), hint: 'Watch out for back-to-back stomps.' },
         ],
         { y: 292, gap: 52, size: 34, hintY: 447, cursor: id, onBack: this.back }
       );

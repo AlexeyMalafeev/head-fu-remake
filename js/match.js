@@ -23,7 +23,6 @@
         hp: cfg.hp || [],
         armor: cfg.armor || [],
       });
-      this.ai = cfg.players.map((p, i) => (p.ctrl === 'ai' ? new HF.AI(this.battle.f[i], this.battle, p.difficulty || p.skill, p.skillOffset) : null));
       this.solo = cfg.players.filter((p) => p.ctrl === 'human').length === 1;
       this.labels = cfg.players.map((p, i) => (p.ctrl === 'ai' ? 'CPU' : this.solo ? 'YOU' : 'P' + (i + 1)));
       this.fx = new HF.FX();
@@ -75,6 +74,8 @@
     startRound() {
       this.round++;
       this.battle.reset();
+      // Discard delayed observations and held inputs from the previous round.
+      this.ai = this.cfg.players.map((p, i) => (p.ctrl === 'ai' ? new HF.AI(this.battle.f[i], this.battle, p.difficulty || p.skill, p.skillOffset) : null));
       this.battle.active = false;
       this.fx.clear();
       this.timeLeft = this.cfg.time || 60;

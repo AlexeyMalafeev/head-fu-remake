@@ -119,7 +119,7 @@
     for (const id of ids) scores[id][level + '/' + opponent] = points[id] / ((ids.length - 1) * N);
   }
   print('\n== Each fighter vs the other ' + (ids.length - 1) + ' (draws count half) ==');
-  print('fighter  Normal/baseline  Normal/Normal  Hard/Normal  Hard/Hard');
+  print('fighter  Normal/Easy  Normal/Normal  Hard/Normal  Hard/Hard');
   for (const id of ids) {
     const score = scores[id];
     const rates = [score['normal/easy'], rows[id].w / rows[id].g, score['hard/normal'], score['hard/hard']];
@@ -127,7 +127,8 @@
   }
 
   print('\n== Story final boss (story settings: 130 HP, spikes, rage) vs AI Kenji ==');
-  for (const [story, offset] of [['easy', 0], ['normal', -0.05], ['hard', -0.05]]) {
+  for (const story of ['easy', 'normal', 'hard']) {
+    const offset = HF.storySkillOffset(story, { boss: true });
     const row = [];
     for (const kSkill of [0.5, 0.7, 0.9]) {
       let w = 0, spikes = 0;

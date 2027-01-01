@@ -14,6 +14,17 @@ var Image = function () {};
     battle.step(1 / 120, [null, null]);
     return battle.f.map(f => f.vx);
   }
+  const cpu = new HF.MatchScene({
+    mode: 'cpu', players: [{ id: 'kenji', ctrl: 'human' }, { id: 'momo', ctrl: 'ai', difficulty: 'hard' }],
+  });
+  cpu.inputFor(1);
+  cpu.ai[1].quickJumps = 2;
+  cpu.startRound();
+  check(cpu.ai[1].hard && !cpu.ai[1].quickJumps && !cpu.ai[1].hist.length, 'Clear bot observations between rounds');
+  const opener = HF.STORIES.kenji.chapters[0];
+  check(HF.storySkillOffset('hard', opener) === 0, 'Hard opens at VS CPU strength');
+  check(HF.storySkillOffset('normal', opener) === HF.storySkillOffset('easy', opener), 'Keep the old story ramp');
+
   const options = new HF.OptionsScene().menu;
   const momentum = options.items.find(item => item.label === 'MOMENTUM');
   check(momentum.value() === 'OFF', 'Momentum starts off');

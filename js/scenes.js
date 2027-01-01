@@ -344,7 +344,7 @@
           HF.UI.panel(ctx, x - 46, DIFFICULTY_Y, 92, 44, { r: 12, fill: sel ? ['#4caf50', '#ff9f1c', '#e63946'][k] : 'rgba(40,28,70,0.9)', lw: sel ? 4 : 3 });
           U.text(ctx, d.toUpperCase(), x, DIFFICULTY_Y + 23, { size: 20, color: sel ? '#fff' : '#bdb5d6' });
         });
-        const blurb = { easy: 'Slow and sleepy. Great for learning.', normal: 'A fair fight.', hard: 'Fast reflexes. Dodges and counters.' }[this.diff];
+        const blurb = { easy: 'More time to react.', normal: 'A fair fight.', hard: 'Chains and counters stomps.' }[this.diff];
         U.text(ctx, blurb, W / 2, 462, { size: 17, display: false, weight: 600, lw: 4 });
         U.text(ctx, HF.Input.touch.enabled ? 'TAP A DIFFICULTY' : '← →  then ENTER', W / 2, 505, { size: 15, display: false, color: '#cfc6ea', lw: 4 });
       } else if (this.phase === 'stage') {

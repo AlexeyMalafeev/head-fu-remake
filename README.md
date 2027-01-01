@@ -53,9 +53,11 @@ In Story Mode and VS CPU, you can use either player's keys. Press Esc or P to pa
 
 ## Modes
 
+In Story Mode and VS CPU, **Easy** plays like Normal in v1.10.0, and **Normal** plays like the old Hard. **Hard** opponents spot repeated jumps, chase you through a rebound to land another stomp and try to escape when you pin them against a wall.
+
 - **Story Mode.** Choose one of the nine starting fighters, then Easy, Normal or Hard. Finish any story on any difficulty to unlock Emperor Megadome in Story and both versus modes. Complete all ten routes, including the Emperor’s, to unlock Granny in those same modes. Previously collected endings count.
 - **Gallery.** Completing a fighter’s story reveals their ending illustration and epilogue before the credits. Open Gallery from the title screen to revisit them. Your collection stays in the browser or app where you earned it. Complete the Emperor’s own story to collect his illustration.
-- **VS CPU.** Pick your fighter and opponent, choose Easy, Normal or Hard, then pick an arena. On Normal and Hard, each fighter anticipates your movement when lining up a stomp. Hard opponents react faster and aim more accurately.
+- **VS CPU.** Pick your fighter and opponent, choose Easy, Normal or Hard, then pick an arena.
 - **VS Player 2.** Share a keyboard or touchscreen, or connect two gamepads. In both versus modes, the nine starting fighters fill a 3 × 3 grid with the Emperor, Granny and Random below. Choose any of the eleven arenas or select Random. Each arena has its own battle theme.
 - **How to Play.** See the fight rules, controls and special moves for your unlocked fighters.
 - **Options.** Adjust music and sound effects separately, toggle fullscreen, or change the match rules. Round times are 30, 45, 60, 90 or 99 seconds. Choose a single round, best of three (two wins), or best of five (three wins). The default is best of three with 60-second rounds.

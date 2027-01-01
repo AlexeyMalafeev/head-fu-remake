@@ -56,7 +56,9 @@ after every change to game code:
    arcing rage shots and diagonal airborne hits from either side.
    **Loose End** (`tests/yarn-check.js`) checks grounded rolls, wall rebounds,
    dodges, damage, cooldown and round resets for Granny on either side.
-10. **Simulations** (`tests/sim.js`) report the difficulty ladder, regular roster
+10. **Bot tactics** (`tests/ai-check.js`) compare Normal and Hard against
+    repeated jumps, a moving target and stomp streaks at the wall and in the middle.
+    **Simulations** (`tests/sim.js`) report the difficulty ladder, regular roster
     balance and story boss results. They also score each Normal and Hard bot
     against the other ten fighters at its own tier and one tier below.
     The simulations throw on a NaN position or a head below the floor.
@@ -76,9 +78,9 @@ so changing one fighter does not change the samples for unrelated fights.
 The default is seed `20261115`, with 100 fights per matchup and alternating
 sides. Compare the regular-roster table (boss excluded) when balancing the
 regular fighters’ stats. For bot rules, use the table scoring each fighter
-against the other ten, including playable Emperor. Easy preserves the
-former Normal rules. Each Normal bot should score at least 60% against
-Easy, and each Hard bot 65–75% against Normal. Aim for 45–55% within each
+against the other ten, including playable Emperor. Easy and Normal preserve the
+v1.10.0 Normal and Hard profiles respectively. Each Normal bot should score
+at least 60% against Easy, and each Hard bot 65–75% against Normal. Aim for 45–55% within each
 tier, with Emperor allowed a 5–10 percentage point advantage over even.
 Draws count half. To use another seed or sample size, create a temporary
 JavaScript file with `var SIM_SEED = 8675309; var SIM_N = 200;`, then pass its

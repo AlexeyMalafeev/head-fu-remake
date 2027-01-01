@@ -5,27 +5,34 @@
   const HF = window.HF;
   const U = HF.U;
 
-  // Low and High adjust Normal and Hard by the same amount for each fighter.
-  // The offsets come from the same-tier and cross-tier matches in tests/sim.js.
-  const baseline = 0.5;
+  // Easy and Normal retain the previous Normal and Hard profiles. Hard also
+  // learns jump patterns, so its timing is tuned separately for each fighter.
+  // Low and High adjust Easy and Normal. Hard lists Off, Low and High directly.
   const profiles = {
-    kenji:   { normal: 0.5915, hard: 0.6255, low:  0.005, high:  0.010 },
-    momo:    { normal: 0.6124, hard: 0.6525, low:  0.005, high:  0.020 },
-    gonta:   { normal: 0.6489, hard: 0.6947, low:  0.010, high:  0.000 },
-    sensei:  { normal: 0.6611, hard: 0.7067, low: -0.004, high: -0.023 },
-    yuki:    { normal: 0.6342, hard: 0.6700, low:  0.004, high:  0.010 },
-    bao:     { normal: 0.6347, hard: 0.6728, low: -0.001, high: -0.014 },
-    nori:    { normal: 0.6151, hard: 0.6583, low:  0.005, high:  0.032 },
-    sumi:    { normal: 0.6127, hard: 0.6495, low: -0.003, high:  0.004 },
-    poko:    { normal: 0.6130, hard: 0.6550, low:  0.000, high:  0.018 },
-    emperor: { normal: 0.6710, hard: 0.7060, low: -0.004, high: -0.033 },
-    granny:  { normal: 0.6310, hard: 0.6670, low: -0.003, high:  0.007 },
+    kenji:   { easy: 0.5915, normal: 0.6255, low:  0.005, high:  0.010, hard: { off: 0.6125, low: 0.6300, high: 0.6400 } },
+    momo:    { easy: 0.6124, normal: 0.6525, low:  0.005, high:  0.020, hard: { off: 0.6530, low: 0.6480, high: 0.6700 } },
+    gonta:   { easy: 0.6489, normal: 0.6947, low:  0.010, high:  0.000, hard: { off: 0.6790, low: 0.6740, high: 0.6800 } },
+    sensei:  { easy: 0.6611, normal: 0.7067, low: -0.004, high: -0.023, hard: { off: 0.7490, low: 0.7440, high: 0.7350 } },
+    yuki:    { easy: 0.6342, normal: 0.6700, low:  0.004, high:  0.010, hard: { off: 0.6740, low: 0.6660, high: 0.6920 } },
+    bao:     { easy: 0.6347, normal: 0.6728, low: -0.001, high: -0.014, hard: { off: 0.6500, low: 0.6540, high: 0.6590 } },
+    nori:    { easy: 0.6151, normal: 0.6583, low:  0.005, high:  0.032, hard: { off: 0.6330, low: 0.6230, high: 0.6630 } },
+    sumi:    { easy: 0.6127, normal: 0.6495, low: -0.003, high:  0.004, hard: { off: 0.6370, low: 0.6330, high: 0.6520 } },
+    poko:    { easy: 0.6130, normal: 0.6550, low:  0.000, high:  0.018, hard: { off: 0.6350, low: 0.6420, high: 0.6710 } },
+    emperor: { easy: 0.6710, normal: 0.7060, low: -0.004, high: -0.033, hard: { off: 0.6400, low: 0.6390, high: 0.6100 } },
+    granny:  { easy: 0.6310, normal: 0.6670, low: -0.003, high:  0.007, hard: { off: 0.6390, low: 0.6400, high: 0.6700 } },
   };
   HF.botSkill = (id, difficulty, momentum = 'off') => {
-    if (difficulty === 'easy') return baseline;
     const profile = profiles[id];
+    if (difficulty === 'hard') return profile.hard[momentum];
     const adjustment = momentum === 'low' ? profile.low : momentum === 'high' ? profile.high : 0;
     return profile[difficulty] + adjustment;
+  };
+
+  HF.storySkillOffset = (difficulty, chapter) => {
+    // Hard starts at VS CPU strength. Keep the earlier openings and boss
+    // handicap on Easy and Normal.
+    if (difficulty === 'hard') return chapter.boss ? 0.05 : chapter.rank * 0.015;
+    return chapter.boss ? -0.05 : (chapter.rank - 2.5) * 0.04;
   };
 
   // Time until a falling body at y0 with velocity vy reaches yT, or null if it never does.
@@ -39,10 +46,16 @@
   class AI {
     constructor(me, battle, skill, offset = 0) {
       this.me = me;
-      this.anticipate = skill === 'normal' || skill === 'hard';
+      this.anticipate = typeof skill === 'string';
+      this.hard = skill === 'hard';
       this.b = battle;
       this.setSkill(typeof skill === 'string' ? U.clamp(HF.botSkill(me.id, skill, battle.momentum) + offset, 0.05, 0.97) : skill);
       this.hist = [];
+      this.groundedAt = null;
+      this.quickJumps = 0;
+      this.cornered = false;
+      this.stompsAtTakeoff = 0;
+      this.rivalStompsAtTakeoff = 0;
       this.now = 0;
       this.thinkT = 0;
       this.targetX = null;
@@ -102,6 +115,7 @@
         r: o.r,
         g: HF.GRAV * o.st.gravity,
         onGround: o.onGround,
+        stomps: o.stompCount,
         invuln: o.invulnT > 0.1 && o.state !== 'dash',
         helpless: o.frozenT > 0 || o.stunT > 0,
         hat: hat && hat.x,
@@ -113,10 +127,30 @@
       return this.hist[0];
     }
 
+    trackJumps(o) {
+      const me = this.me;
+      if (me.onGround) this.stompsAtTakeoff = me.stompCount;
+      // Remember the wall while running out from under a rebound.
+      if (me.hurtT > 0) this.cornered = me.x < 120 || me.x > HF.W - 120;
+      else if (me.invulnT <= 0) this.cornered = false;
+
+      // Detect quick takeoffs in the delayed history. A long pause on the
+      // floor breaks the pattern. Ignore small bounces and knockback.
+      if (o.onGround) {
+        this.rivalStompsAtTakeoff = o.stomps;
+        if (this.groundedAt == null) this.groundedAt = o.t;
+        if (o.t - this.groundedAt > 1.3) this.quickJumps = 0;
+      } else if (this.groundedAt != null) {
+        if (o.vy < -500 && o.t - this.groundedAt <= 0.08) this.quickJumps++;
+        this.groundedAt = null;
+      }
+    }
+
     update(dt) {
       this.now += dt;
       const me = this.me;
       const o = this.observe();
+      if (this.hard) this.trackJumps(o);
       const out = this.out;
       if (me.ko || me.result || o.ko) {
         out.left = out.right = out.jump = out.special = false;
@@ -227,11 +261,40 @@
       const oTop = o.y - o.r;
       const threat = this.threat(o);
 
+      const repeatJump = this.quickJumps >= 2;
+      const streak = this.hard && o.stomps - this.rivalStompsAtTakeoff >= 2;
+      // Separate for the first half of a clash so the next jump breaks the loop.
+      if (repeatJump && me.emote === 'clash' && me.emoteT > 0.25) {
+        this.idleT = 0;
+        this.targetX = me.x - dir * 250;
+        return;
+      }
+      if ((this.cornered || repeatJump || streak) && me.invulnT > 0 && !o.onGround && o.y < me.y && adx < 180) {
+        // Use the protected bounce to run clear. Jump late to clash if they follow.
+        this.idleT = 0;
+        this.targetX = me.x + (me.x < HF.W / 2 ? 250 : -250);
+        if (me.onGround && me.invulnT < 0.32) this.jump(0.45);
+        return;
+      }
       if (me.ability === 'recall' && this.recallAbility(o, threat)) return;
       if (me.ability === 'chime' && this.chimeAbility(o, threat)) return;
 
       if (me.onGround) {
         if (me.state === 'charge') return; // keep charging
+        if (repeatJump && !o.onGround && !o.spikes && adx < 350) {
+          // Leave room on the way up, then jump to meet their descent.
+          const landing = timeToY(o.y, o.vy, o.g, HF.GROUND - o.r);
+          // Sensei can stay above the next jump with a much later takeoff.
+          let lead = 0.5;
+          if (me.ability === 'glide') lead = this.b.momentum === 'high' ? 0.14 : 0.05;
+          this.idleT = 0;
+          if (landing != null && landing - (this.now - o.t) < lead) {
+            this.jump(0.45);
+            this.targetX = o.x;
+          } else this.targetX = o.x - dir * (me.r + o.r) * 1.6;
+          this.groundAbility(o, adx, dir, false);
+          return;
+        }
         if (threat && U.chance(p.dodge)) {
           if (threat.t < 0.22 && U.chance(p.clash)) {
             this.jump(0.3);
@@ -285,7 +348,12 @@
       // airborne: aim for the opponent's predicted spot when we come down onto its head
       const g = HF.GRAV * me.st.gravity;
       const t = me.state === 'pound' ? null : timeToY(me.y, me.vy, g, oTop - me.r);
-      if (threat) {
+      const rebound = this.hard && me.stompCount > this.stompsAtTakeoff && !o.spikes && o.y >= me.y - 10;
+      if (rebound) {
+        // Keep tracking through a harmless bounce. A long projection overshoots turns.
+        this.targetX = o.x + o.vx * 0.35;
+        this.idleT = 0;
+      } else if (threat) {
         this.targetX = me.x - U.sign(o.x - me.x) * 220;
       } else if (t != null && !o.spikes) {
         // Lead the last observed position by its age as well as our remaining fall time.
@@ -294,7 +362,7 @@
       } else {
         this.targetX = o.x - dir * (me.r + o.r) * 1.6;
       }
-      this.airAbility(o, t, dir, threat);
+      this.airAbility(o, t, dir, threat, rebound);
     }
 
     chimeAbility(o, threat) {
@@ -398,7 +466,7 @@
       return false;
     }
 
-    airAbility(o, t, dir, threat) {
+    airAbility(o, t, dir, threat, rebound) {
       const me = this.me, p = this.p;
       const oTop = o.y - o.r;
       const gap = this.targetX != null ? Math.abs(this.targetX - me.x) : 0;
@@ -406,7 +474,9 @@
         case 'airjump':
           if (me.airJumps > 0 && me.vy > 60 && U.chance(p.special)) {
             const reachable = t != null && gap < me.st.speed * me.st.air * t + (me.r + o.r) * 0.5;
-            if (!threat && (!reachable || me.y > oTop - me.r * 0.5) && Math.abs(o.x - me.x) < 320) this.jump(0.35);
+            // Delay Kenji's next contact until their protection wears off.
+            if (rebound && o.invuln && me.y < o.y - me.r) this.jump(0.35);
+            else if (!threat && (!reachable || me.y > oTop - me.r * 0.5) && Math.abs(o.x - me.x) < 320) this.jump(0.35);
           }
           break;
         case 'royal':
@@ -417,7 +487,7 @@
             if (me.cool <= 0 && !o.invuln && drop > 0 && Math.abs(ahead - drop) < o.r + 20 && U.chance(p.special)) this.tapSpecial();
             break;
           }
-          // Easy retains the old Emperor's timing for his airborne special.
+          // Numeric demo skills retain the old timing for airborne fireballs.
         case 'pound':
           if (me.cool <= 0 && !o.spikes && me.y + me.r < oTop - 15 && Math.abs(o.x + o.vx * 0.12 - me.x) < o.r * 0.75 && U.chance(p.special)) {
             this.tapSpecial();

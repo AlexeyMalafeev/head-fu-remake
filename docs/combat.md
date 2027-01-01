@@ -19,6 +19,8 @@ Steer over the other fighter and land on the top of their head. Your relative ve
 | Stomping a frozen opponent | The stomp shatters the ice for 25% extra damage once the opponent can take another hit. |
 | Hitting a fighter during their brief immunity after a hit | A stomp bounces off. A projectile disappears on contact. Opposing projectiles can also cancel each other in flight. |
 
+After an ordinary stomp the defender regains control after 0.32 seconds and remains protected until 0.85 seconds after the hit. If the attacker lands on the defender during that protection, the attacker can bounce again. A later stomp can deal damage before the attacker touches the floor. Each hit uses the usual damage rules.
+
 ### How stomp damage is calculated
 
 Start with the attacker’s base stomp power. Multiply by `0.7 + closingSpeed / 2000`, limited to 0.75–1.4. Closing speed is the upper head’s vertical velocity minus the lower head’s, in logical pixels per second. A direct stomp during Gonta’s pound multiplies the result by 1.2. Apply the defender’s stomp armor, then round to the nearest whole health point. A shatter multiplies that rounded result by 1.25 and rounds again. Gonta’s floor shockwave is a separate, fixed-damage hit. [Base stats and special moves](fighters.md)
