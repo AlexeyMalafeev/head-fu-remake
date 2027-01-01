@@ -9,6 +9,7 @@ codename until a new one is chosen.
 
 ### Changed
 
+- **Revised dialogue in all eleven stories, in English and Russian.** Follow the clues on Momo’s muddy letter, find out why Yuki and Momo both want to carry the fox cub, and hear Kenji’s request for Poko after their fight.
 - **Hard opponents chain stomps and break out of corners.** They follow you through rebounds, spot repeated jumps and move aside after a clash. In 528 tests per situation, Hard bots escaped a second corner stomp 343 times, up from 138. They landed a second stomp on a moving opponent 150 times, up from 95.
 - **The difficulty levels have moved up.** Easy uses the previous Normal opponents and Normal uses the previous Hard opponents. Hard stories start at VS CPU strength and get tougher, including Kenji’s final boss. In 1,100 simulated rounds, a Kenji who only followed and jumped won 40 times on Hard, down from 1,047. Health, damage and recovery times are unchanged.
 

@@ -20,7 +20,11 @@ Each row lists the opponents in play order, including the finale.
 | Megadome’s Day Off | 4 | Gonta, Nori, Momo, Bao |
 | Granny and the Blanket Bout | 4 | Nori, Sensei Fuzz, Yuki, Kenji (in Granny’s Workroom) |
 
-The intro leads into a stage card, a conversation and a fight. A card marked **Final Stage** still counts toward the total shown. Win the match to see the next scene. After a loss, **Retry** restarts that chapter’s fight at round one with the same opponent and difficulty. The prompt waits for a choice. **Give Up** ends the run. Starting Story Mode again begins a new run.
+Each story opens with an introduction. A stage card and a conversation precede each fight. A card marked **Final Stage** still counts toward the total shown. Most wins lead to another conversation. For Kenji, Gonta, Bao, Nori, Megadome and Granny, winning the final fight takes you straight to the ending.
+
+All 118 scenes are available in English and Russian. Press Enter or tap once to reveal the rest of a line, then again to advance. Esc skips just the current conversation.
+
+After a loss, **Retry** restarts that chapter’s fight at round one with the same opponent and difficulty. The prompt waits for a choice. **Give Up** ends the run. Starting Story Mode again begins a new run.
 
 ## Kenji’s final battle
 

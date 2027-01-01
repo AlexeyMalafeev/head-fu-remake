@@ -71,13 +71,13 @@ Each stage card shows the fight number and the total, including the finale. Duri
 | Story | Fights | What brings you into the arena |
 |---|---:|---|
 | Kenji and the Great Hat Ban | 9 | Overturn the Emperor’s ban and save Grandma’s headband. |
-| Momo and the Undelivered Letter | 5 | Trace the postmarks on a thirty-year-old letter with a missing address. |
+| Momo and the Undelivered Letter | 5 | Track down the sender of a thirty-year-old letter with mud covering the address. |
 | Gonta and the Great Palace Supper | 4 | Feed the travelers stranded by a snowstorm at the Palace Gate. |
 | Sensei Fuzz Takes Flight | 4 | Learn to steer a pair of flying eyebrows well enough to follow the sparrows. |
 | Yuki and the Smallest Pawprint | 4 | Follow the tracks through the pass to reunite a fox cub with his mother. |
-| Bao Jumps Off the Menu | 5 | Rehearse a circus act before the evening’s acrobats are announced. |
+| Bao Jumps Off the Menu | 5 | Win the last solo in the circus before someone orders you for dinner. |
 | Nori’s First Hat Regatta | 4 | Turn forty festival hats swept downstream into a boat race. |
-| Sumi and the Empty Wall | 4 | Find a way to paint movement on the gallery wall overlooking the bridge. |
+| Sumi and the Empty Wall | 4 | Find a way to paint the moment you jumped off the page. |
 | Poko’s Silent Watch | 4 | Guide carts through the fog when the drivers can’t tell the bell from its echo. |
 | Megadome’s Day Off | 4 | Slip out of the palace for a quiet cup of tea. |
 | Granny and the Blanket Bout | 4 | Gather the pieces of the old dojo blanket and challenge Kenji for the right to decide its fate. |

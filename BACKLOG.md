@@ -33,11 +33,7 @@ Fixed or shipped entries move to `CHANGELOG.md` and are pruned from here.
    Hard with a player who cleared every story in v1.10.0. Check whether
    changing the timing of jumps still wins every match. Try Easy with a new
    player too, since it now uses the old Normal opponents.
-2. **Some story text and dialogue still feel weak.** The writing has improved,
-   but some passages still need work. Read each route in sequence, mark the
-   lines that fall flat, and revise them in the fighter’s voice. Keep the
-   English and Russian scripts in sync.
-3. **Check Hard matchups with Momentum.** All eleven Hard fighters score
+2. **Check Hard matchups with Momentum.** All eleven Hard fighters score
    65–75% against Normal at every setting in the default simulation. Against
    other Hard fighters, Sumi scores 43% with Momentum Off, 40% on Low and
    34% on High. Gonta scores about 40% on Low and High. Check their steering
